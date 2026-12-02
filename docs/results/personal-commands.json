@@ -1,0 +1,1070 @@
+{
+  "development_session": "001",
+  "test_sessions": [
+    "009",
+    "013",
+    "016"
+  ],
+  "selective_threshold": 0.6054056286811829,
+  "sessions": [
+    {
+      "dataset": "SoniSpeech",
+      "session": "001",
+      "scope": "one voiced example per class, separately recorded silent test, one participant",
+      "commands": 20,
+      "majority_correct": 1,
+      "pixel_correct": 4,
+      "learned_correct": 20,
+      "learned_enrolled": 20,
+      "pixel_enrolled": 20,
+      "results": [
+        {
+          "id": "test_00000",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4750065207481384,
+          "margin": 0.17753887176513672
+        },
+        {
+          "id": "test_00001",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5680826902389526,
+          "margin": 0.07694399356842041
+        },
+        {
+          "id": "test_00002",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.46533453464508057,
+          "margin": 0.23634326457977295
+        },
+        {
+          "id": "test_00003",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.30719423294067383,
+          "margin": 0.2667144536972046
+        },
+        {
+          "id": "test_00004",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4917898178100586,
+          "margin": 0.21152573823928833
+        },
+        {
+          "id": "test_00005",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.33566612005233765,
+          "margin": 0.2774938941001892
+        },
+        {
+          "id": "test_00006",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5964820384979248,
+          "margin": 0.05235785245895386
+        },
+        {
+          "id": "test_00007",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4579046964645386,
+          "margin": 0.2595307230949402
+        },
+        {
+          "id": "test_00008",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4411933422088623,
+          "margin": 0.2595908045768738
+        },
+        {
+          "id": "test_00009",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.3852732181549072,
+          "margin": 0.19300568103790283
+        },
+        {
+          "id": "test_00010",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.43193262815475464,
+          "margin": 0.2876375913619995
+        },
+        {
+          "id": "test_00011",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4326826333999634,
+          "margin": 0.2594689130783081
+        },
+        {
+          "id": "test_00012",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.6039440631866455,
+          "margin": 0.10069131851196289
+        },
+        {
+          "id": "test_00013",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5505362749099731,
+          "margin": 0.13810515403747559
+        },
+        {
+          "id": "test_00014",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.46755027770996094,
+          "margin": 0.21655070781707764
+        },
+        {
+          "id": "test_00015",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4553816318511963,
+          "margin": 0.26454871892929077
+        },
+        {
+          "id": "test_00016",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.43614351749420166,
+          "margin": 0.22283166646957397
+        },
+        {
+          "id": "test_00017",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.509375810623169,
+          "margin": 0.17767995595932007
+        },
+        {
+          "id": "test_00018",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5536409616470337,
+          "margin": 0.08539855480194092
+        },
+        {
+          "id": "test_00019",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.4435703754425049,
+          "margin": 0.25844770669937134
+        }
+      ],
+      "unregistered_results": [
+        {
+          "id": "test_00020",
+          "distance": 0.7474188804626465,
+          "margin": 0.02471601963043213
+        },
+        {
+          "id": "test_00021",
+          "distance": 0.6778605580329895,
+          "margin": 0.011035263538360596
+        },
+        {
+          "id": "test_00022",
+          "distance": 0.6728730201721191,
+          "margin": 0.018643081188201904
+        },
+        {
+          "id": "test_00023",
+          "distance": 0.6656696796417236,
+          "margin": 0.004441738128662109
+        },
+        {
+          "id": "test_00024",
+          "distance": 0.6907767057418823,
+          "margin": 0.016904473304748535
+        },
+        {
+          "id": "test_00025",
+          "distance": 0.739137589931488,
+          "margin": 0.01027745008468628
+        },
+        {
+          "id": "test_00026",
+          "distance": 0.6863548159599304,
+          "margin": 0.024128735065460205
+        },
+        {
+          "id": "test_00027",
+          "distance": 0.6814765930175781,
+          "margin": 0.010699927806854248
+        },
+        {
+          "id": "test_00028",
+          "distance": 0.6607683300971985,
+          "margin": 0.0048119425773620605
+        },
+        {
+          "id": "test_00029",
+          "distance": 0.651326060295105,
+          "margin": 0.007337033748626709
+        },
+        {
+          "id": "test_00030",
+          "distance": 0.6068671941757202,
+          "margin": 0.052312493324279785
+        },
+        {
+          "id": "test_00031",
+          "distance": 0.6217246055603027,
+          "margin": 0.008262932300567627
+        },
+        {
+          "id": "test_00032",
+          "distance": 0.6991785168647766,
+          "margin": 0.003956139087677002
+        },
+        {
+          "id": "test_00033",
+          "distance": 0.6360906362533569,
+          "margin": 0.017758965492248535
+        },
+        {
+          "id": "test_00034",
+          "distance": 0.7182404398918152,
+          "margin": 0.02670973539352417
+        },
+        {
+          "id": "test_00035",
+          "distance": 0.7116277813911438,
+          "margin": 0.018246114253997803
+        },
+        {
+          "id": "test_00036",
+          "distance": 0.6773529648780823,
+          "margin": 0.01210165023803711
+        },
+        {
+          "id": "test_00037",
+          "distance": 0.6370836496353149,
+          "margin": 0.06966626644134521
+        },
+        {
+          "id": "test_00038",
+          "distance": 0.6932107210159302,
+          "margin": 0.0011709928512573242
+        },
+        {
+          "id": "test_00039",
+          "distance": 0.7021297216415405,
+          "margin": 0.014628708362579346
+        }
+      ],
+      "timing_stress": {
+        "test_offset_seconds": 0.25,
+        "strict_correct": 11,
+        "tolerant_correct": 20
+      },
+      "selective": {
+        "maximum_distance": 0.6054056286811829,
+        "known_accepted": 20,
+        "known_correct_and_accepted": 20,
+        "unregistered_accepted": 0
+      }
+    },
+    {
+      "dataset": "SoniSpeech",
+      "session": "009",
+      "scope": "one voiced example per class, separately recorded silent test, one participant",
+      "commands": 20,
+      "majority_correct": 1,
+      "pixel_correct": 7,
+      "learned_correct": 20,
+      "learned_enrolled": 20,
+      "pixel_enrolled": 20,
+      "results": [
+        {
+          "id": "test_00400",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.471035361289978,
+          "margin": 0.2371082901954651
+        },
+        {
+          "id": "test_00401",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.5420403480529785,
+          "margin": 0.13766109943389893
+        },
+        {
+          "id": "test_00402",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.4244982600212097,
+          "margin": 0.25820785760879517
+        },
+        {
+          "id": "test_00403",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.3871486186981201,
+          "margin": 0.25253528356552124
+        },
+        {
+          "id": "test_00404",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.6292717456817627,
+          "margin": 0.10053807497024536
+        },
+        {
+          "id": "test_00405",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.385440468788147,
+          "margin": 0.21906143426895142
+        },
+        {
+          "id": "test_00406",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4630194306373596,
+          "margin": 0.25509464740753174
+        },
+        {
+          "id": "test_00407",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.49468696117401123,
+          "margin": 0.1520056128501892
+        },
+        {
+          "id": "test_00408",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.45090681314468384,
+          "margin": 0.2786269187927246
+        },
+        {
+          "id": "test_00409",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4407745599746704,
+          "margin": 0.2829059958457947
+        },
+        {
+          "id": "test_00410",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.5432009696960449,
+          "margin": 0.16067999601364136
+        },
+        {
+          "id": "test_00411",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.6167678236961365,
+          "margin": 0.09993100166320801
+        },
+        {
+          "id": "test_00412",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.47387903928756714,
+          "margin": 0.22539788484573364
+        },
+        {
+          "id": "test_00413",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.46229541301727295,
+          "margin": 0.19495773315429688
+        },
+        {
+          "id": "test_00414",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.495536744594574,
+          "margin": 0.19741487503051758
+        },
+        {
+          "id": "test_00415",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5700914859771729,
+          "margin": 0.14332395792007446
+        },
+        {
+          "id": "test_00416",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.48242348432540894,
+          "margin": 0.2170671820640564
+        },
+        {
+          "id": "test_00417",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.30905526876449585,
+          "margin": 0.3668022155761719
+        },
+        {
+          "id": "test_00418",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5507373213768005,
+          "margin": 0.22247833013534546
+        },
+        {
+          "id": "test_00419",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5533212423324585,
+          "margin": 0.15149295330047607
+        }
+      ],
+      "unregistered_results": [
+        {
+          "id": "test_00420",
+          "distance": 0.6587618589401245,
+          "margin": 0.007792472839355469
+        },
+        {
+          "id": "test_00421",
+          "distance": 0.6852166652679443,
+          "margin": 0.01599729061126709
+        },
+        {
+          "id": "test_00422",
+          "distance": 0.7069460153579712,
+          "margin": 0.010343730449676514
+        },
+        {
+          "id": "test_00423",
+          "distance": 0.6284497380256653,
+          "margin": 0.018494784832000732
+        },
+        {
+          "id": "test_00424",
+          "distance": 0.6273530125617981,
+          "margin": 0.035754263401031494
+        },
+        {
+          "id": "test_00425",
+          "distance": 0.7584700584411621,
+          "margin": 0.0001329183578491211
+        },
+        {
+          "id": "test_00426",
+          "distance": 0.6870002746582031,
+          "margin": 0.002374887466430664
+        },
+        {
+          "id": "test_00427",
+          "distance": 0.6924708485603333,
+          "margin": 0.00012236833572387695
+        },
+        {
+          "id": "test_00428",
+          "distance": 0.6937551498413086,
+          "margin": 0.016666054725646973
+        },
+        {
+          "id": "test_00429",
+          "distance": 0.6848986744880676,
+          "margin": 0.006532013416290283
+        },
+        {
+          "id": "test_00430",
+          "distance": 0.7223402261734009,
+          "margin": 0.009759306907653809
+        },
+        {
+          "id": "test_00431",
+          "distance": 0.6551386117935181,
+          "margin": 0.006664872169494629
+        },
+        {
+          "id": "test_00432",
+          "distance": 0.7255532741546631,
+          "margin": 0.009727835655212402
+        },
+        {
+          "id": "test_00433",
+          "distance": 0.6454651355743408,
+          "margin": 0.014336943626403809
+        },
+        {
+          "id": "test_00434",
+          "distance": 0.7321295738220215,
+          "margin": 0.006562650203704834
+        },
+        {
+          "id": "test_00435",
+          "distance": 0.6961921453475952,
+          "margin": 0.01607954502105713
+        },
+        {
+          "id": "test_00436",
+          "distance": 0.6898328065872192,
+          "margin": 0.005402207374572754
+        },
+        {
+          "id": "test_00437",
+          "distance": 0.7187421321868896,
+          "margin": 0.019925057888031006
+        },
+        {
+          "id": "test_00438",
+          "distance": 0.7121597528457642,
+          "margin": 0.028147101402282715
+        },
+        {
+          "id": "test_00439",
+          "distance": 0.7130452394485474,
+          "margin": 0.008138895034790039
+        }
+      ],
+      "timing_stress": {
+        "test_offset_seconds": 0.25,
+        "strict_correct": 7,
+        "tolerant_correct": 20
+      },
+      "selective": {
+        "maximum_distance": 0.6054056286811829,
+        "known_accepted": 18,
+        "known_correct_and_accepted": 18,
+        "unregistered_accepted": 0
+      }
+    },
+    {
+      "dataset": "SoniSpeech",
+      "session": "013",
+      "scope": "one voiced example per class, separately recorded silent test, one participant",
+      "commands": 20,
+      "majority_correct": 1,
+      "pixel_correct": 6,
+      "learned_correct": 20,
+      "learned_enrolled": 20,
+      "pixel_enrolled": 20,
+      "results": [
+        {
+          "id": "test_00600",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4904089570045471,
+          "margin": 0.21591311693191528
+        },
+        {
+          "id": "test_00601",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.48400479555130005,
+          "margin": 0.2557715177536011
+        },
+        {
+          "id": "test_00602",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5670729875564575,
+          "margin": 0.12272471189498901
+        },
+        {
+          "id": "test_00603",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5990085005760193,
+          "margin": 0.08923608064651489
+        },
+        {
+          "id": "test_00604",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.3054218888282776,
+          "margin": 0.32604533433914185
+        },
+        {
+          "id": "test_00605",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.6508191823959351,
+          "margin": 0.03750187158584595
+        },
+        {
+          "id": "test_00606",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5733498334884644,
+          "margin": 0.13488197326660156
+        },
+        {
+          "id": "test_00607",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.43413567543029785,
+          "margin": 0.13480496406555176
+        },
+        {
+          "id": "test_00608",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.40796560049057007,
+          "margin": 0.19437044858932495
+        },
+        {
+          "id": "test_00609",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.49967139959335327,
+          "margin": 0.25799769163131714
+        },
+        {
+          "id": "test_00610",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.6178874969482422,
+          "margin": 0.06373167037963867
+        },
+        {
+          "id": "test_00611",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.48255085945129395,
+          "margin": 0.24046862125396729
+        },
+        {
+          "id": "test_00612",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.3724517822265625,
+          "margin": 0.25153154134750366
+        },
+        {
+          "id": "test_00613",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.3834945559501648,
+          "margin": 0.2642452120780945
+        },
+        {
+          "id": "test_00614",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4872727394104004,
+          "margin": 0.1652470827102661
+        },
+        {
+          "id": "test_00615",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.447018563747406,
+          "margin": 0.2780137062072754
+        },
+        {
+          "id": "test_00616",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5635836124420166,
+          "margin": 0.0992327332496643
+        },
+        {
+          "id": "test_00617",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4267253279685974,
+          "margin": 0.26880842447280884
+        },
+        {
+          "id": "test_00618",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.49094802141189575,
+          "margin": 0.18182414770126343
+        },
+        {
+          "id": "test_00619",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5926402807235718,
+          "margin": 0.14253413677215576
+        }
+      ],
+      "unregistered_results": [
+        {
+          "id": "test_00620",
+          "distance": 0.6852337121963501,
+          "margin": 0.00261533260345459
+        },
+        {
+          "id": "test_00621",
+          "distance": 0.7088360786437988,
+          "margin": 0.015317738056182861
+        },
+        {
+          "id": "test_00622",
+          "distance": 0.6732262969017029,
+          "margin": 0.006972551345825195
+        },
+        {
+          "id": "test_00623",
+          "distance": 0.7110807299613953,
+          "margin": 0.020093023777008057
+        },
+        {
+          "id": "test_00624",
+          "distance": 0.715323805809021,
+          "margin": 0.009011268615722656
+        },
+        {
+          "id": "test_00625",
+          "distance": 0.6637910604476929,
+          "margin": 0.023898780345916748
+        },
+        {
+          "id": "test_00626",
+          "distance": 0.5900352001190186,
+          "margin": 0.014444470405578613
+        },
+        {
+          "id": "test_00627",
+          "distance": 0.7257505059242249,
+          "margin": 0.004590809345245361
+        },
+        {
+          "id": "test_00628",
+          "distance": 0.641411542892456,
+          "margin": 0.02606666088104248
+        },
+        {
+          "id": "test_00629",
+          "distance": 0.7370318174362183,
+          "margin": 0.012238025665283203
+        },
+        {
+          "id": "test_00630",
+          "distance": 0.6656690835952759,
+          "margin": 0.007277488708496094
+        },
+        {
+          "id": "test_00631",
+          "distance": 0.621647834777832,
+          "margin": 0.03026449680328369
+        },
+        {
+          "id": "test_00632",
+          "distance": 0.6975006461143494,
+          "margin": 0.01799112558364868
+        },
+        {
+          "id": "test_00633",
+          "distance": 0.5900484919548035,
+          "margin": 0.03478085994720459
+        },
+        {
+          "id": "test_00634",
+          "distance": 0.710615336894989,
+          "margin": 0.005335867404937744
+        },
+        {
+          "id": "test_00635",
+          "distance": 0.724693238735199,
+          "margin": 0.005708515644073486
+        },
+        {
+          "id": "test_00636",
+          "distance": 0.7474391460418701,
+          "margin": 0.025254249572753906
+        },
+        {
+          "id": "test_00637",
+          "distance": 0.7929644584655762,
+          "margin": 0.008412599563598633
+        },
+        {
+          "id": "test_00638",
+          "distance": 0.6780542731285095,
+          "margin": 0.016686856746673584
+        },
+        {
+          "id": "test_00639",
+          "distance": 0.599755048751831,
+          "margin": 0.10877370834350586
+        }
+      ],
+      "timing_stress": {
+        "test_offset_seconds": 0.25,
+        "strict_correct": 12,
+        "tolerant_correct": 20
+      },
+      "selective": {
+        "maximum_distance": 0.6054056286811829,
+        "known_accepted": 18,
+        "known_correct_and_accepted": 18,
+        "unregistered_accepted": 3
+      }
+    },
+    {
+      "dataset": "SoniSpeech",
+      "session": "016",
+      "scope": "one voiced example per class, separately recorded silent test, one participant",
+      "commands": 20,
+      "majority_correct": 1,
+      "pixel_correct": 4,
+      "learned_correct": 20,
+      "learned_enrolled": 20,
+      "pixel_enrolled": 20,
+      "results": [
+        {
+          "id": "test_00750",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.3512599468231201,
+          "margin": 0.3200390338897705
+        },
+        {
+          "id": "test_00751",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.5437548160552979,
+          "margin": 0.11459219455718994
+        },
+        {
+          "id": "test_00752",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4854266047477722,
+          "margin": 0.16598963737487793
+        },
+        {
+          "id": "test_00753",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.6493485569953918,
+          "margin": 0.030221283435821533
+        },
+        {
+          "id": "test_00754",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.616201639175415,
+          "margin": 0.1021953821182251
+        },
+        {
+          "id": "test_00755",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.555128812789917,
+          "margin": 0.19439160823822021
+        },
+        {
+          "id": "test_00756",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5918964147567749,
+          "margin": 0.15492093563079834
+        },
+        {
+          "id": "test_00757",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.4731035828590393,
+          "margin": 0.1981911063194275
+        },
+        {
+          "id": "test_00758",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5634036064147949,
+          "margin": 0.1687512993812561
+        },
+        {
+          "id": "test_00759",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5210911631584167,
+          "margin": 0.22913050651550293
+        },
+        {
+          "id": "test_00760",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.43787604570388794,
+          "margin": 0.23520106077194214
+        },
+        {
+          "id": "test_00761",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.6277725696563721,
+          "margin": 0.08807516098022461
+        },
+        {
+          "id": "test_00762",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5508549213409424,
+          "margin": 0.18950968980789185
+        },
+        {
+          "id": "test_00763",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5811518430709839,
+          "margin": 0.1545701026916504
+        },
+        {
+          "id": "test_00764",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5071617960929871,
+          "margin": 0.145044207572937
+        },
+        {
+          "id": "test_00765",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.5997076630592346,
+          "margin": 0.10232037305831909
+        },
+        {
+          "id": "test_00766",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.556593656539917,
+          "margin": 0.11785578727722168
+        },
+        {
+          "id": "test_00767",
+          "learned_correct": true,
+          "pixel_correct": false,
+          "distance": 0.3725481629371643,
+          "margin": 0.2754870057106018
+        },
+        {
+          "id": "test_00768",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.4316630959510803,
+          "margin": 0.31033390760421753
+        },
+        {
+          "id": "test_00769",
+          "learned_correct": true,
+          "pixel_correct": true,
+          "distance": 0.36390066146850586,
+          "margin": 0.34629178047180176
+        }
+      ],
+      "unregistered_results": [
+        {
+          "id": "test_00770",
+          "distance": 0.6180222034454346,
+          "margin": 0.04891383647918701
+        },
+        {
+          "id": "test_00771",
+          "distance": 0.761772632598877,
+          "margin": 0.0027042031288146973
+        },
+        {
+          "id": "test_00772",
+          "distance": 0.7153255939483643,
+          "margin": 0.005001187324523926
+        },
+        {
+          "id": "test_00773",
+          "distance": 0.659419059753418,
+          "margin": 0.0171811580657959
+        },
+        {
+          "id": "test_00774",
+          "distance": 0.6729414463043213,
+          "margin": 0.004541993141174316
+        },
+        {
+          "id": "test_00775",
+          "distance": 0.6909456253051758,
+          "margin": 0.00968390703201294
+        },
+        {
+          "id": "test_00776",
+          "distance": 0.7018032073974609,
+          "margin": 0.01177966594696045
+        },
+        {
+          "id": "test_00777",
+          "distance": 0.7171857953071594,
+          "margin": 0.001984834671020508
+        },
+        {
+          "id": "test_00778",
+          "distance": 0.7391327619552612,
+          "margin": 0.023984670639038086
+        },
+        {
+          "id": "test_00779",
+          "distance": 0.6935481429100037,
+          "margin": 0.005850851535797119
+        },
+        {
+          "id": "test_00780",
+          "distance": 0.732631266117096,
+          "margin": 0.0025003552436828613
+        },
+        {
+          "id": "test_00781",
+          "distance": 0.7458989024162292,
+          "margin": 0.0008746981620788574
+        },
+        {
+          "id": "test_00782",
+          "distance": 0.607574462890625,
+          "margin": 0.020833134651184082
+        },
+        {
+          "id": "test_00783",
+          "distance": 0.6035211086273193,
+          "margin": 0.03457200527191162
+        },
+        {
+          "id": "test_00784",
+          "distance": 0.7326140403747559,
+          "margin": 0.007532000541687012
+        },
+        {
+          "id": "test_00785",
+          "distance": 0.715923547744751,
+          "margin": 0.0293084979057312
+        },
+        {
+          "id": "test_00786",
+          "distance": 0.6232590675354004,
+          "margin": 0.0504453182220459
+        },
+        {
+          "id": "test_00787",
+          "distance": 0.7302340269088745,
+          "margin": 0.005308568477630615
+        },
+        {
+          "id": "test_00788",
+          "distance": 0.7279395461082458,
+          "margin": 0.005275428295135498
+        },
+        {
+          "id": "test_00789",
+          "distance": 0.6878410577774048,
+          "margin": 0.014706194400787354
+        }
+      ],
+      "selective": {
+        "maximum_distance": 0.6054056286811829,
+        "known_accepted": 17,
+        "known_correct_and_accepted": 17,
+        "unregistered_accepted": 1
+      }
+    }
+  ]
+}

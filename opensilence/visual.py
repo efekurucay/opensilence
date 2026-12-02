@@ -39,7 +39,7 @@ class VisualReader:
         return self.cv.resize(frame, (round(width * scale), round(height * scale)),
                               interpolation=self.cv.INTER_AREA)
 
-    def read(self, frames):
+    def prepare(self, frames):
         tracker = self.tracker()
         timestamps, grays, anchors = [], [], []
         try:
@@ -60,8 +60,12 @@ class VisualReader:
         rois = self.mouth_rois([grays[i] for i in indices], [anchors[i] for i in indices])
         if rois is None:
             raise InsufficientVideo("could not extract the mouth region")
+        return rois, len(timestamps), found
+
+    def read(self, frames):
+        rois, frame_count, found = self.prepare(frames)
         text, elapsed = self.reader.read(rois)
-        return {"text": text, "frames": len(timestamps), "face_frames": found,
+        return {"text": text, "frames": frame_count, "face_frames": found,
                 "inference_seconds": round(elapsed, 3), "input": "video-only"}
 
 
@@ -84,20 +88,28 @@ def file_frames(cv, path, start, duration):
         capture.release()
 
 
-def camera_loop(reader, device, duration):
-    cv = reader.cv
-    title = "OpenSilence"
+def open_camera(cv, device):
     capture = cv.VideoCapture(device)
     if not capture.isOpened():
         capture.release()
-        raise ValueError("cannot open the camera; check camera access for the terminal")
+        raise ValueError(f"cannot open camera {device}; check camera access for the terminal")
     capture.set(cv.CAP_PROP_FRAME_WIDTH, 640)
     capture.set(cv.CAP_PROP_FRAME_HEIGHT, 480)
-    frames = []
+    return capture
+
+
+def camera_loop(reader, device, duration, side_device=None):
+    cv = reader.cv
+    title = "OpenSilence"
+    capture = open_camera(cv, device)
+    side = None
+    frames, side_frames = [], []
     started = None
     transcript = ""
     status = "Space: record / finish   C: copy   Esc: quit"
     try:
+        if side_device is not None:
+            side = open_camera(cv, side_device)
         while True:
             ok, frame = capture.read()
             if not ok:
@@ -107,6 +119,16 @@ def camera_loop(reader, device, duration):
             if started is not None:
                 frames.append((now - started, frame))
             preview = cv.flip(frame, 1)
+            if side is not None:
+                side_ok, side_frame = side.read()
+                if side_ok:
+                    side_frame = reader.resize(side_frame)
+                    if started is not None:
+                        side_frames.append((time.monotonic() - started, side_frame))
+                    height, width = preview.shape[:2]
+                    inset_width, inset_height = max(1, width // 3), max(1, height // 3)
+                    inset = cv.resize(cv.flip(side_frame, 1), (inset_width, inset_height))
+                    preview[-inset_height:, -inset_width:] = inset
             cv.putText(preview, status, (12, 32), cv.FONT_HERSHEY_SIMPLEX, .55,
                        (80, 240, 140), 2)
             for index, line in enumerate(textwrap.wrap(transcript, width=52)[:4]):
@@ -126,14 +148,22 @@ def camera_loop(reader, device, duration):
                 continue
             if started is not None and (key == ord(" ") or now - started >= duration):
                 try:
-                    result = reader.read(frames)
+                    if side is None:
+                        result = reader.read(frames)
+                    else:
+                        if side_frames and (side_frames[-1][0] - side_frames[0][0]
+                                            < 0.7 * (frames[-1][0] - frames[0][0])):
+                            side_frames.clear()
+                        result = reader.read(frames, side_frames)
                     transcript = result["text"]
                     print(json.dumps(result, ensure_ascii=False), flush=True)
-                    status = "Text in terminal   C: copy   Space: record"
+                    status = ("Text in terminal   C: copy   Space: record" if transcript
+                              else "No match   Space: record another")
                 except ValueError as exc:
                     print(f"opensilence: {exc}", file=sys.stderr, flush=True)
                     status = "Try again   Space: record"
                 frames.clear()
+                side_frames.clear()
                 started = None
             try:
                 if cv.getWindowProperty(title, cv.WND_PROP_VISIBLE) < 1:
@@ -142,6 +172,8 @@ def camera_loop(reader, device, duration):
                 return
     finally:
         capture.release()
+        if side is not None:
+            side.release()
         cv.destroyAllWindows()
 
 

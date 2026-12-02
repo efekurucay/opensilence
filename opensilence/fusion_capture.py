@@ -8,7 +8,10 @@ import time
 
 import numpy as np
 
-from .echo import RATE, echo_features, stimulus
+from .echo import (
+    CARRIER_GUARD, RATE, STEP, carrier_features, carrier_stimulus, echo_features, stimulus,
+    tone_levels, tone_stimulus,
+)
 from .protocol import Header, write_recording
 from .visual import file_frames
 
@@ -48,7 +51,8 @@ def camera_features(frames, runtime):
     return times, matrix
 
 
-def save_take(args, times, video, sensor, route, *, sensor_times=None, sensor_feature="delay"):
+def save_take(args, times, video, sensor, route, *, sensor_times=None, sensor_feature="delay",
+              sensor_offset=0):
     directory, stem = args.directory, args.take
     paths = [directory / modality / f"{stem}.jsonl" for modality in ("video", "sensor")]
     for path in paths:
@@ -70,7 +74,7 @@ def save_take(args, times, video, sensor, route, *, sensor_times=None, sensor_fe
                                rate_hz=25 if sensor_times is None else None,
                                articulation=args.articulation)
         if sensor_times is None:
-            sensor_times = (i / 25 for i in range(len(sensor)))
+            sensor_times = (sensor_offset + i / 25 for i in range(len(sensor)))
         write_recording(paths[1], sensor_header,
                         ((round(t * 1e9), row)
                          for t, row in zip(sensor_times, sensor, strict=True)))
@@ -90,6 +94,8 @@ def capture(args, audio):
     camera.set(cv.CAP_PROP_FRAME_HEIGHT, 480)
     start = None
     frames = []
+    probe = (carrier_stimulus(args.seconds) if args.probe == "carrier"
+             else stimulus(args.seconds, args.low_hz))
     try:
         while start is None or time.monotonic() - start < args.seconds:
             ok, frame = camera.read()
@@ -112,7 +118,7 @@ def capture(args, audio):
             except cv.error:
                 return
             if start is None and key == ord(" "):
-                samples = audio.playrec(stimulus(args.seconds, args.low_hz), samplerate=RATE, channels=1,
+                samples = audio.playrec(probe, samplerate=RATE, channels=1,
                                         device=(args.input, args.output), blocking=False)
                 start = time.monotonic()
         status = audio.wait()
@@ -125,18 +131,28 @@ def capture(args, audio):
     times, video = camera_features(frames, args.runtime)
     result = {"take": args.take, "video_frames": len(times)}
     try:
-        sensor, quality, contrast = echo_features(samples[:, 0], args.low_hz)
-        result.update(echo_frames=len(sensor), probe_correlation=quality,
-                      probe_contrast_db=contrast)
+        sensor, quality = analyze_probe(samples[:, 0], args)
+        result.update(echo_frames=len(sensor), **quality)
     except ValueError as exc:
         if not args.allow_camera_only:
             raise
         sensor = None
         result.update(echo_frames=0, camera_only_reason=str(exc))
-    route = "|".join([f"laptop-echo-{args.low_hz}", audio.query_devices(args.input)["name"],
+    source = "laptop-carrier" if args.probe == "carrier" else f"laptop-echo-{args.low_hz}"
+    route = "|".join([source, audio.query_devices(args.input)["name"],
                       audio.query_devices(args.output)["name"]])
-    save_take(args, times, video, sensor, route)
+    save_take(args, times, video, sensor, route,
+              sensor_feature="carrier" if args.probe == "carrier" else "delay",
+              sensor_offset=CARRIER_GUARD * STEP / RATE if args.probe == "carrier" else 0)
     print(json.dumps(result))
+
+
+def analyze_probe(samples, args):
+    if args.probe == "carrier":
+        sensor, quality = carrier_features(samples)
+        return sensor, {"carriers": quality}
+    sensor, quality, contrast = echo_features(samples, args.low_hz)
+    return sensor, {"probe_correlation": quality, "probe_contrast_db": contrast}
 
 
 def main():
@@ -144,11 +160,14 @@ def main():
     commands = parser.add_subparsers(dest="mode", required=True)
     commands.add_parser("devices", help="list devices without activating a microphone")
     bench = commands.add_parser("audio-check", help="test the probe return without camera capture")
+    tones = commands.add_parser("tone-check", help="measure direct tone coupling without saving audio")
     take = commands.add_parser("capture", help="capture a single take after a Space key press")
     dual = commands.add_parser("import-cameras", help="pair bounded clips from a Mac and phone")
-    for command in (bench, take):
+    for command in (bench, take, tones):
         command.add_argument("--input", type=int, required=True, help="input device index")
         command.add_argument("--output", type=int, required=True, help="output device index")
+    for command in (bench, take):
+        command.add_argument("--probe", choices=("chirp", "carrier"), default="chirp")
         command.add_argument("--low-hz", type=int, choices=(12000, 15000, 18000), default=18000,
                              help="start frequency of the 3 kHz sweep; lower bands are audible")
     take.add_argument("--camera", type=int, default=0)
@@ -173,12 +192,16 @@ def main():
     try:
         if args.mode == "devices":
             print(audio.query_devices())
-        elif args.mode == "audio-check":
-            samples = audio.playrec(stimulus(1.5, args.low_hz), samplerate=RATE, channels=1,
+        elif args.mode == "tone-check":
+            samples = audio.playrec(tone_stimulus(), samplerate=RATE, channels=1,
                                     device=(args.input, args.output), blocking=True)
-            profile, quality, contrast = echo_features(samples[:, 0], args.low_hz)
-            print(json.dumps({"echo_frames": len(profile), "probe_correlation": quality,
-                              "probe_contrast_db": contrast}))
+            print(json.dumps({"samplerate_hz": RATE, "tones": tone_levels(samples[:, 0])}))
+        elif args.mode == "audio-check":
+            probe = carrier_stimulus(4) if args.probe == "carrier" else stimulus(1.5, args.low_hz)
+            samples = audio.playrec(probe, samplerate=RATE, channels=1,
+                                    device=(args.input, args.output), blocking=True)
+            profile, quality = analyze_probe(samples[:, 0], args)
+            print(json.dumps({"echo_frames": len(profile), **quality}))
         elif (Path(args.take).name != args.take or args.take in {"", ".", ".."}
               or not 1 <= args.seconds <= 6):
             parser.error("use a take filename and a duration of 1–6 seconds")

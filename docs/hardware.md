@@ -5,6 +5,22 @@ The first physical milestone is a repeatable motion-sensitive RF measurement in 
 Existing headphones can also be used for a separate [acoustic experiment](headphone-audio.md).
 For the wiring, LibreVNA settings and commands from capture through prediction, use the [build guide](build.md).
 
+## What Tacit disclosed
+
+Tacit describes a radio sensor in each ear cup. Co-founder Guy Wilson says the initial
+prototype used a benchtop VNA and that a later prototype fit frequency-sweeping electronics
+inside an ear cup. The company describes antenna coupling and sweep speed as engineering
+constraints. [Tacit technology](https://www.tacit.ai/technology) · [Tacit founder's technical account](https://www.tacit.ai/journal/chasing-silent-speech)
+
+One example in US12198698B2 describes 51 frequencies across 500 MHz to 1.5 GHz and
+cross-head transmission measured as S21. Figure 29 describes a separate 101-point trace
+with a 4 ms time step. These are disclosed examples. The shipping device's frequency grid
+and acquisition rate are unconfirmed. [US12198698B2](https://patents.google.com/patent/US12198698B2/en)
+
+OpenSilence's stock Mac acoustic bench measures amplitude and phase through its speaker
+and microphone at audio frequencies. The RF bench records complex transmission data
+from a separate instrument. [Acoustic bench](fusion.md)
+
 ## Bill of materials for the bench
 
 | Item | Decision or measurement it supports |

@@ -13,7 +13,23 @@ OpenSilence is a research toolkit for recording speech-related sensor signals, c
 
 [Project site](https://efekurucay.com/opensilence/) · [Build a prototype](docs/build.md) · [Reproduce the results](docs/validation.md) · [Read the recording protocol](docs/protocol.md) · [Test existing headphones](docs/headphone-audio.md)
 
-## Try silent dictation with a camera
+## Teach OpenSilence commands with your camera
+
+On an Apple-silicon Mac, record a few examples of each command with the built-in webcam
+or import them from local phone videos. You can choose any text for a command label.
+This mode uses video only and runs locally.
+
+```sh
+bash scripts/setup-visual.sh
+runs/visual/.venv/bin/python -m opensilence.personal record runs/my-commands --label "müziği aç"
+runs/visual/.venv/bin/python -m opensilence.personal record runs/my-commands --label "sesi azalt"
+runs/visual/.venv/bin/python -m opensilence.personal camera runs/my-commands
+```
+
+Press **Space** to start and finish each take. See [personal commands](docs/visual.md#personal-commands)
+for video import, two-camera matching, and the benchmark on genuinely silent clips.
+
+## Try free-form camera dictation
 
 On an Apple-silicon Mac, the [video-only mode](docs/visual.md) uses the built-in webcam or a phone video. The English research checkpoint runs locally with explicit start and stop controls.
 

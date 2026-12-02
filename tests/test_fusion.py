@@ -4,7 +4,10 @@ from pathlib import Path
 
 import numpy as np
 
-from opensilence.echo import echo_features, stimulus
+from opensilence.echo import (
+    RATE, TONES, carrier_features, carrier_stimulus, echo_features, stimulus, tone_levels,
+    tone_stimulus,
+)
 from opensilence.fusion import FusionModel, evaluate_fusion, fit_fusion, pairs
 from opensilence.protocol import Header, Recording, write_recording
 
@@ -67,6 +70,27 @@ class FusionTest(unittest.TestCase):
 
 
 class EchoTest(unittest.TestCase):
+    def test_carrier_features_detect_phase_changes_and_reject_mute(self):
+        source = carrier_stimulus(2)
+        time = np.arange(len(source)) / RATE
+        phase = np.clip((time - .8) / .4, 0, 1) * .6
+        source += .004 * (np.sin(2 * np.pi * 20_000 * time + phase)
+                          - np.sin(2 * np.pi * 20_000 * time))
+        features, quality = carrier_features(source)
+        self.assertEqual([row["hz"] for row in quality], [18_000, 20_000, 21_000])
+        self.assertAlmostEqual(float(features[-1, 3]), .6, places=3)
+        self.assertAlmostEqual(float(features[-1, 1]), 0, places=3)
+        with self.assertRaisesRegex(ValueError, "weak carrier"):
+            carrier_features(np.zeros_like(source))
+
+    def test_tone_strength_distinguishes_transmission_from_mute(self):
+        transmitted = tone_stimulus()
+        return_path = np.pad(transmitted * .01, (512, 0))[:len(transmitted)]
+        tones = tone_levels(return_path)
+        self.assertEqual([row["hz"] for row in tones], list(TONES))
+        self.assertTrue(all(row["contrast_db"] > 20 for row in tones))
+        self.assertTrue(all(row["amplitude"] == 0 for row in tone_levels(np.zeros_like(transmitted))))
+
     def test_return_survives_delay_and_rejects_unrelated_microphone_audio(self):
         source = stimulus(1.5)
         noise = np.random.default_rng(9).normal(0, .0001, len(source))

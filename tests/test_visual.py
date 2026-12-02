@@ -5,6 +5,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+import numpy as np
+
 from opensilence.visual import camera_loop, file_frames
 
 
@@ -75,3 +77,29 @@ class FileFramesTest(unittest.TestCase):
         self.assertEqual(seen, [(0.1, "a"), (0.6, "b")])
         self.assertIn("visual result", output.getvalue())
         capture.release.assert_called_once()
+
+    def test_two_cameras_supply_independently_timestamped_frames(self):
+        cv = Mock()
+        front, side = Mock(), Mock()
+        cv.VideoCapture.side_effect = [front, side]
+        front.read.return_value = True, np.full((9, 9, 3), 1)
+        side.read.return_value = True, np.full((9, 9, 3), 2)
+        cv.flip.side_effect = lambda frame, code: frame.copy()
+        cv.resize.side_effect = lambda frame, size: frame[:size[1], :size[0]]
+        cv.waitKey.side_effect = [ord(" "), 0, ord(" "), 27]
+        cv.getWindowProperty.return_value = 1
+        seen = []
+
+        def recognize(frames, side_frames):
+            seen.extend((timestamp, int(frame[0, 0, 0])) for timestamp, frame in frames + side_frames)
+            return {"text": "paired result"}
+
+        reader = SimpleNamespace(cv=cv, resize=lambda frame: frame, read=recognize)
+        with (
+            patch("opensilence.visual.time.monotonic", side_effect=[0, .1, .2, .5, .6, .7]),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            camera_loop(reader, 0, 8, side_device=1)
+        self.assertEqual(seen, [(.1, 1), (.5, 1), (.2, 2), (.6, 2)])
+        front.release.assert_called_once()
+        side.release.assert_called_once()

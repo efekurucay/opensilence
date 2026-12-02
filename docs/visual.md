@@ -1,4 +1,4 @@
-# Silent dictation with a Mac or phone camera
+# Silent speech with a Mac or phone camera
 
 The video mode reads English from visible mouth movements on your computer. The Mac's built-in camera is enough to start. A phone video works as an input file, and an iPhone may appear as an additional Mac camera when [Continuity Camera](https://support.apple.com/en-us/102546) is available. A wired or Bluetooth headset can stay connected for listening. The recognizer does not open its microphone.
 
@@ -20,6 +20,132 @@ runs/visual/.venv/bin/python -m opensilence.visual file phone-video.mp4 --start 
 ```
 
 The tool decodes bounded clips on the CPU. It reads only video frames and runs locally after setup. Auto-AVSR uses MediaPipe-aligned mouth crops, a visual sequence encoder and a decoder with beam search. The default runtime uses no separate language-model download. Visible lip motion and good framing matter. The shipped checkpoint is English. Turkish and continuous hands-free segmentation need evaluation and a suitable model.
+
+## Personal commands
+
+Teach the recognizer which phrase to return for a mouth movement. The text label can be
+any Unicode string. For example, `sesi azalt` can be a label assigned to your own recorded
+example. The recognizer compares visual examples directly and does not tokenize the label.
+A command returns text for review or copying.
+
+```sh
+runs/visual/.venv/bin/python -m opensilence.personal record runs/my-commands --label "müziği aç"
+runs/visual/.venv/bin/python -m opensilence.personal record runs/my-commands --label "sesi azalt"
+runs/visual/.venv/bin/python -m opensilence.personal camera runs/my-commands
+```
+
+Record each example silently while facing the camera. **Space** starts and finishes a take,
+**C** copies the result on a Mac, and **Esc** closes the preview. You can take several
+examples of the same label before closing its recording window. Try at least two distinct
+commands. Include multiple examples when your pace, lighting or position changes.
+The examples store embeddings and the label in local `.npz` files. The webcam leaves
+raw frames in memory for the duration of the take and opens no microphone.
+
+Phone clips can be enrolled and tested from the terminal:
+
+```sh
+runs/visual/.venv/bin/python -m opensilence.personal learn-video runs/my-commands phone-enroll.mp4 \
+  --start 1 --seconds 3 --label "sesi azalt"
+runs/visual/.venv/bin/python -m opensilence.personal file runs/my-commands phone-test.mp4 \
+  --start 2 --seconds 3
+```
+
+The model samples the Auto-AVSR encoder's trajectory at 32 equally spaced positions
+and compares per-position cosine similarity across shifts of up to four positions.
+Each command takes the score of its best
+example, and the gap to the next different command is the margin. Lower distance
+means a closer match. Use `--maximum-distance` or `--minimum-margin` to decline weak
+or ambiguous predictions. The scores are similarity measurements. Choose thresholds
+with a fresh batch of your registered phrases and unrelated mouth movements for your
+own camera and lighting. The default distance threshold permits the entire distance range.
+
+Use `record` or `learn-video` to save fresh takes of each registered label in
+`runs/gate-known`. Save rest, unrelated silent phrases and other mouth movements in
+`runs/gate-other` with an arbitrary label such as `control`. Estimate a distance threshold
+from those folders:
+
+```sh
+runs/visual/.venv/bin/python -m opensilence.personal calibrate \
+  runs/my-commands runs/gate-known runs/gate-other
+```
+
+Pass the reported `maximum_distance` as `--maximum-distance` to `camera` or `file`.
+Check correct matches and unwanted matches on another fresh set before relying on the
+threshold. The calibration command uses the front view's example bank.
+
+### Two camera views
+
+If macOS exposes the iPhone and webcam as two camera devices, enroll and test in
+one preview. Replace the device indices with your pair:
+
+```sh
+runs/visual/.venv/bin/python -m opensilence.personal record runs/two-views \
+  --device 0 --side-device 1 --label "sesi azalt"
+# Repeat for a second label.
+runs/visual/.venv/bin/python -m opensilence.personal camera runs/two-views --device 0 --side-device 1
+```
+
+The smaller preview shows the second camera. Live acquisition uses separate arrival
+timestamps and processes the takes after you finish. Simultaneous device availability
+depends on macOS and the camera route.
+
+#### Import two clips
+
+Record a take simultaneously with a Mac and a phone in two positions that can see your
+lips. Choose the same movement interval in both clips with a shared visual start cue.
+For each label, enroll a paired example with matching front and side videos, then test
+on freshly recorded pairs:
+
+```sh
+runs/visual/.venv/bin/python -m opensilence.personal learn-video runs/two-views mac-enroll.mp4 \
+  --start 1.1 --side-video phone-enroll.mp4 --side-start 1.8 --seconds 3 --label "sesi azalt"
+# Repeat with a paired example of at least one other label.
+runs/visual/.venv/bin/python -m opensilence.personal file runs/two-views mac-test.mp4 \
+  --start 0.5 --side-video phone-test.mp4 --side-start 1.2 --seconds 3
+```
+
+The two views compare the take against separate example banks. If both track the mouth,
+the recognizer averages each command's two distances. Set `--side-weight` to change the
+relative weight when both cameras track. If tracking fails in one view, prediction uses the
+remaining view. Command recognition rate from physically independent angles still needs
+measurement. See [sensor fusion](fusion.md) for the separate acoustic bench.
+
+### Personal-command benchmark
+
+We enrolled the first 20 phrases of each SoniSpeech eval session with one voiced example
+per phrase. We classified separate, silently articulated recordings of the same phrases.
+All sessions are from one participant. The three test sessions have different phrases from
+development session 001. Every session used its own enrollment examples.
+
+| SoniSpeech session | Learned camera | Pixel baseline | Correct accepted with gate | Unregistered accepted with gate |
+| --- | ---: | ---: | ---: | ---: |
+| 001, development | 20/20 | 4/20 | 20/20 | 0/20 |
+| 009, test | 20/20 | 7/20 | 18/20 | 0/20 |
+| 013, test | 20/20 | 6/20 | 18/20 | 3/20 |
+| 016, test | 20/20 | 4/20 | 17/20 | 1/20 |
+
+The learned and pixel columns evaluate 20-way retrieval with the supplied clip boundaries.
+The gate uses the same distance threshold in every row, chosen using only session 001.
+The negative set is 20 other silently articulated phrases per session. It does not include
+chewing, casual movements or idle camera video. On the three test sessions the gate
+returned 53 correct registered matches out of 60 and falsely accepted 4 out of 60
+unregistered phrases. [Result JSON](results/personal-commands.json)
+
+For a timing stress test, we moved the extraction window 250 ms later on the known
+phrases in test sessions 009 and 013. Directly aligned embeddings retrieved 19/40,
+and allowing up to four positions of shift retrieved 40/40. The clips still came
+from the same participant and the same cameras. This is controlled boundary jitter.
+It does not measure unattended webcam segmentation or cross-speaker accuracy.
+
+```sh
+runs/visual/.venv/bin/python -m scripts.benchmark_commands --session 001 --timing-stress --calibrate
+runs/visual/.venv/bin/python -m scripts.benchmark_commands --session 009 --timing-stress --maximum-distance 0.6054056
+runs/visual/.venv/bin/python -m scripts.benchmark_commands --session 013 --timing-stress --maximum-distance 0.6054056
+runs/visual/.venv/bin/python -m scripts.benchmark_commands --session 016 --maximum-distance 0.6054056
+```
+
+Related research includes [LipLearner](https://arxiv.org/abs/2302.05907), which studied
+few-shot silent command enrollment from visual speech representations.
 
 ## What was measured
 

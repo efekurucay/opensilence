@@ -2,12 +2,176 @@
   "hardware": "MacBook Pro M5 built-in microphone and speakers",
   "test": "stationary duplex acoustic probe",
   "sample_rate_hz": 48000,
-  "digital_peak_amplitude": 0.02,
-  "minimum_match": 0.25,
-  "minimum_contrast_db": 6,
-  "bands": [
-    {"low_hz": 18000, "high_hz": 21000, "match": 0.12, "contrast_db": 3.4, "accepted": false},
-    {"low_hz": 15000, "high_hz": 18000, "match": 0.20, "contrast_db": 2.7, "accepted": false},
-    {"low_hz": 12000, "high_hz": 15000, "match": 0.10, "contrast_db": -0.9, "accepted": false}
-  ]
+  "input_volume_percent": 27,
+  "unmuted_output_volume_percent": 12,
+  "chirp": {
+    "digital_peak_amplitude": 0.02,
+    "minimum_match": 0.25,
+    "minimum_contrast_db": 6,
+    "bands": [
+      {
+        "low_hz": 12000,
+        "high_hz": 15000,
+        "match": 0.15,
+        "contrast_db": -1.1,
+        "accepted": false
+      },
+      {
+        "low_hz": 15000,
+        "high_hz": 18000,
+        "match": 0.2,
+        "contrast_db": 0.7,
+        "accepted": false
+      },
+      {
+        "low_hz": 18000,
+        "high_hz": 21000,
+        "match": 0.14,
+        "contrast_db": 0.5,
+        "accepted": false
+      }
+    ]
+  },
+  "tone": {
+    "digital_peak_amplitude": 0.012,
+    "active": [
+      {
+        "hz": 12000,
+        "contrast_db": 7.93,
+        "amplitude": 4e-08
+      },
+      {
+        "hz": 14000,
+        "contrast_db": 17.11,
+        "amplitude": 8.18e-06
+      },
+      {
+        "hz": 16000,
+        "contrast_db": 8.75,
+        "amplitude": 3.87e-06
+      },
+      {
+        "hz": 17000,
+        "contrast_db": 16.97,
+        "amplitude": 1.036e-05
+      },
+      {
+        "hz": 18000,
+        "contrast_db": 16.29,
+        "amplitude": 9.05e-06
+      },
+      {
+        "hz": 19000,
+        "contrast_db": 16.03,
+        "amplitude": 1.177e-05
+      },
+      {
+        "hz": 20000,
+        "contrast_db": 16.25,
+        "amplitude": 1.976e-05
+      },
+      {
+        "hz": 21000,
+        "contrast_db": 16.71,
+        "amplitude": 2.155e-05
+      }
+    ],
+    "muted": [
+      {
+        "hz": 12000,
+        "contrast_db": -5.6,
+        "amplitude": 0.0
+      },
+      {
+        "hz": 14000,
+        "contrast_db": 3.43,
+        "amplitude": 8.3e-07
+      },
+      {
+        "hz": 16000,
+        "contrast_db": 13.55,
+        "amplitude": 1.38e-06
+      },
+      {
+        "hz": 17000,
+        "contrast_db": 4.4,
+        "amplitude": 3.5e-07
+      },
+      {
+        "hz": 18000,
+        "contrast_db": 5.05,
+        "amplitude": 2.6e-07
+      },
+      {
+        "hz": 19000,
+        "contrast_db": 7.67,
+        "amplitude": 3e-07
+      },
+      {
+        "hz": 20000,
+        "contrast_db": -1.57,
+        "amplitude": 1.4e-07
+      },
+      {
+        "hz": 21000,
+        "contrast_db": -6.33,
+        "amplitude": 8e-08
+      }
+    ]
+  },
+  "simultaneous_carrier": {
+    "digital_peak_amplitude_per_frequency": 0.004,
+    "tone_length_seconds": 4,
+    "window_seconds": 0.04,
+    "minimum_contrast_db": 12,
+    "muted_accepted": false,
+    "active_runs": [
+      {
+        "echo_frames": 90,
+        "carriers": [
+          {
+            "hz": 18000,
+            "contrast_db": 39.049,
+            "amplitude_iqr_db": 0.26,
+            "phase_step_p95_rad": 0.054
+          },
+          {
+            "hz": 20000,
+            "contrast_db": 46.935,
+            "amplitude_iqr_db": 0.238,
+            "phase_step_p95_rad": 0.011
+          },
+          {
+            "hz": 21000,
+            "contrast_db": 47.929,
+            "amplitude_iqr_db": 0.203,
+            "phase_step_p95_rad": 0.009
+          }
+        ]
+      },
+      {
+        "echo_frames": 90,
+        "carriers": [
+          {
+            "hz": 18000,
+            "contrast_db": 38.556,
+            "amplitude_iqr_db": 0.289,
+            "phase_step_p95_rad": 0.055
+          },
+          {
+            "hz": 20000,
+            "contrast_db": 46.064,
+            "amplitude_iqr_db": 0.297,
+            "phase_step_p95_rad": 0.013
+          },
+          {
+            "hz": 21000,
+            "contrast_db": 47.24,
+            "amplitude_iqr_db": 0.244,
+            "phase_step_p95_rad": 0.012
+          }
+        ]
+      }
+    ]
+  }
 }

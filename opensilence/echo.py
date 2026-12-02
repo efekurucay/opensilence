@@ -4,6 +4,86 @@ import numpy as np
 
 RATE = 48_000
 STEP = RATE // 25
+TONES = (12_000, 14_000, 16_000, 17_000, 18_000, 19_000, 20_000, 21_000)
+TONE_SLOT = 16_800
+TONE_LENGTH = 9_600
+CARRIERS = (18_000, 20_000, 21_000)
+CARRIER_OFFSETS = (-150, -100, 100, 150)
+CARRIER_GUARD = 5
+
+
+def tone_stimulus():
+    each = np.arange(TONE_LENGTH) / RATE
+    ramp = np.hanning(960)
+    window = np.ones(TONE_LENGTH)
+    window[:480], window[-480:] = ramp[:480], ramp[-480:]
+    output = np.zeros((len(TONES), TONE_SLOT), dtype=np.float32)
+    for index, frequency in enumerate(TONES):
+        output[index, 2400:2400 + TONE_LENGTH] = 0.012 * window * np.sin(2 * np.pi * frequency * each)
+    return output.ravel()
+
+
+def tone_levels(samples):
+    samples = np.asarray(samples)
+    if samples.shape != (len(TONES) * TONE_SLOT,) or not np.isfinite(samples).all():
+        raise ValueError("expected a complete finite mono tone check")
+    size = 4096
+    window = np.hanning(size)
+    time = np.arange(size) / RATE
+
+    def amplitude(start, frequency):
+        oscillator = window * np.exp(-2j * np.pi * frequency * time)
+        return abs(np.dot(samples[start:start + size], oscillator))
+
+    results = []
+    for index, frequency in enumerate(TONES):
+        start = index * TONE_SLOT
+        on = amplitude(start + 5600, frequency)
+        floor = [amplitude(start + 5600, frequency + offset) for offset in (-120, -60, 60, 120)]
+        floor.extend([amplitude(max(0, start - 3200), frequency),
+                      amplitude(start + 12500, frequency)])
+        contrast = 20 * np.log10(max(on, 1e-9) / max(float(np.median(floor)), 1e-9))
+        results.append({"hz": frequency, "contrast_db": round(float(contrast), 2),
+                        "amplitude": round(float(2 * on / window.sum()), 8)})
+    return results
+
+
+def carrier_stimulus(seconds):
+    time = np.arange(STEP * int(np.ceil(seconds * RATE / STEP))) / RATE
+    edge = np.minimum(np.minimum(time * 50, (time[-1] - time) * 50), 1)
+    waveform = sum(0.004 * np.sin(2 * np.pi * frequency * time) for frequency in CARRIERS)
+    return (waveform * edge).astype(np.float32)
+
+
+def carrier_features(samples):
+    samples = np.asarray(samples)
+    if samples.ndim != 1 or len(samples) < STEP * (2 * CARRIER_GUARD + 12) or not np.isfinite(samples).all():
+        raise ValueError("record a finite mono carrier take of at least one second")
+    blocks = samples[:len(samples) // STEP * STEP].reshape(-1, STEP)
+    blocks = blocks[CARRIER_GUARD:-CARRIER_GUARD]
+    time = np.arange(STEP) / RATE
+    window = np.hanning(STEP)
+    features = []
+    quality = []
+    for frequency in CARRIERS:
+        bins = frequency + np.array([0, *CARRIER_OFFSETS])
+        reference = window * np.exp(-2j * np.pi * bins[:, None] * time)
+        response = blocks @ reference.T
+        signal = response[:, 0]
+        magnitude = 20 * np.log10(np.maximum(abs(signal), 1e-12))
+        phase = np.unwrap(np.angle(signal))
+        contrast = 20 * np.log10(max(float(np.median(abs(signal))), 1e-12)
+                                 / max(float(np.median(abs(response[:, 1:]))), 1e-12))
+        quality.append({
+            "hz": frequency, "contrast_db": round(float(contrast), 3),
+            "amplitude_iqr_db": round(float(np.percentile(magnitude, 75)
+                                           - np.percentile(magnitude, 25)), 3),
+            "phase_step_p95_rad": round(float(np.percentile(abs(np.diff(phase)), 95)), 3),
+        })
+        features.extend([magnitude - magnitude[0], phase - phase[0]])
+    if min(row["contrast_db"] for row in quality) < 12:
+        raise ValueError("weak carrier return; at least one carrier had less than 12 dB contrast")
+    return np.stack(features, axis=1).astype(np.float32), quality
 
 
 def chirp(low_hz=18_000):
