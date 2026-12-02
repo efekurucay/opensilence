@@ -13,6 +13,18 @@ OpenSilence uses independent code and a public data format. The first experiment
 | [Cornell SoniSpeech](https://doi.org/10.7298/xjjr-9m85) | 34 hours of ultrasound echo, audio and video, including silent takes and open-vocabulary baseline. | Acoustic sensing and CC BY-NC 4.0 data. Use within its terms. |
 | [Tacit engineering write-up](https://www.tacit.ai/journal/chasing-silent-speech), [US device patent](https://patents.google.com/patent/US12198698B1/en), [US method patent](https://patents.google.com/patent/US12469488B2/en) | Public discussion of RF channel sensing, headset integration and cross-user generalization. | The project's MIT license covers OpenSilence contributions. Third-party patents, datasets and hardware designs have their own terms. These records do not provide a manufacturing specification for Tacit's product. |
 
+## Headphone and contact sensors
+
+| Source | Signal and data | Relevance to the Mac |
+| --- | --- | --- |
+| [Apple Core Motion](https://developer.apple.com/videos/play/wwdc2023/10179/) | Compatible spatial-audio devices expose acceleration, rotation rate and attitude. A binaural pair can switch which earbud reports motion. | Use the public motion API and verify the actual stream on each device. The API describes motion access. |
+| [MuteIt, ACM IMWUT 2022](https://doi.org/10.1145/3550281) | Two IMUs mounted on an ear hook track jaw motion. The study used a 100-word evaluation and 20 participants. | Placement and a second spatial measurement are part of the tested system. |
+| [QuietSync, ACM ICMI 2024](https://doi.org/10.1145/3678957.3685720) | A near-jaw IMU and dry contact electrodes reached 94.2% on 12 commands with nine participants. | Tests complementarity between rotation and muscle signals, with the sensor positions defined by the prototype. |
+| [ReHEarSSE, ACM CHI 2024](https://doi.org/10.1145/3613904.3642095) | Ultrasound from an ANC earbud, with its inward-facing microphone wired out by the researchers. It scored 89.3% on 100 unseen words spelled letter by letter. | An exposed ear-canal audio path and a spelling protocol were part of the result. |
+| [InvisiSpeech, ACM UIST 2026](https://siplab.org/projects/InvisiSpeech) | A tooth-coupled vibration sensor with a personalized decoder scored 91.54% seated, 86.27% in noise, and 47.63% walking across 50 commands and 15 people. | The sensor is mechanically coupled to a molar. An exploratory free-form check involved ten takes from one participant. |
+
+For the hardware available to OpenSilence, collect the same silent takes from the camera and headset, including quiet rest, head turns and headset refitting. Compare the two inputs independently and together on held-out takes. See [the synchronization and evaluation procedure](fusion.md#headphone-motion-on-macos).
+
 ## Road to continuous RF dictation
 
 First show that a wearable fixture captures repeatable changes for silent articulation. Then measure predefined command recognition with no-motion and nuisance controls, keeping users and sessions separate as appropriate. Only then use a richer sentence corpus to compare CTC and other decoders under disjoint speakers and text. Compare sensor-only results against any language model or personalization before attributing gains to sensing. See [validation](validation.md).
