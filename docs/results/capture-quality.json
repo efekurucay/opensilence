@@ -1,0 +1,145 @@
+{
+  "dataset": "SoniSpeech",
+  "source": "https://doi.org/10.7298/xjjr-9m85",
+  "speakers": 1,
+  "input": "Originally silent full-face video replay with synthetic timing and still controls",
+  "personal_aperture_threshold": 0.025,
+  "sessions": {
+    "009": {
+      "clean": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 20
+      },
+      "warmup_untrimmed": {
+        "takes": 20,
+        "prepared": 15,
+        "passed_motion_gate": 15,
+        "Face tracking lost": 5
+      },
+      "warmup_trimmed": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 20
+      },
+      "half_rate": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 20
+      },
+      "gap": {
+        "takes": 20,
+        "prepared": 0,
+        "passed_motion_gate": 0,
+        "Camera frames missing": 20
+      },
+      "still": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 0
+      }
+    },
+    "013": {
+      "clean": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 20
+      },
+      "warmup_untrimmed": {
+        "takes": 20,
+        "prepared": 12,
+        "passed_motion_gate": 12,
+        "Face tracking lost": 8
+      },
+      "warmup_trimmed": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 20
+      },
+      "half_rate": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 20
+      },
+      "gap": {
+        "takes": 20,
+        "prepared": 0,
+        "passed_motion_gate": 0,
+        "Camera frames missing": 20
+      },
+      "still": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 0
+      }
+    },
+    "016": {
+      "clean": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 20
+      },
+      "warmup_untrimmed": {
+        "takes": 20,
+        "prepared": 15,
+        "passed_motion_gate": 15,
+        "Face tracking lost": 5
+      },
+      "warmup_trimmed": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 20
+      },
+      "half_rate": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 20
+      },
+      "gap": {
+        "takes": 20,
+        "prepared": 0,
+        "passed_motion_gate": 0,
+        "Camera frames missing": 20
+      },
+      "still": {
+        "takes": 20,
+        "prepared": 20,
+        "passed_motion_gate": 0
+      }
+    }
+  },
+  "combined": {
+    "clean": {
+      "takes": 60,
+      "prepared": 60,
+      "passed_motion_gate": 60
+    },
+    "warmup_untrimmed": {
+      "takes": 60,
+      "prepared": 42,
+      "passed_motion_gate": 42,
+      "Face tracking lost": 18
+    },
+    "warmup_trimmed": {
+      "takes": 60,
+      "prepared": 60,
+      "passed_motion_gate": 60
+    },
+    "half_rate": {
+      "takes": 60,
+      "prepared": 60,
+      "passed_motion_gate": 60
+    },
+    "gap": {
+      "takes": 60,
+      "prepared": 0,
+      "passed_motion_gate": 0,
+      "Camera frames missing": 60
+    },
+    "still": {
+      "takes": 60,
+      "prepared": 60,
+      "passed_motion_gate": 0
+    }
+  }
+}

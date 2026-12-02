@@ -1,6 +1,6 @@
 # OpenSilence for Mac
 
-[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.5/OpenSilence.dmg) · Apple silicon · macOS 14 or later
+[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.6/OpenSilence.dmg) · Apple silicon · macOS 14 or later
 
 OpenSilence is a menu bar app for camera-based silent speech. It runs recognition on
 your Mac and can insert the result into the focused text field. The free dictation
@@ -89,6 +89,26 @@ runs/visual/.venv/bin/python -m scripts.benchmark_mac_endpoints --encoder-device
 
 The Personal Commands menu shows progress until two distinct phrases have been
 taught. Repetitions increase the example count for that phrase.
+
+### Practice with new takes
+
+Once two distinct phrases are taught, select **Practice Personal Commands…**.
+Start and stop each take using the recording shortcut. Wait for the overlay to
+show the instruction. The round uses two takes per phrase for up to four
+taught phrases, one still-mouth control, and two untaught phrases of your
+choice. Choose **Last Practice Results…** for separate counts. The round
+keeps results in memory and does not train on the practice takes.
+
+The [capture checks](results/capture-quality.json) use 60 genuinely silent,
+full-face takes from one SoniSpeech participant. All 60 passed after a
+simulated startup blackout was removed at the first face-tracking cue, and
+all 60 passed at half the source frame rate. An interruption in the middle
+of the video caused all 60 takes to be rejected. Replaying one still frame
+per take produced no motion passes. The benchmark measures capture quality.
+
+```sh
+runs/visual/.venv/bin/python -m scripts.benchmark_capture_quality
+```
 
 Personal Commands can use Turkish labels and labels in other languages. The app
 stores the label and visual embedding in the local Commands folder. It does
