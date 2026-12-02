@@ -97,6 +97,10 @@ figcaption { min-height: 44px; padding-top: 17px; color: #d3dacd; font-size: 13p
   .metrics article:last-child { border-bottom: 0; }
   .metrics strong { font-size: 76px; }
 }
+@media (max-width: 410px) {
+  .site-header { flex-wrap: wrap; gap: 5px; padding-block: 10px; }
+  .site-header nav { width: 100%; gap: 20px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
