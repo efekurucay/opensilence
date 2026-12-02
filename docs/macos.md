@@ -1,6 +1,6 @@
 # OpenSilence for Mac
 
-[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.4/OpenSilence.dmg) · Apple silicon · macOS 14 or later
+[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.5/OpenSilence.dmg) · Apple silicon · macOS 14 or later
 
 OpenSilence is a menu bar app for camera-based silent speech. It runs recognition on
 your Mac and can insert the result into the focused text field. The free dictation
@@ -42,7 +42,10 @@ another process has not updated the clipboard in the meantime.
 The **Camera** submenu lets you choose a built-in camera, USB camera or iPhone
 Continuity Camera when macOS lists it. **System Default** follows macOS. [Continuity Camera setup](https://support.apple.com/en-us/102546)
 
-Keep your face in frame in even light and keep your lips visible. The app rejects
+Keep your face in frame in even light and keep your lips visible.
+Wait for **Mouth your phrase** after starting a take. **Face the camera** means
+the face tracker needs a clearer view. The menu keeps the detailed reason after
+a failed take. The app rejects
 open dictation takes with insufficient visible lip movement. This was tested on
 40 silent utterances and 40 fixed-mouth controls made from silent clips of one
 participant. Live webcam behavior and different users need separate measurement.
@@ -83,6 +86,9 @@ runs/visual/.venv/bin/python -m scripts.benchmark_mac_endpoints --encoder-device
 3. Repeat for another distinct command. Select **Personal Commands** when you have
    at least two commands, then record as usual. Each successful take returns the
    text label of the closest learned example.
+
+The Personal Commands menu shows progress until two distinct phrases have been
+taught. Repetitions increase the example count for that phrase.
 
 Personal Commands can use Turkish labels and labels in other languages. The app
 stores the label and visual embedding in the local Commands folder. It does
