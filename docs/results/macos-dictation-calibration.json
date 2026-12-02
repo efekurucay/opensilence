@@ -1,0 +1,316 @@
+{
+  "dataset": "SoniSpeech",
+  "input": "video-only",
+  "participants": 1,
+  "development_session": "001",
+  "held_out_sessions": [
+    "009",
+    "018"
+  ],
+  "baseline": {
+    "009": {
+      "word_edits": 181,
+      "reference_words": 250,
+      "wer": 0.724,
+      "exact": 0,
+      "clips": 20
+    },
+    "018": {
+      "word_edits": 150,
+      "reference_words": 239,
+      "wer": 0.6276150627615062,
+      "exact": 0,
+      "clips": 20
+    }
+  },
+  "trials": [
+    {
+      "train_session": "005",
+      "training_clips": 5,
+      "epoch": 11,
+      "weight": 0.1,
+      "held_out": {
+        "009": {
+          "word_edits": 182,
+          "reference_words": 250,
+          "wer": 0.728,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 150,
+          "reference_words": 239,
+          "wer": 0.6276150627615062,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 29.755,
+      "fit_seconds_with_selection": 20.18048845899466
+    },
+    {
+      "train_session": "005",
+      "training_clips": 10,
+      "epoch": 9,
+      "weight": 0.1,
+      "held_out": {
+        "009": {
+          "word_edits": 183,
+          "reference_words": 250,
+          "wer": 0.732,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 153,
+          "reference_words": 239,
+          "wer": 0.6401673640167364,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 50.029,
+      "fit_seconds_with_selection": 20.949549458004185
+    },
+    {
+      "train_session": "005",
+      "training_clips": 20,
+      "epoch": 9,
+      "weight": 0.1,
+      "held_out": {
+        "009": {
+          "word_edits": 183,
+          "reference_words": 250,
+          "wer": 0.732,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 150,
+          "reference_words": 239,
+          "wer": 0.6276150627615062,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 100.676,
+      "fit_seconds_with_selection": 20.31226437499572
+    },
+    {
+      "train_session": "005",
+      "training_clips": 40,
+      "epoch": 11,
+      "weight": 0.1,
+      "held_out": {
+        "009": {
+          "word_edits": 181,
+          "reference_words": 250,
+          "wer": 0.724,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 150,
+          "reference_words": 239,
+          "wer": 0.6276150627615062,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 210.701,
+      "fit_seconds_with_selection": 22.757919958006823
+    },
+    {
+      "train_session": "015",
+      "training_clips": 5,
+      "epoch": 1,
+      "weight": 0.1,
+      "held_out": {
+        "009": {
+          "word_edits": 181,
+          "reference_words": 250,
+          "wer": 0.724,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 153,
+          "reference_words": 239,
+          "wer": 0.6401673640167364,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 24.129,
+      "fit_seconds_with_selection": 19.0724624160066
+    },
+    {
+      "train_session": "015",
+      "training_clips": 10,
+      "epoch": 12,
+      "weight": 0.1,
+      "held_out": {
+        "009": {
+          "word_edits": 183,
+          "reference_words": 250,
+          "wer": 0.732,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 151,
+          "reference_words": 239,
+          "wer": 0.6317991631799164,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 52.518,
+      "fit_seconds_with_selection": 25.55845529200451
+    },
+    {
+      "train_session": "015",
+      "training_clips": 20,
+      "epoch": 6,
+      "weight": 0.1,
+      "held_out": {
+        "009": {
+          "word_edits": 182,
+          "reference_words": 250,
+          "wer": 0.728,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 151,
+          "reference_words": 239,
+          "wer": 0.6317991631799164,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 104.43,
+      "fit_seconds_with_selection": 20.692576125002233
+    },
+    {
+      "train_session": "015",
+      "training_clips": 40,
+      "epoch": 10,
+      "weight": 0.35,
+      "held_out": {
+        "009": {
+          "word_edits": 172,
+          "reference_words": 250,
+          "wer": 0.688,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 147,
+          "reference_words": 239,
+          "wer": 0.6150627615062761,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 221.315,
+      "fit_seconds_with_selection": 38.424341332996846
+    },
+    {
+      "train_session": "026",
+      "training_clips": 5,
+      "epoch": 10,
+      "weight": 0.1,
+      "held_out": {
+        "009": {
+          "word_edits": 182,
+          "reference_words": 250,
+          "wer": 0.728,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 150,
+          "reference_words": 239,
+          "wer": 0.6276150627615062,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 26.384,
+      "fit_seconds_with_selection": 36.033209499990335
+    },
+    {
+      "train_session": "026",
+      "training_clips": 10,
+      "epoch": 12,
+      "weight": 0.1,
+      "held_out": {
+        "009": {
+          "word_edits": 183,
+          "reference_words": 250,
+          "wer": 0.732,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 152,
+          "reference_words": 239,
+          "wer": 0.6359832635983264,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 51.229,
+      "fit_seconds_with_selection": 30.69173416600097
+    },
+    {
+      "train_session": "026",
+      "training_clips": 20,
+      "epoch": 12,
+      "weight": 0.35,
+      "held_out": {
+        "009": {
+          "word_edits": 174,
+          "reference_words": 250,
+          "wer": 0.696,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 150,
+          "reference_words": 239,
+          "wer": 0.6276150627615062,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 106.992,
+      "fit_seconds_with_selection": 33.862502208998194
+    },
+    {
+      "train_session": "026",
+      "training_clips": 40,
+      "epoch": 12,
+      "weight": 0.1,
+      "held_out": {
+        "009": {
+          "word_edits": 182,
+          "reference_words": 250,
+          "wer": 0.728,
+          "exact": 0,
+          "clips": 20
+        },
+        "018": {
+          "word_edits": 150,
+          "reference_words": 239,
+          "wer": 0.6276150627615062,
+          "exact": 0,
+          "clips": 20
+        }
+      },
+      "enrollment_seconds": 221.691,
+      "fit_seconds_with_selection": 32.529927249997854
+    }
+  ]
+}

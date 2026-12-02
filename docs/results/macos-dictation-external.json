@@ -1,0 +1,237 @@
+{
+  "dataset": "eschmechel/heard-lipread-pairs",
+  "revision": "765c9c4a8831c32a9e0f099a587bd2705f616cc4",
+  "input": "prepared mouth crops",
+  "results": [
+    {
+      "model": "standard",
+      "all": {
+        "clips": 12,
+        "errors": 30,
+        "words": 78,
+        "wer": 0.38461538461538464,
+        "exact": 1
+      },
+      "typed_references": {
+        "clips": 12,
+        "errors": 30,
+        "words": 78,
+        "wer": 0.38461538461538464,
+        "exact": 1
+      },
+      "rows": [
+        {
+          "id": "20261004T190948-a7a8588b",
+          "source": "typed",
+          "frames": 70,
+          "errors": 0,
+          "words": 2,
+          "exact": true
+        },
+        {
+          "id": "20261004T191009-0b7bcfda",
+          "source": "typed",
+          "frames": 154,
+          "errors": 1,
+          "words": 7,
+          "exact": false
+        },
+        {
+          "id": "20261004T191021-44bbaf6e",
+          "source": "typed",
+          "frames": 154,
+          "errors": 4,
+          "words": 5,
+          "exact": false
+        },
+        {
+          "id": "20261004T191029-6e19201e",
+          "source": "typed",
+          "frames": 154,
+          "errors": 4,
+          "words": 5,
+          "exact": false
+        },
+        {
+          "id": "20261004T191727-a86f2677",
+          "source": "typed",
+          "frames": 224,
+          "errors": 1,
+          "words": 14,
+          "exact": false
+        },
+        {
+          "id": "20261004T191731-a392ee45",
+          "source": "typed",
+          "frames": 224,
+          "errors": 2,
+          "words": 14,
+          "exact": false
+        },
+        {
+          "id": "20261004T191813-c57617d0",
+          "source": "typed",
+          "frames": 306,
+          "errors": 2,
+          "words": 9,
+          "exact": false
+        },
+        {
+          "id": "20261004T201922-450c46aa",
+          "source": "typed",
+          "frames": 99,
+          "errors": 2,
+          "words": 4,
+          "exact": false
+        },
+        {
+          "id": "20261004T203822-332e5531",
+          "source": "typed",
+          "frames": 114,
+          "errors": 7,
+          "words": 4,
+          "exact": false
+        },
+        {
+          "id": "20261004T204058-ac5562d2",
+          "source": "typed",
+          "frames": 129,
+          "errors": 3,
+          "words": 7,
+          "exact": false
+        },
+        {
+          "id": "20261004T222536-44eb5b98",
+          "source": "typed",
+          "frames": 154,
+          "errors": 1,
+          "words": 4,
+          "exact": false
+        },
+        {
+          "id": "20261004T232032-fa1f87bd",
+          "source": "typed",
+          "frames": 164,
+          "errors": 3,
+          "words": 3,
+          "exact": false
+        }
+      ]
+    },
+    {
+      "model": "adapted",
+      "all": {
+        "clips": 12,
+        "errors": 37,
+        "words": 78,
+        "wer": 0.47435897435897434,
+        "exact": 1
+      },
+      "typed_references": {
+        "clips": 12,
+        "errors": 37,
+        "words": 78,
+        "wer": 0.47435897435897434,
+        "exact": 1
+      },
+      "rows": [
+        {
+          "id": "20261004T190948-a7a8588b",
+          "source": "typed",
+          "frames": 70,
+          "errors": 0,
+          "words": 2,
+          "exact": true
+        },
+        {
+          "id": "20261004T191009-0b7bcfda",
+          "source": "typed",
+          "frames": 154,
+          "errors": 2,
+          "words": 7,
+          "exact": false
+        },
+        {
+          "id": "20261004T191021-44bbaf6e",
+          "source": "typed",
+          "frames": 154,
+          "errors": 5,
+          "words": 5,
+          "exact": false
+        },
+        {
+          "id": "20261004T191029-6e19201e",
+          "source": "typed",
+          "frames": 154,
+          "errors": 5,
+          "words": 5,
+          "exact": false
+        },
+        {
+          "id": "20261004T191727-a86f2677",
+          "source": "typed",
+          "frames": 224,
+          "errors": 4,
+          "words": 14,
+          "exact": false
+        },
+        {
+          "id": "20261004T191731-a392ee45",
+          "source": "typed",
+          "frames": 224,
+          "errors": 5,
+          "words": 14,
+          "exact": false
+        },
+        {
+          "id": "20261004T191813-c57617d0",
+          "source": "typed",
+          "frames": 306,
+          "errors": 1,
+          "words": 9,
+          "exact": false
+        },
+        {
+          "id": "20261004T201922-450c46aa",
+          "source": "typed",
+          "frames": 99,
+          "errors": 2,
+          "words": 4,
+          "exact": false
+        },
+        {
+          "id": "20261004T203822-332e5531",
+          "source": "typed",
+          "frames": 114,
+          "errors": 4,
+          "words": 4,
+          "exact": false
+        },
+        {
+          "id": "20261004T204058-ac5562d2",
+          "source": "typed",
+          "frames": 129,
+          "errors": 5,
+          "words": 7,
+          "exact": false
+        },
+        {
+          "id": "20261004T222536-44eb5b98",
+          "source": "typed",
+          "frames": 154,
+          "errors": 1,
+          "words": 4,
+          "exact": false
+        },
+        {
+          "id": "20261004T232032-fa1f87bd",
+          "source": "typed",
+          "frames": 164,
+          "errors": 3,
+          "words": 3,
+          "exact": false
+        }
+      ]
+    }
+  ]
+}

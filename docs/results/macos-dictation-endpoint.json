@@ -1,0 +1,708 @@
+{
+  "dataset": "SoniSpeech",
+  "participants": 1,
+  "encoder_device": "mps",
+  "decoder_beam": 12,
+  "timing": "Video encoder and beam decoder time after mouth ROIs are available.",
+  "development_session": "001",
+  "held_out_sessions": [
+    "009",
+    "018"
+  ],
+  "takes_per_session": 20,
+  "conditions": {
+    "clean": "Annotated silent utterance bounds.",
+    "static": "First and last mouth ROIs repeated for asymmetric delays, capped at a ten-second take.",
+    "jitter": "Static ROIs with synthetic affine, exposure, and aperture jitter.",
+    "natural": "Adjacent unannotated gaps retained on either edge without changing the end-to-end tracker."
+  },
+  "selection": "Allow at most one added clean word error. Minimize combined static and jitter edits on 001.",
+  "selected_rule": {
+    "method": "combined",
+    "aperture_threshold": 0.035,
+    "context_frames": 5
+  },
+  "development": {
+    "natural_tracking_rejections": 0,
+    "candidates": [
+      {
+        "rule": null,
+        "cases": {
+          "clean": {
+            "clips": 20,
+            "edits": 167,
+            "reference_words": 269,
+            "wer": 0.620817843866171,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7476316690444946,
+            "trimmed_clips": 0
+          },
+          "static": {
+            "clips": 20,
+            "edits": 184,
+            "reference_words": 269,
+            "wer": 0.6840148698884758,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.8796968460083008,
+            "trimmed_clips": 0
+          },
+          "jitter": {
+            "clips": 20,
+            "edits": 177,
+            "reference_words": 269,
+            "wer": 0.6579925650557621,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.8039575815200806,
+            "trimmed_clips": 0
+          },
+          "natural": {
+            "clips": 5,
+            "edits": 43,
+            "reference_words": 69,
+            "wer": 0.6231884057971014,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.7836971282958984,
+            "trimmed_clips": 0
+          }
+        }
+      },
+      {
+        "rule": {
+          "method": "aperture",
+          "aperture_threshold": 0.035,
+          "context_frames": 5
+        },
+        "cases": {
+          "clean": {
+            "clips": 20,
+            "edits": 168,
+            "reference_words": 269,
+            "wer": 0.6245353159851301,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7255825996398926,
+            "trimmed_clips": 3
+          },
+          "static": {
+            "clips": 20,
+            "edits": 173,
+            "reference_words": 269,
+            "wer": 0.6431226765799256,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7118487358093262,
+            "trimmed_clips": 20
+          },
+          "jitter": {
+            "clips": 20,
+            "edits": 173,
+            "reference_words": 269,
+            "wer": 0.6431226765799256,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6457654237747192,
+            "trimmed_clips": 20
+          },
+          "natural": {
+            "clips": 5,
+            "edits": 53,
+            "reference_words": 69,
+            "wer": 0.7681159420289855,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.683495044708252,
+            "trimmed_clips": 5
+          }
+        }
+      },
+      {
+        "rule": {
+          "method": "aperture",
+          "aperture_threshold": 0.05,
+          "context_frames": 5
+        },
+        "cases": {
+          "clean": {
+            "clips": 20,
+            "edits": 168,
+            "reference_words": 269,
+            "wer": 0.6245353159851301,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7255825996398926,
+            "trimmed_clips": 3
+          },
+          "static": {
+            "clips": 20,
+            "edits": 178,
+            "reference_words": 269,
+            "wer": 0.6617100371747212,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6997761726379395,
+            "trimmed_clips": 20
+          },
+          "jitter": {
+            "clips": 20,
+            "edits": 178,
+            "reference_words": 269,
+            "wer": 0.6617100371747212,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6421910524368286,
+            "trimmed_clips": 20
+          },
+          "natural": {
+            "clips": 5,
+            "edits": 59,
+            "reference_words": 69,
+            "wer": 0.855072463768116,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.683495044708252,
+            "trimmed_clips": 5
+          }
+        }
+      },
+      {
+        "rule": {
+          "method": "aperture",
+          "aperture_threshold": 0.035,
+          "context_frames": 8
+        },
+        "cases": {
+          "clean": {
+            "clips": 20,
+            "edits": 166,
+            "reference_words": 269,
+            "wer": 0.6171003717472119,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7070800065994263,
+            "trimmed_clips": 3
+          },
+          "static": {
+            "clips": 20,
+            "edits": 174,
+            "reference_words": 269,
+            "wer": 0.6468401486988847,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6936535835266113,
+            "trimmed_clips": 20
+          },
+          "jitter": {
+            "clips": 20,
+            "edits": 172,
+            "reference_words": 269,
+            "wer": 0.6394052044609665,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.68190598487854,
+            "trimmed_clips": 20
+          },
+          "natural": {
+            "clips": 5,
+            "edits": 42,
+            "reference_words": 69,
+            "wer": 0.6086956521739131,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.724755048751831,
+            "trimmed_clips": 5
+          }
+        }
+      },
+      {
+        "rule": {
+          "method": "aperture",
+          "aperture_threshold": 0.05,
+          "context_frames": 8
+        },
+        "cases": {
+          "clean": {
+            "clips": 20,
+            "edits": 166,
+            "reference_words": 269,
+            "wer": 0.6171003717472119,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7070800065994263,
+            "trimmed_clips": 3
+          },
+          "static": {
+            "clips": 20,
+            "edits": 169,
+            "reference_words": 269,
+            "wer": 0.6282527881040892,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7086410522460938,
+            "trimmed_clips": 20
+          },
+          "jitter": {
+            "clips": 20,
+            "edits": 172,
+            "reference_words": 269,
+            "wer": 0.6394052044609665,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6722464561462402,
+            "trimmed_clips": 20
+          },
+          "natural": {
+            "clips": 5,
+            "edits": 45,
+            "reference_words": 69,
+            "wer": 0.6521739130434783,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.724755048751831,
+            "trimmed_clips": 5
+          }
+        }
+      },
+      {
+        "rule": {
+          "method": "combined",
+          "aperture_threshold": 0.035,
+          "context_frames": 5
+        },
+        "cases": {
+          "clean": {
+            "clips": 20,
+            "edits": 168,
+            "reference_words": 269,
+            "wer": 0.6245353159851301,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7255825996398926,
+            "trimmed_clips": 3
+          },
+          "static": {
+            "clips": 20,
+            "edits": 169,
+            "reference_words": 269,
+            "wer": 0.6282527881040892,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7118487358093262,
+            "trimmed_clips": 20
+          },
+          "jitter": {
+            "clips": 20,
+            "edits": 169,
+            "reference_words": 269,
+            "wer": 0.6282527881040892,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6457654237747192,
+            "trimmed_clips": 20
+          },
+          "natural": {
+            "clips": 5,
+            "edits": 50,
+            "reference_words": 69,
+            "wer": 0.7246376811594203,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.743412971496582,
+            "trimmed_clips": 5
+          }
+        }
+      },
+      {
+        "rule": {
+          "method": "combined",
+          "aperture_threshold": 0.05,
+          "context_frames": 5
+        },
+        "cases": {
+          "clean": {
+            "clips": 20,
+            "edits": 168,
+            "reference_words": 269,
+            "wer": 0.6245353159851301,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7255825996398926,
+            "trimmed_clips": 3
+          },
+          "static": {
+            "clips": 20,
+            "edits": 174,
+            "reference_words": 269,
+            "wer": 0.6468401486988847,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6997761726379395,
+            "trimmed_clips": 20
+          },
+          "jitter": {
+            "clips": 20,
+            "edits": 174,
+            "reference_words": 269,
+            "wer": 0.6468401486988847,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6421910524368286,
+            "trimmed_clips": 20
+          },
+          "natural": {
+            "clips": 5,
+            "edits": 50,
+            "reference_words": 69,
+            "wer": 0.7246376811594203,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.743412971496582,
+            "trimmed_clips": 5
+          }
+        }
+      },
+      {
+        "rule": {
+          "method": "combined",
+          "aperture_threshold": 0.035,
+          "context_frames": 8
+        },
+        "cases": {
+          "clean": {
+            "clips": 20,
+            "edits": 166,
+            "reference_words": 269,
+            "wer": 0.6171003717472119,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7070800065994263,
+            "trimmed_clips": 3
+          },
+          "static": {
+            "clips": 20,
+            "edits": 174,
+            "reference_words": 269,
+            "wer": 0.6468401486988847,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6936535835266113,
+            "trimmed_clips": 20
+          },
+          "jitter": {
+            "clips": 20,
+            "edits": 172,
+            "reference_words": 269,
+            "wer": 0.6394052044609665,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.68190598487854,
+            "trimmed_clips": 20
+          },
+          "natural": {
+            "clips": 5,
+            "edits": 50,
+            "reference_words": 69,
+            "wer": 0.7246376811594203,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.8025860786437988,
+            "trimmed_clips": 5
+          }
+        }
+      },
+      {
+        "rule": {
+          "method": "combined",
+          "aperture_threshold": 0.05,
+          "context_frames": 8
+        },
+        "cases": {
+          "clean": {
+            "clips": 20,
+            "edits": 166,
+            "reference_words": 269,
+            "wer": 0.6171003717472119,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7070800065994263,
+            "trimmed_clips": 3
+          },
+          "static": {
+            "clips": 20,
+            "edits": 169,
+            "reference_words": 269,
+            "wer": 0.6282527881040892,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7086410522460938,
+            "trimmed_clips": 20
+          },
+          "jitter": {
+            "clips": 20,
+            "edits": 172,
+            "reference_words": 269,
+            "wer": 0.6394052044609665,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6722464561462402,
+            "trimmed_clips": 20
+          },
+          "natural": {
+            "clips": 5,
+            "edits": 50,
+            "reference_words": 69,
+            "wer": 0.7246376811594203,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.8025860786437988,
+            "trimmed_clips": 5
+          }
+        }
+      },
+      {
+        "rule": {
+          "method": "pixel",
+          "aperture_threshold": 0.035,
+          "context_frames": 5
+        },
+        "cases": {
+          "clean": {
+            "clips": 20,
+            "edits": 165,
+            "reference_words": 269,
+            "wer": 0.6133828996282528,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6933125257492065,
+            "trimmed_clips": 9
+          },
+          "static": {
+            "clips": 20,
+            "edits": 181,
+            "reference_words": 269,
+            "wer": 0.6728624535315985,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.767998456954956,
+            "trimmed_clips": 17
+          },
+          "jitter": {
+            "clips": 20,
+            "edits": 175,
+            "reference_words": 269,
+            "wer": 0.6505576208178439,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7177774906158447,
+            "trimmed_clips": 18
+          },
+          "natural": {
+            "clips": 5,
+            "edits": 48,
+            "reference_words": 69,
+            "wer": 0.6956521739130435,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.7439539432525635,
+            "trimmed_clips": 5
+          }
+        }
+      },
+      {
+        "rule": {
+          "method": "pixel",
+          "aperture_threshold": 0.035,
+          "context_frames": 8
+        },
+        "cases": {
+          "clean": {
+            "clips": 20,
+            "edits": 162,
+            "reference_words": 269,
+            "wer": 0.6022304832713755,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.6868640184402466,
+            "trimmed_clips": 9
+          },
+          "static": {
+            "clips": 20,
+            "edits": 181,
+            "reference_words": 269,
+            "wer": 0.6728624535315985,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7407470941543579,
+            "trimmed_clips": 17
+          },
+          "jitter": {
+            "clips": 20,
+            "edits": 178,
+            "reference_words": 269,
+            "wer": 0.6617100371747212,
+            "exact_clips": 1,
+            "median_inference_seconds": 0.7255630493164062,
+            "trimmed_clips": 18
+          },
+          "natural": {
+            "clips": 5,
+            "edits": 49,
+            "reference_words": 69,
+            "wer": 0.7101449275362319,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.7242770195007324,
+            "trimmed_clips": 5
+          }
+        }
+      }
+    ]
+  },
+  "held_out": {
+    "cases": {
+      "clean": {
+        "baseline": {
+          "clips": 40,
+          "edits": 331,
+          "reference_words": 489,
+          "wer": 0.6768916155419223,
+          "exact_clips": 0,
+          "median_inference_seconds": 0.42463159561157227,
+          "trimmed_clips": 0
+        },
+        "trimmed": {
+          "clips": 40,
+          "edits": 331,
+          "reference_words": 489,
+          "wer": 0.6768916155419223,
+          "exact_clips": 0,
+          "median_inference_seconds": 0.4166855812072754,
+          "trimmed_clips": 6
+        },
+        "paired_bootstrap_delta_percentage_points": [
+          0.0,
+          0.0
+        ]
+      },
+      "static": {
+        "baseline": {
+          "clips": 40,
+          "edits": 330,
+          "reference_words": 489,
+          "wer": 0.6748466257668712,
+          "exact_clips": 0,
+          "median_inference_seconds": 0.5284254550933838,
+          "trimmed_clips": 0
+        },
+        "trimmed": {
+          "clips": 40,
+          "edits": 336,
+          "reference_words": 489,
+          "wer": 0.6871165644171779,
+          "exact_clips": 0,
+          "median_inference_seconds": 0.42204391956329346,
+          "trimmed_clips": 40
+        },
+        "paired_bootstrap_delta_percentage_points": [
+          -1.2739531101775308,
+          3.7815126050420167
+        ]
+      },
+      "jitter": {
+        "baseline": {
+          "clips": 40,
+          "edits": 331,
+          "reference_words": 489,
+          "wer": 0.6768916155419223,
+          "exact_clips": 0,
+          "median_inference_seconds": 0.48550891876220703,
+          "trimmed_clips": 0
+        },
+        "trimmed": {
+          "clips": 40,
+          "edits": 338,
+          "reference_words": 489,
+          "wer": 0.6912065439672802,
+          "exact_clips": 0,
+          "median_inference_seconds": 0.4084286689758301,
+          "trimmed_clips": 40
+        },
+        "paired_bootstrap_delta_percentage_points": [
+          -3.6036938742349562,
+          6.776267706121873
+        ]
+      },
+      "natural": {
+        "baseline": {
+          "clips": 10,
+          "edits": 85,
+          "reference_words": 152,
+          "wer": 0.5592105263157895,
+          "exact_clips": 0,
+          "median_inference_seconds": 0.5300401449203491,
+          "trimmed_clips": 0
+        },
+        "trimmed": {
+          "clips": 10,
+          "edits": 83,
+          "reference_words": 152,
+          "wer": 0.5460526315789473,
+          "exact_clips": 0,
+          "median_inference_seconds": 0.5021895170211792,
+          "trimmed_clips": 10
+        },
+        "paired_bootstrap_delta_percentage_points": [
+          -6.627510040160642,
+          4.761904761904762
+        ]
+      }
+    },
+    "natural_tracking_rejections_by_session": {
+      "009": 0,
+      "018": 2
+    }
+  },
+  "extended_natural": {
+    "comparison": {
+      "baseline": {
+        "clips": 20,
+        "edits": 187,
+        "reference_words": 292,
+        "wer": 0.6404109589041096,
+        "exact_clips": 0,
+        "median_inference_seconds": 0.521399974822998,
+        "trimmed_clips": 0
+      },
+      "trimmed": {
+        "clips": 20,
+        "edits": 183,
+        "reference_words": 292,
+        "wer": 0.6267123287671232,
+        "exact_clips": 0,
+        "median_inference_seconds": 0.499334454536438,
+        "trimmed_clips": 20
+      },
+      "paired_bootstrap_delta_percentage_points": [
+        -4.844290657439446,
+        2.414001909080044
+      ]
+    },
+    "by_session": {
+      "009": {
+        "comparison": {
+          "baseline": {
+            "clips": 11,
+            "edits": 99,
+            "reference_words": 157,
+            "wer": 0.6305732484076433,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.5498099327087402,
+            "trimmed_clips": 0
+          },
+          "trimmed": {
+            "clips": 11,
+            "edits": 100,
+            "reference_words": 157,
+            "wer": 0.6369426751592356,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.5184681415557861,
+            "trimmed_clips": 11
+          },
+          "paired_bootstrap_delta_percentage_points": [
+            -1.342281879194631,
+            2.9585798816568047
+          ]
+        },
+        "tracking_rejections": 0
+      },
+      "018": {
+        "comparison": {
+          "baseline": {
+            "clips": 9,
+            "edits": 88,
+            "reference_words": 135,
+            "wer": 0.6518518518518519,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.49299001693725586,
+            "trimmed_clips": 0
+          },
+          "trimmed": {
+            "clips": 9,
+            "edits": 83,
+            "reference_words": 135,
+            "wer": 0.6148148148148148,
+            "exact_clips": 0,
+            "median_inference_seconds": 0.48020076751708984,
+            "trimmed_clips": 9
+          },
+          "paired_bootstrap_delta_percentage_points": [
+            -10.743801652892563,
+            3.90625
+          ]
+        },
+        "tracking_rejections": 3
+      }
+    }
+  },
+  "bootstrap": "20,000 paired clip resamples within session. One participant limits external validity."
+}

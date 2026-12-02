@@ -48,11 +48,25 @@ from one SoniSpeech participant. Short personal calibration did not consistently
 improve results on those clips. On 12 independently sourced, prepared mouth clips,
 the stock model scored 38.5% word error rate and a head adapted to a SoniSpeech
 participant scored 47.4%. These are small tests, with different capture pipelines.
-The stock model is the default.
+The stock model is the default. Automatic endpoint trimming stays off. It saved
+77–106 ms of median inference on simulated pauses but increased word errors. The
+change on naturally padded takes was uncertain at the tested sample size.
 
 [Personal calibration](results/macos-dictation-calibration.json) ·
 [Independent clips](results/macos-dictation-external.json) ·
-[Beam hypothesis analysis](results/macos-dictation-oracle.json)
+[Beam hypothesis analysis](results/macos-dictation-oracle.json) ·
+[Endpoint trimming](results/macos-dictation-endpoint.json)
+
+After [setting up the CLI visual runtime](visual.md), use the following benchmark
+entry points. The external comparison also accepts `--ctc-head` with a head
+exported by the [CTC training recipe](visual.md#silent-video-adaptation).
+
+```sh
+runs/visual/.venv/bin/python -m scripts.benchmark_macos_dictation calibration
+runs/visual/.venv/bin/python -m scripts.benchmark_macos_dictation oracle
+runs/visual/.venv/bin/python -m scripts.benchmark_external_dictation --encoder-device mps
+runs/visual/.venv/bin/python -m scripts.benchmark_mac_endpoints --encoder-device mps
+```
 
 ## Teach a personal command
 

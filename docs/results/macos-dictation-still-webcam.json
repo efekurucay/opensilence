@@ -1,7 +1,7 @@
 {
   "dataset": "ISSAI SpeakingFaces",
   "source": "https://doi.org/10.48333/smgd-yj77",
-  "archive": "https://huggingface.co/datasets/issai/Speaking_Faces/tree/main/image_only",
+  "archive": "https://huggingface.co/datasets/issai/Speaking_Faces/tree/a0721edd353d5fe630c80a573cfbf23ea001c33d/image_only",
   "input": "RGB still/silent webcam frames",
   "source_archive_path_pattern": "image_only/sub_{subject}_io.zip",
   "source_entry_path_pattern": "sub_{subject}_io/trial_1/rgb_image/{subject}_1_1_5_{frame}_2.png",

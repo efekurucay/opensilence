@@ -1,9 +1,10 @@
-"""Reproduce decoder and no-motion measurements on SoniSpeech silent sessions.
+"""Reproduce macOS dictation measurements on SoniSpeech silent sessions.
 
 The visual environment also needs sentencepiece==0.2.3 for the benchmark helpers.
 """
 
 import argparse
+from copy import deepcopy
 from dataclasses import asdict, dataclass
 import itertools
 import json
@@ -20,7 +21,9 @@ from opensilence.visual import InsufficientVideo, VisualReader, file_frames
 from scripts.benchmark_commands import ASSET_06, load
 from scripts.benchmark_visual import normalize
 from scripts.benchmark_visual_adaptation import ROOT as FEATURE_CACHE
-from scripts.benchmark_visual_adaptation import features, fetch_session
+from scripts.benchmark_visual_adaptation import (
+    TRAIN_SESSIONS, best_ctc_weight, features, fetch_session, fit_head, score,
+)
 
 RUNTIME = Path("runs/visual")
 DEVELOPMENT = "001"
@@ -73,11 +76,15 @@ def install_decoder(reader, config):
     return reader.beam_search
 
 
+def cached_samples(visual, session, limit):
+    FEATURE_CACHE.mkdir(parents=True, exist_ok=True)
+    return features(visual, *session_assets(session), limit=20)[:limit]
+
+
 def run_decoders(session, limit):
     visual = VisualReader(RUNTIME, beam=12)
     reader = visual.reader
-    FEATURE_CACHE.mkdir(parents=True, exist_ok=True)
-    samples = features(visual, *session_assets(session), limit=20)[:limit]
+    samples = cached_samples(visual, session, limit)
     variants = development_decoders() if session == DEVELOPMENT else HELD_OUT_DECODERS
     results = []
     for config in variants:
@@ -98,6 +105,52 @@ def run_decoders(session, limit):
             "median_decode_seconds": statistics.median(timings),
         })
     return results
+
+
+def run_oracle(session, limit):
+    visual = VisualReader(RUNTIME, beam=12)
+    options = (1, 3, 5, 12)
+    word_edits = {f"top_{k}": 0 for k in options}
+    words = 0
+    for encoding, reference in cached_samples(visual, session, limit):
+        candidates = visual.reader.beam_search(encoding, nbest=12)
+        edits = [word_errors(reference, normalize(candidate))[0] for candidate in candidates]
+        words += len(reference.split())
+        for k in options:
+            word_edits[f"top_{k}"] += min(edits[:k])
+    return {"word_edits": word_edits, "reference_words": words, "clips": limit}
+
+
+def run_calibration(limit):
+    import torch
+
+    visual = VisualReader(RUNTIME, beam=12)
+    reader = visual.reader
+    head = reader.model.ctc.ctc_lo
+    frozen = deepcopy(head.state_dict())
+    development = cached_samples(visual, DEVELOPMENT, limit)
+    tests = {key: cached_samples(visual, key, limit) for key in HELD_OUT}
+    baseline = {key: score(reader.beam_search, clips) for key, clips in tests.items()}
+    evaluation_prompts = {text for clips in (development, *tests.values()) for _, text in clips}
+    trials = []
+    for session, asset in TRAIN_SESSIONS[:3]:
+        folder, prompts = fetch_session(FEATURE_CACHE, f"SoniSpeech_silent_train/session_{session}", asset)
+        enrollment = features(visual, folder, prompts, limit=40)
+        if evaluation_prompts.intersection(text for _, text in enrollment):
+            raise ValueError("enrollment and evaluation prompts overlap")
+        durations = [prompts[key]["end"] - prompts[key]["start"] for key in sorted(prompts)[:40]]
+        for budget in (5, 10, 20, 40):
+            head.load_state_dict(frozen)
+            torch.manual_seed(12)
+            started = time.perf_counter()
+            epoch = fit_head(reader, enrollment[:budget], development)
+            weight = best_ctc_weight(reader, development)
+            elapsed = time.perf_counter() - started
+            tested = {key: score(reader.beam_search, clips) for key, clips in tests.items()}
+            trials.append({"train_session": session, "training_clips": budget, "epoch": epoch,
+                           "weight": weight, "enrollment_seconds": round(sum(durations[:budget]), 3),
+                           "fit_seconds_with_selection": elapsed, "held_out": tested})
+    return {"baseline": baseline, "trials": trials}
 
 
 def still_control(visual, source, start, seed):
@@ -161,13 +214,15 @@ def run_motion(session, limit):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("suite", choices=("decoder", "motion"))
+    suites = {"decoder": run_decoders, "motion": run_motion, "oracle": run_oracle}
+    parser.add_argument("suite", choices=(*suites, "calibration"))
     parser.add_argument("--session", choices=(DEVELOPMENT, *HELD_OUT))
     parser.add_argument("--limit", type=int, default=20)
     args = parser.parse_args()
     if not 1 <= args.limit <= 20:
         parser.error("--limit must be between 1 and 20")
-    run = run_decoders if args.suite == "decoder" else run_motion
+    if args.suite == "calibration" and args.session:
+        parser.error("calibration uses separate development and test sessions")
     sessions = (args.session,) if args.session else (DEVELOPMENT, *HELD_OUT)
     result = {
         "dataset": "SoniSpeech",
@@ -179,9 +234,14 @@ def main():
     if args.suite == "motion":
         result["controls"] = "Fixed-pose video generated from one source frame with affine and lighting jitter."
         result["control_decoder_beam"] = 6
-    else:
+    elif args.suite == "decoder":
         result["timing"] = "Median decoder time after visual features are available."
-    result["sessions"] = {session: run(session, args.limit) for session in sessions}
+    elif args.suite == "oracle":
+        result["selection"] = "Best word edit distance with known references. A theoretical reranking ceiling."
+    if args.suite == "calibration":
+        result.update(run_calibration(args.limit))
+    else:
+        result["sessions"] = {session: suites[args.suite](session, args.limit) for session in sessions}
     print(json.dumps(result, indent=2))
 
 

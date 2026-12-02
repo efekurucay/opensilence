@@ -1,0 +1,43 @@
+{
+  "dataset": "SoniSpeech",
+  "input": "video-only",
+  "participants": 1,
+  "development_session": "001",
+  "held_out_sessions": [
+    "009",
+    "018"
+  ],
+  "selection": "Best word edit distance with known references. A theoretical reranking ceiling.",
+  "sessions": {
+    "001": {
+      "word_edits": {
+        "top_1": 167,
+        "top_3": 153,
+        "top_5": 151,
+        "top_12": 145
+      },
+      "reference_words": 269,
+      "clips": 20
+    },
+    "009": {
+      "word_edits": {
+        "top_1": 181,
+        "top_3": 175,
+        "top_5": 163,
+        "top_12": 154
+      },
+      "reference_words": 250,
+      "clips": 20
+    },
+    "018": {
+      "word_edits": {
+        "top_1": 150,
+        "top_3": 137,
+        "top_5": 136,
+        "top_12": 128
+      },
+      "reference_words": 239,
+      "clips": 20
+    }
+  }
+}
