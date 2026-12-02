@@ -1,6 +1,7 @@
 """Local video-only dictation using a separately installed visual checkpoint."""
 
 import argparse
+from contextlib import ExitStack
 import json
 import math
 import subprocess
@@ -14,8 +15,45 @@ class InsufficientVideo(ValueError):
     """A take is too short or its face cannot be tracked."""
 
 
+class VisualTake:
+    def __init__(self, visual):
+        self.visual = visual
+        self.detector = visual.tracker()
+        self.timestamps, self.grays, self.anchors = [], [], []
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.detector.close()
+
+    def add(self, elapsed, frame):
+        frame = self.visual.resize(frame)
+        detected = self.detector.detect(frame, round(elapsed * 1000))
+        self.timestamps.append(elapsed)
+        self.grays.append(self.visual.cv.cvtColor(frame, self.visual.cv.COLOR_BGR2GRAY))
+        self.anchors.append(detected.anchors if detected is not None else None)
+
+    def duration(self):
+        return self.timestamps[-1] - self.timestamps[0] if self.timestamps else 0
+
+    def prepare(self):
+        count = len(self.timestamps)
+        if not count or self.timestamps[-1] < 0.35:
+            raise InsufficientVideo("capture at least half a second of video")
+        found = sum(anchor is not None for anchor in self.anchors)
+        if found / count < 0.7:
+            raise InsufficientVideo("face tracking covered less than 70% of frames; face the camera")
+        indices = self.visual.reader.resample(self.timestamps, count)
+        rois = self.visual.mouth_rois([self.grays[i] for i in indices],
+                                     [self.anchors[i] for i in indices])
+        if rois is None:
+            raise InsufficientVideo("could not extract the mouth region")
+        return rois, count, found
+
+
 class VisualReader:
-    def __init__(self, runtime, beam):
+    def __init__(self, runtime, beam, encoder_device="cpu"):
         engine = runtime.resolve() / "engine"
         if not (engine / "models" / "vsr" / "model.pth").is_file():
             raise ValueError("run scripts/setup-visual.sh first")
@@ -25,11 +63,13 @@ class VisualReader:
         from lipflow.face import FaceTracker, mouth_rois
         from lipflow.vsr import LipReader
 
+        if encoder_device == "mps" and not torch.backends.mps.is_available():
+            raise ValueError("Metal encoder unavailable; use --encoder-device cpu")
         torch.set_num_threads(2)
         self.cv = cv2
         self.tracker = FaceTracker
         self.mouth_rois = mouth_rois
-        self.reader = LipReader(device="cpu", beam_size=beam, use_lm=False, personal=False)
+        self.reader = LipReader(device=encoder_device, beam_size=beam, use_lm=False, personal=False)
 
     def resize(self, frame):
         height, width = frame.shape[:2]
@@ -39,31 +79,23 @@ class VisualReader:
         return self.cv.resize(frame, (round(width * scale), round(height * scale)),
                               interpolation=self.cv.INTER_AREA)
 
+    def take(self):
+        return VisualTake(self)
+
     def prepare(self, frames):
-        tracker = self.tracker()
-        timestamps, grays, anchors = [], [], []
-        try:
+        with self.take() as take:
             for elapsed, frame in frames:
-                frame = self.resize(frame)
-                detected = tracker.detect(frame, round(elapsed * 1000))
-                timestamps.append(elapsed)
-                grays.append(self.cv.cvtColor(frame, self.cv.COLOR_BGR2GRAY))
-                anchors.append(detected.anchors if detected is not None else None)
-        finally:
-            tracker.close()
-        if not timestamps or timestamps[-1] < 0.35:
-            raise InsufficientVideo("capture at least half a second of video")
-        found = sum(anchor is not None for anchor in anchors)
-        if found / len(anchors) < 0.7:
-            raise InsufficientVideo("face tracking covered less than 70% of frames; face the camera")
-        indices = self.reader.resample(timestamps, len(timestamps))
-        rois = self.mouth_rois([grays[i] for i in indices], [anchors[i] for i in indices])
-        if rois is None:
-            raise InsufficientVideo("could not extract the mouth region")
-        return rois, len(timestamps), found
+                take.add(elapsed, frame)
+            return take.prepare()
 
     def read(self, frames):
-        rois, frame_count, found = self.prepare(frames)
+        return self.decode(self.prepare(frames))
+
+    def finish(self, take):
+        return self.decode(take.prepare())
+
+    def decode(self, prepared):
+        rois, frame_count, found = prepared
         text, elapsed = self.reader.read(rois)
         return {"text": text, "frames": frame_count, "face_frames": found,
                 "inference_seconds": round(elapsed, 3), "input": "video-only"}
@@ -103,7 +135,8 @@ def camera_loop(reader, device, duration, side_device=None):
     title = "OpenSilence"
     capture = open_camera(cv, device)
     side = None
-    frames, side_frames = [], []
+    recording = ExitStack()
+    take = other = None
     started = None
     transcript = ""
     status = "Space: record / finish   C: copy   Esc: quit"
@@ -117,14 +150,15 @@ def camera_loop(reader, device, duration, side_device=None):
             now = time.monotonic()
             frame = reader.resize(frame)
             if started is not None:
-                frames.append((now - started, frame))
+                take.add(now - started, frame)
             preview = cv.flip(frame, 1)
             if side is not None:
                 side_ok, side_frame = side.read()
                 if side_ok:
+                    side_now = time.monotonic() if started is not None else None
                     side_frame = reader.resize(side_frame)
                     if started is not None:
-                        side_frames.append((time.monotonic() - started, side_frame))
+                        other.add(side_now - started, side_frame)
                     height, width = preview.shape[:2]
                     inset_width, inset_height = max(1, width // 3), max(1, height // 3)
                     inset = cv.resize(cv.flip(side_frame, 1), (inset_width, inset_height))
@@ -142,6 +176,9 @@ def camera_loop(reader, device, duration, side_device=None):
                 subprocess.run(["pbcopy"], input=transcript, text=True, check=True)
                 status = "Copied   Space: record another"
             if started is None and key == ord(" "):
+                take = recording.enter_context(reader.take())
+                if side is not None:
+                    other = recording.enter_context(reader.take())
                 started = now
                 transcript = ""
                 status = "Recording video   Space: finish"
@@ -149,12 +186,9 @@ def camera_loop(reader, device, duration, side_device=None):
             if started is not None and (key == ord(" ") or now - started >= duration):
                 try:
                     if side is None:
-                        result = reader.read(frames)
+                        result = reader.finish(take)
                     else:
-                        if side_frames and (side_frames[-1][0] - side_frames[0][0]
-                                            < 0.7 * (frames[-1][0] - frames[0][0])):
-                            side_frames.clear()
-                        result = reader.read(frames, side_frames)
+                        result = reader.finish(take, other, side_usable=other.duration() >= .7 * take.duration())
                     transcript = result["text"]
                     print(json.dumps(result, ensure_ascii=False), flush=True)
                     status = ("Text in terminal   C: copy   Space: record" if transcript
@@ -162,8 +196,8 @@ def camera_loop(reader, device, duration, side_device=None):
                 except ValueError as exc:
                     print(f"opensilence: {exc}", file=sys.stderr, flush=True)
                     status = "Try again   Space: record"
-                frames.clear()
-                side_frames.clear()
+                recording.close()
+                take = other = None
                 started = None
             try:
                 if cv.getWindowProperty(title, cv.WND_PROP_VISIBLE) < 1:
@@ -171,6 +205,7 @@ def camera_loop(reader, device, duration, side_device=None):
             except cv.error:
                 return
     finally:
+        recording.close()
         capture.release()
         if side is not None:
             side.release()
@@ -181,6 +216,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime", type=Path, default=Path("runs/visual"))
     parser.add_argument("--beam", type=int, default=12)
+    parser.add_argument("--encoder-device", choices=("cpu", "mps"), default="cpu")
     commands = parser.add_subparsers(dest="mode", required=True)
     file = commands.add_parser("file")
     file.add_argument("video", type=Path)
@@ -195,7 +231,7 @@ def main():
     if args.mode == "file" and (not math.isfinite(args.start) or args.start < 0):
         parser.error("--start must be finite and nonnegative")
     try:
-        reader = VisualReader(args.runtime, args.beam)
+        reader = VisualReader(args.runtime, args.beam, args.encoder_device)
         if args.mode == "camera":
             camera_loop(reader, args.device, args.seconds)
         else:

@@ -1,0 +1,105 @@
+{
+  "dataset": "SoniSpeech",
+  "session": "009",
+  "machine": "arm64",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "scope": "video-file simulation of camera acquisition",
+  "results": {
+    "cpu": {
+      "runs": [
+        {
+          "id": "test_00400",
+          "frames": 192,
+          "batch_seconds": 2.321,
+          "post_capture_seconds": 0.737,
+          "decode_and_track_seconds": 1.385
+        },
+        {
+          "id": "test_00401",
+          "frames": 155,
+          "batch_seconds": 1.782,
+          "post_capture_seconds": 0.596,
+          "decode_and_track_seconds": 1.163
+        },
+        {
+          "id": "test_00400",
+          "frames": 192,
+          "batch_seconds": 2.295,
+          "post_capture_seconds": 0.846,
+          "decode_and_track_seconds": 1.509
+        },
+        {
+          "id": "test_00401",
+          "frames": 155,
+          "batch_seconds": 2.004,
+          "post_capture_seconds": 0.69,
+          "decode_and_track_seconds": 1.296
+        },
+        {
+          "id": "test_00400",
+          "frames": 192,
+          "batch_seconds": 2.343,
+          "post_capture_seconds": 0.861,
+          "decode_and_track_seconds": 1.558
+        },
+        {
+          "id": "test_00401",
+          "frames": 155,
+          "batch_seconds": 2.078,
+          "post_capture_seconds": 0.692,
+          "decode_and_track_seconds": 1.356
+        }
+      ],
+      "median_batch_seconds": 2.1864999999999997,
+      "median_post_capture_seconds": 0.7144999999999999
+    },
+    "mps": {
+      "runs": [
+        {
+          "id": "test_00400",
+          "frames": 192,
+          "batch_seconds": 1.703,
+          "post_capture_seconds": 0.152,
+          "decode_and_track_seconds": 1.545
+        },
+        {
+          "id": "test_00401",
+          "frames": 155,
+          "batch_seconds": 1.503,
+          "post_capture_seconds": 0.132,
+          "decode_and_track_seconds": 1.328
+        },
+        {
+          "id": "test_00400",
+          "frames": 192,
+          "batch_seconds": 1.741,
+          "post_capture_seconds": 0.158,
+          "decode_and_track_seconds": 1.832
+        },
+        {
+          "id": "test_00401",
+          "frames": 155,
+          "batch_seconds": 1.498,
+          "post_capture_seconds": 0.133,
+          "decode_and_track_seconds": 1.348
+        },
+        {
+          "id": "test_00400",
+          "frames": 192,
+          "batch_seconds": 1.724,
+          "post_capture_seconds": 0.158,
+          "decode_and_track_seconds": 1.571
+        },
+        {
+          "id": "test_00401",
+          "frames": 155,
+          "batch_seconds": 1.495,
+          "post_capture_seconds": 0.135,
+          "decode_and_track_seconds": 1.361
+        }
+      ],
+      "median_batch_seconds": 1.603,
+      "median_post_capture_seconds": 0.14350000000000002
+    }
+  }
+}

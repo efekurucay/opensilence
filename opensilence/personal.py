@@ -1,6 +1,7 @@
 """Learn a closed set of commands from local camera or video examples."""
 
 import argparse
+from functools import partial
 import json
 import math
 import os
@@ -27,7 +28,11 @@ def trajectory(embedding):
 
 
 def extract(reader, frames):
-    rois, count, found = reader.prepare(frames)
+    return encode(reader, reader.prepare(frames))
+
+
+def encode(reader, prepared):
+    rois, count, found = prepared
     features = trajectory(reader.reader.encode(rois).numpy())
     return features, {"frames": count, "face_frames": found, "input": "video-only"}
 
@@ -88,24 +93,35 @@ class CommandReader:
         self.visual = visual
         self.cv = visual.cv
         self.resize = visual.resize
+        self.take = visual.take
         self.action = action
         self.learning = learning
 
-    def view(self, frames, paired):
+    def view(self, prepare, paired):
         try:
-            return extract(self.visual, frames)
+            return encode(self.visual, prepare())
         except InsufficientVideo:
             if not paired or self.learning:
                 raise
             return None, {}
 
     def read(self, frames, side_frames=None):
+        front = partial(self.visual.prepare, frames)
+        side = None if side_frames is None else partial(self.visual.prepare, side_frames)
+        return self.recognize(front, side)
+
+    def finish(self, take, other=None, *, side_usable=True):
+        if not side_usable and self.learning:
+            raise InsufficientVideo("the second camera did not cover the take")
+        return self.recognize(take.prepare, None if other is None else other.prepare, side_usable)
+
+    def recognize(self, front, side=None, side_usable=True):
         started = time.perf_counter()
-        paired = side_frames is not None
-        features, metadata = self.view(frames, paired)
+        paired = side is not None
+        features, metadata = self.view(front, paired)
         if paired:
-            side, other = self.view(side_frames, paired)
-            result = self.action(features, side)
+            side_features, other = self.view(side, paired) if side_usable else (None, {})
+            result = self.action(features, side_features)
             metadata = {"front": metadata, "side": other, "input": "video-only"}
         else:
             result = self.action(features)
@@ -191,6 +207,7 @@ def calibrate_examples(training, known, unknown):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime", type=Path, default=Path("runs/visual"))
+    parser.add_argument("--encoder-device", choices=("cpu", "mps"), default="cpu")
     commands = parser.add_subparsers(dest="mode", required=True)
     calibration = commands.add_parser("calibrate")
     calibration.add_argument("examples", type=Path)
@@ -255,7 +272,8 @@ def main():
                                          args.minimum_margin, args.maximum_distance)
                 return model.predict(features, args.minimum_margin, args.maximum_distance)
 
-        reader = CommandReader(VisualReader(args.runtime, beam=1), action, learning)
+        reader = CommandReader(VisualReader(args.runtime, beam=1, encoder_device=args.encoder_device),
+                               action, learning)
         if live:
             camera_loop(reader, args.device, args.seconds, args.side_device)
         else:

@@ -11,6 +11,22 @@ from opensilence.visual import camera_loop, file_frames
 
 
 class FileFramesTest(unittest.TestCase):
+    class Take:
+        def __init__(self):
+            self.frames = []
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            self.frames.clear()
+
+        def add(self, timestamp, frame):
+            self.frames.append((timestamp, frame))
+
+        def duration(self):
+            return self.frames[-1][0] - self.frames[0][0]
+
     class Capture:
         def __init__(self, fps):
             self.fps = fps
@@ -64,11 +80,11 @@ class FileFramesTest(unittest.TestCase):
         cv.getWindowProperty.return_value = 1
         seen = []
 
-        def recognize(frames):
-            seen.extend(frames)
+        def recognize(take):
+            seen.extend(take.frames)
             return {"text": "visual result"}
 
-        reader = SimpleNamespace(cv=cv, resize=lambda frame: frame, read=recognize)
+        reader = SimpleNamespace(cv=cv, resize=lambda frame: frame, take=self.Take, finish=recognize)
         with (
             patch("opensilence.visual.time.monotonic", side_effect=[0, 0.1, 0.6, 0.7]),
             contextlib.redirect_stdout(io.StringIO()) as output,
@@ -90,11 +106,13 @@ class FileFramesTest(unittest.TestCase):
         cv.getWindowProperty.return_value = 1
         seen = []
 
-        def recognize(frames, side_frames):
-            seen.extend((timestamp, int(frame[0, 0, 0])) for timestamp, frame in frames + side_frames)
+        def recognize(front_take, side_take, *, side_usable):
+            self.assertTrue(side_usable)
+            frames = front_take.frames + side_take.frames
+            seen.extend((timestamp, int(frame[0, 0, 0])) for timestamp, frame in frames)
             return {"text": "paired result"}
 
-        reader = SimpleNamespace(cv=cv, resize=lambda frame: frame, read=recognize)
+        reader = SimpleNamespace(cv=cv, resize=lambda frame: frame, take=self.Take, finish=recognize)
         with (
             patch("opensilence.visual.time.monotonic", side_effect=[0, .1, .2, .5, .6, .7]),
             contextlib.redirect_stdout(io.StringIO()),

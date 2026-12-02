@@ -11,7 +11,7 @@ bash scripts/setup-visual.sh
 ./scripts/visual-camera.command
 ```
 
-Setup downloads the published Auto-AVSR visual checkpoint (about 1 GB), checks its SHA-256 and installs a separate Python environment. Run the camera from Terminal and grant camera access if macOS requests it. Press **Space** inside the preview to start, mouth a short English sentence facing the camera, then press **Space** again. The result appears in the preview and terminal. Press **C** to copy the last result on a Mac or **Esc** to quit. The default take limit is eight seconds. The camera retains only the current take in memory and does not write video to disk.
+Setup downloads the published Auto-AVSR visual checkpoint (about 1 GB), checks its SHA-256 and installs a separate Python environment. Run the camera from Terminal and grant camera access if macOS requests it. Press **Space** inside the preview to start, mouth a short English sentence facing the camera, then press **Space** again. The result appears in the preview and terminal. Press **C** to copy the last result on a Mac or **Esc** to quit. The default take limit is eight seconds. Webcam face tracking runs during the take and holds the current grayscale frames and landmarks in memory.
 
 To select a different camera exposed by macOS, run `./scripts/visual-camera.command --device 1`. Indices depend on the OS and attached devices. For any phone, copying a frontal clip to the computer is also supported:
 
@@ -19,7 +19,19 @@ To select a different camera exposed by macOS, run `./scripts/visual-camera.comm
 runs/visual/.venv/bin/python -m opensilence.visual file phone-video.mp4 --start 0 --seconds 8
 ```
 
-The tool decodes bounded clips on the CPU. It reads only video frames and runs locally after setup. Auto-AVSR uses MediaPipe-aligned mouth crops, a visual sequence encoder and a decoder with beam search. The default runtime uses no separate language-model download. Visible lip motion and good framing matter. The shipped checkpoint is English. Turkish and continuous hands-free segmentation need evaluation and a suitable model.
+The tool decodes bounded clips on the CPU by default. On a compatible Mac, use the
+Metal encoder with `--encoder-device mps` before `camera` or `file`. For example:
+
+```sh
+runs/visual/.venv/bin/python -m opensilence.visual --encoder-device mps camera
+runs/visual/.venv/bin/python -m opensilence.personal --encoder-device mps camera runs/my-commands
+```
+
+The runtime reads only video frames and runs locally after setup. Auto-AVSR uses
+MediaPipe-aligned mouth crops, a visual sequence encoder and a decoder with beam search.
+The default runtime uses no separate language-model download. Visible lip motion and good
+framing matter. The checkpoint is English. Turkish and continuous hands-free segmentation
+need evaluation and a suitable model.
 
 ## Personal commands
 
@@ -38,8 +50,8 @@ Record each example silently while facing the camera. **Space** starts and finis
 **C** copies the result on a Mac, and **Esc** closes the preview. You can take several
 examples of the same label before closing its recording window. Try at least two distinct
 commands. Include multiple examples when your pace, lighting or position changes.
-The examples store embeddings and the label in local `.npz` files. The webcam leaves
-raw frames in memory for the duration of the take and opens no microphone.
+The examples store embeddings and the label in local `.npz` files. Webcam captures stay in
+memory and the app opens no microphone.
 
 Phone clips can be enrolled and tested from the terminal:
 
@@ -146,6 +158,20 @@ runs/visual/.venv/bin/python -m scripts.benchmark_commands --session 016 --maxim
 
 Related research includes [LipLearner](https://arxiv.org/abs/2302.05907), which studied
 few-shot silent command enrollment from visual speech representations.
+
+### Command latency
+
+We replayed two silent clips from session 009 through both the batch pipeline and the
+webcam's incremental face-tracking path. On an Apple M5, with the model loaded and
+three repetitions per clip, the median post-capture processing time was **0.71 s on
+CPU** and **0.14 s with Metal**. Median batch processing was **2.19 s on CPU** and
+**1.60 s with Metal**. The predicted labels agreed on both clips. This test uses recorded
+video; it leaves out webcam buffering, user interaction and model startup.
+[Latency measurements](results/personal-command-latency.json)
+
+```sh
+runs/visual/.venv/bin/python -m scripts.benchmark_camera_latency
+```
 
 ## What was measured
 
