@@ -1,6 +1,7 @@
 """Learn a closed set of commands from local camera or video examples."""
 
 import argparse
+from collections import Counter
 from functools import partial
 import json
 import math
@@ -46,6 +47,14 @@ def load_examples(folder, field="trajectory"):
             if field == "trajectory" or field in take:
                 samples.append((take["label"].item(), take[field]))
     return samples
+
+
+def command_counts(folder):
+    counts = Counter()
+    for path in folder.glob("*.npz"):
+        with np.load(path, allow_pickle=False) as take:
+            counts[take["label"].item()] += 1
+    return counts
 
 
 class PersonalCommands:

@@ -16,6 +16,10 @@ import numpy as np
 class InsufficientVideo(ValueError):
     """A take is too short or its face cannot be tracked."""
 
+    def __init__(self, message, *, hint=None):
+        super().__init__(message)
+        self.hint = hint
+
 
 class VisualTake:
     def __init__(self, visual):
@@ -50,18 +54,25 @@ class VisualTake:
     def duration(self):
         return self.timestamps[-1] - self.timestamps[0] if self.timestamps else 0
 
+    def tracking_visible(self):
+        recent = self.anchors[-6:]
+        return sum(anchor is not None for anchor in recent) >= 4 if len(recent) == 6 else None
+
     def prepare(self):
         count = len(self.timestamps)
         if not count or self.timestamps[-1] < 0.35:
-            raise InsufficientVideo("capture at least half a second of video")
+            raise InsufficientVideo("Wait for the recording indicator. Capture at least half a second.",
+                                    hint="Recording too short")
         found = sum(anchor is not None for anchor in self.anchors)
         if found / count < 0.7:
-            raise InsufficientVideo("face tracking covered less than 70% of frames; face the camera")
+            raise InsufficientVideo("Keep your whole face in frame and try more even light.",
+                                    hint="Face tracking lost")
         indices = self.visual.reader.resample(self.timestamps, count)
         rois = self.visual.mouth_rois([self.grays[i] for i in indices],
                                      [self.anchors[i] for i in indices])
         if rois is None:
-            raise InsufficientVideo("could not extract the mouth region")
+            raise InsufficientVideo("Face the camera and keep your lips visible throughout the take.",
+                                    hint="Mouth not visible")
         return rois, count, found
 
 

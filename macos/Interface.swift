@@ -152,12 +152,15 @@ final class CaptureStatus {
         stack.spacing = 9
         stack.alignment = .centerY
         title.font = .systemFont(ofSize: 13, weight: .semibold)
+        title.lineBreakMode = .byTruncatingTail
         signal.imageScaling = .scaleProportionallyDown
         material.addSubview(stack)
         stack.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             stack.centerXAnchor.constraint(equalTo: material.centerXAnchor),
             stack.centerYAnchor.constraint(equalTo: material.centerYAnchor),
+            stack.leadingAnchor.constraint(greaterThanOrEqualTo: material.leadingAnchor, constant: 15),
+            stack.trailingAnchor.constraint(lessThanOrEqualTo: material.trailingAnchor, constant: -15),
             signal.widthAnchor.constraint(equalToConstant: 15),
             signal.heightAnchor.constraint(equalToConstant: 15),
         ])

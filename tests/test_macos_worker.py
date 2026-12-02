@@ -48,11 +48,15 @@ class FakeTake:
     def lip_aperture_span(self):
         return self.visual.aperture
 
+    def tracking_visible(self):
+        return self.visual.face_visible if len(self.frames) >= 6 else None
+
 
 class FakeVisual:
     def __init__(self):
         self.takes = []
         self.aperture = 0.2
+        self.face_visible = True
         self.cv = SimpleNamespace(COLOR_BGRA2BGR=1, cvtColor=lambda image, _: image[..., :3])
         self.reader = SimpleNamespace(encode=lambda _: SimpleNamespace(
             numpy=lambda: np.array([[1.0, 0.3], [0.2, 1.0]], dtype=np.float32)
@@ -108,11 +112,33 @@ class WorkerTest(unittest.TestCase):
             run(io.BytesIO(content), events.append, FakeVisual(), commands)
             self.assertTrue(events[0]["saved"])
             self.assertEqual(events[0]["label"], "ışığı aç")
+            self.assertEqual(events[0]["command_count"], 1)
+            self.assertEqual(events[0]["examples_for_label"], 1)
             with np.load(next(commands.glob("*.npz")), allow_pickle=False) as data:
                 self.assertEqual(data["label"].item(), "ışığı aç")
                 self.assertEqual(data["trajectory"].shape, (32, 2))
             with self.assertRaisesRegex(ValueError, "at least two"):
                 PersonalCommands.load(commands)
+
+    def test_one_distinct_command_has_actionable_error(self):
+        events = []
+        with tempfile.TemporaryDirectory() as folder:
+            commands = Path(folder)
+            sample = control("begin", mode="enroll", label="ışığı aç") + frame() + control("finish")
+            query = control("begin", "query", mode="commands") + frame() + control("finish", "query")
+            run(io.BytesIO(sample + sample + sample + query), events.append, FakeVisual(), commands)
+        self.assertEqual(events[2]["examples_for_label"], 3)
+        self.assertEqual(events[2]["command_count"], 1)
+        self.assertEqual(events[3]["hint"], "Teach a second command")
+        self.assertEqual(events[3]["id"], "query")
+
+    def test_tracking_only_emits_on_change_before_result(self):
+        events = []
+        content = control("begin", mode="dictation")
+        content += b"".join(frame(i / 25) for i in range(15)) + control("finish")
+        run(io.BytesIO(content), events.append, FakeVisual(), Path("."))
+        self.assertEqual(events[0], {"event": "tracking", "id": "one", "face_visible": True})
+        self.assertEqual(events[1]["event"], "result")
 
     def test_short_take_returns_recoverable_error(self):
         events = []

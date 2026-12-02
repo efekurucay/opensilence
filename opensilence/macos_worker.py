@@ -9,7 +9,7 @@ import sys
 
 import numpy as np
 
-from .personal import PersonalCommands, encode, save_example
+from .personal import PersonalCommands, command_counts, encode, save_example
 from .visual import InsufficientVideo, VisualReader
 
 SIZE = struct.Struct(">I")
@@ -48,12 +48,20 @@ def pixels(payload):
 
 def run(source, emit, visual, commands):
     take = current = mode = label = command_matcher = None
+    tracking = last_tracking = None
     try:
         for kind, content in packets(source):
             if kind == b"F":
                 if take is not None:
                     elapsed, image = pixels(content)
                     take.add(elapsed, visual.cv.cvtColor(image, visual.cv.COLOR_BGRA2BGR))
+                    if last_tracking is None or elapsed - last_tracking >= 0.2:
+                        visible = take.tracking_visible()
+                        if visible is not None:
+                            last_tracking = elapsed
+                            if visible != tracking:
+                                tracking = visible
+                                emit({"event": "tracking", "id": current, "face_visible": visible})
                 continue
 
             if kind != b"J":
@@ -66,6 +74,7 @@ def run(source, emit, visual, commands):
                 current, mode = message["id"], message["mode"]
                 label = message.get("label", "").strip()
                 command_matcher = message.get("command_matcher", "shift")
+                tracking = last_tracking = None
                 if mode not in {"dictation", "commands", "enroll"} or (mode == "enroll" and not label):
                     raise ValueError("invalid recording mode")
                 take = visual.take().__enter__()
@@ -74,24 +83,33 @@ def run(source, emit, visual, commands):
                     if operation == "cancel":
                         emit({"event": "cancelled", "id": current})
                         continue
+                    if mode == "commands" and len(command_counts(commands)) < 2:
+                        raise InsufficientVideo("Teach two different commands before using Personal Commands.",
+                                                hint="Teach a second command")
                     prepared = take.prepare()
                     if mode == "dictation":
                         if take.lip_aperture_span() < DICTATION_APERTURE_THRESHOLD:
                             raise InsufficientVideo(
-                                "Not enough visible lip movement. Face the camera and mouth the words again."
+                                "Not enough visible lip movement. Face the camera and mouth the words again.",
+                                hint="Not enough lip movement",
                             )
                         result = visual.decode(prepared, nbest=3)
                     else:
                         features, metadata = encode(visual, prepared)
                         if mode == "enroll":
                             save_example(commands, label, features)
-                            result = {"label": label, "saved": True, **metadata}
+                            counts = command_counts(commands)
+                            result = {"label": label, "saved": True, "command_count": len(counts),
+                                      "examples_for_label": counts[label], **metadata}
                         else:
                             model = PersonalCommands.load(commands, matcher=command_matcher)
                             result = {**model.predict(features), **metadata}
                     emit({"event": "result", "id": current, "mode": mode, **result})
                 except (OSError, ValueError, KeyError) as exc:
-                    emit({"event": "error", "id": current, "message": str(exc)})
+                    error = {"event": "error", "id": current, "message": str(exc)}
+                    if isinstance(exc, InsufficientVideo) and exc.hint:
+                        error["hint"] = exc.hint
+                    emit(error)
                 finally:
                     take.__exit__(None, None, None)
                     take = None
@@ -124,7 +142,11 @@ def main():
             visual = VisualReader(args.runtime, beam=12)
         if args.ctc_head is not None:
             visual.load_ctc_head(args.ctc_head)
-        emit({"event": "ready", "device": device})
+        try:
+            inventory = {"command_count": len(command_counts(args.commands))}
+        except (OSError, ValueError, KeyError) as exc:
+            inventory = {"message": f"Could not read command examples: {exc}"}
+        emit({"event": "ready", "device": device, **inventory})
         run(sys.stdin.buffer, emit, visual, args.commands)
     except (OSError, RuntimeError, ValueError, KeyError, ModuleNotFoundError) as exc:
         emit({"event": "fatal", "message": str(exc)})

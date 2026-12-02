@@ -7,16 +7,20 @@ enum RecognitionMode: String, Encodable {
 
 struct EngineEvent: Decodable {
     enum Kind: String, Decodable {
-        case ready, result, error, fatal, cancelled
+        case ready, tracking, result, error, fatal, cancelled
     }
 
     let event: Kind
     let id: String?
     let device: String?
     let message: String?
+    let hint: String?
     let text: String?
     let alternatives: [String]?
     let label: String?
+    let commandCount: Int?
+    let examplesForLabel: Int?
+    let faceVisible: Bool?
 }
 
 final class Engine {
@@ -71,7 +75,9 @@ final class Engine {
         while let end = pending.firstIndex(of: 10) {
             let line = pending[..<end]
             pending.removeSubrange(...end)
-            guard let object = try? JSONDecoder().decode(EngineEvent.self, from: line) else { continue }
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
+            guard let object = try? decoder.decode(EngineEvent.self, from: line) else { continue }
             DispatchQueue.main.async { [weak self] in self?.receive(object) }
         }
         if pending.count > 1_048_576 { pending.removeAll() }

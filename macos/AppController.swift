@@ -40,6 +40,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var lastAlternatives: [String] = []
     private var commandMode = false
     private var trainingLabel: String?
+    private var commandCount: Int?
     private var holdDown = false
 
     private var resources: URL { Bundle.main.resourceURL! }
@@ -148,7 +149,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             item("Model Setup…", #selector(showSetup))
         }
         item("English Dictation", #selector(useDictation)).state = !commandMode && trainingLabel == nil ? .on : .off
-        item("Personal Commands", #selector(useCommands)).state = commandMode && trainingLabel == nil ? .on : .off
+        let progress = commandCount.map { $0 < 2 ? " (\($0)/2 taught)" : "" } ?? ""
+        item("Personal Commands" + progress, #selector(useCommands)).state =
+            commandMode && trainingLabel == nil ? .on : .off
         if commandMode {
             item("Match Varying Command Pace (Review Only)", #selector(changeCommandMatcher)).state =
                 elasticCommands ? .on : .off
@@ -423,6 +426,10 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         let label = trainingLabel ?? ""
         let mode: RecognitionMode = trainingLabel != nil ? .enroll : commandMode ? .commands : .dictation
+        if mode == .commands, let commandCount, commandCount < 2 {
+            explainMissingCommands(commandCount)
+            return false
+        }
         if mode != .enroll {
             lastText = ""
             lastAlternatives = []
@@ -447,7 +454,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func cameraStarted(_ id: String) {
         guard active?.id == id, phase == .starting else { return }
         update(.recording)
-        showHUD("Mouth your phrase", "record.circle.fill", .systemRed)
+        showHUD("Finding your face", "viewfinder")
         timeout?.cancel()
         let work = DispatchWorkItem { [weak self] in
             guard self?.active?.id == id else { return }
@@ -495,8 +502,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func receive(_ response: EngineEvent) {
         if response.event == .ready {
             engineTimeout?.cancel()
+            commandCount = response.commandCount
             let device = response.device == "mps" ? "Metal" : "CPU"
-            update(.ready, "Video only · \(device)")
+            update(.ready, response.message ?? "Video only · \(device)")
             return
         }
         if response.event == .fatal {
@@ -506,18 +514,31 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return
         }
         guard let take = active, response.id == take.id else { return }
+        if response.event == .tracking {
+            guard phase == .recording, let visible = response.faceVisible else { return }
+            if visible {
+                showHUD("Mouth your phrase", "record.circle.fill", .systemRed)
+            } else {
+                showHUD("Face the camera", "viewfinder")
+            }
+            return
+        }
         timeout?.cancel()
         active = nil
         if response.event == .error {
             update(.ready, response.message ?? "The take could not be recognized.")
-            flash("Try another take", "arrow.counterclockwise")
+            flash(response.hint ?? "Recording could not be processed", "arrow.counterclockwise", duration: 2.6)
             return
         }
         guard response.event == .result else { update(.ready); dismissHUD(); return }
         if take.mode == .enroll {
             let label = response.label ?? "command"
-            update(.ready, "Saved “\(label)”. Record another example or select Personal Commands.")
-            flash("Example saved", "checkmark")
+            commandCount = response.commandCount
+            let count = response.examplesForLabel ?? 1
+            let progress = count == 1 ? "1 example" : "\(count) examples"
+            let next = commandCount == 1 ? "Teach a different phrase to start." : "Personal Commands is ready."
+            update(.ready, "“\(label)” · \(progress). \(next)")
+            flash("Saved · \(progress)", "checkmark")
             return
         }
         let raw = (response.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -541,11 +562,11 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         hud.show(message, symbol: symbol, color: color)
     }
 
-    private func flash(_ message: String, _ symbol: String) {
+    private func flash(_ message: String, _ symbol: String, duration: TimeInterval = 1.8) {
         showHUD(message, symbol)
         let work = DispatchWorkItem { [weak self] in self?.hud.hide() }
         hideHUD = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.8, execute: work)
+        DispatchQueue.main.asyncAfter(deadline: .now() + duration, execute: work)
     }
 
     private func dismissHUD() {
@@ -560,9 +581,19 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func useCommands() {
+        guard phase == .ready else { return }
+        if let commandCount, commandCount < 2 {
+            explainMissingCommands(commandCount)
+            return
+        }
         commandMode = true
         trainingLabel = nil
         render()
+    }
+
+    private func explainMissingCommands(_ count: Int) {
+        update(.ready, "\(count) of 2 distinct commands taught. Choose Teach a Command and enter a different phrase.")
+        flash(count == 0 ? "Teach two different commands" : "Teach a second command", "plus.circle")
     }
 
     @objc private func changeCommandMatcher() {
