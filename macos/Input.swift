@@ -141,25 +141,68 @@ struct TextTarget {
     private func verifiedElement() -> AXUIElement? {
         guard AXIsProcessTrusted(),
               NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
-              let element, let current = Self.focused(pid), CFEqual(element, current) else { return nil }
+              let element, let selection, let current = Self.focused(pid), CFEqual(element, current) else { return nil }
         AXUIElementSetMessagingTimeout(current, 0.15)
         guard (Self.attribute(current, kAXSubroleAttribute) as? String) != kAXSecureTextFieldSubrole else {
             return nil
         }
-        if let selection {
-            guard let latest = Self.attribute(current, kAXSelectedTextRangeAttribute),
-                  CFEqual(selection, latest) else { return nil }
-        }
+        guard let latest = Self.attribute(current, kAXSelectedTextRangeAttribute),
+              CFEqual(selection, latest) else { return nil }
         return current
     }
 
-    func paste(_ text: String) -> Bool {
+    private func spaced(_ text: String, in field: AXUIElement) -> String {
+        guard let selection, CFGetTypeID(selection) == AXValueGetTypeID() else { return text }
+        let value = selection as! AXValue
+        var caret = CFRange()
+        guard AXValueGetValue(value, .cfRange, &caret), caret.location >= 0, caret.length == 0 else {
+            return text
+        }
+
+        func character(at index: Int) -> Character? {
+            guard index >= 0 else { return nil }
+            var range = CFRange(location: index, length: 1)
+            guard let position = AXValueCreate(.cfRange, &range) else { return nil }
+            var result: CFTypeRef?
+            guard AXUIElementCopyParameterizedAttributeValue(
+                field, kAXStringForRangeParameterizedAttribute as CFString, position, &result
+            ) == .success else { return nil }
+            return (result as? String)?.first
+        }
+
+        func word(_ value: Character?) -> Bool { value?.isLetter == true || value?.isNumber == true }
+        func endsWord(_ value: Character?) -> Bool {
+            guard let value else { return false }
+            return word(value) || ".,;:!?)]".contains(value)
+        }
+
+        let leading = word(text.first) && endsWord(character(at: caret.location - 1))
+        let trailing = endsWord(text.last) && word(character(at: caret.location))
+        return (leading ? " " : "") + text + (trailing ? " " : "")
+    }
+
+    private func isWebEditor(_ field: AXUIElement) -> Bool {
+        var ancestor = field
+        for _ in 0..<12 {
+            guard let parent = Self.attribute(ancestor, kAXParentAttribute),
+                  CFGetTypeID(parent) == AXUIElementGetTypeID() else { return false }
+            ancestor = parent as! AXUIElement
+            AXUIElementSetMessagingTimeout(ancestor, 0.15)
+            if (Self.attribute(ancestor, kAXRoleAttribute) as? String) == "AXWebArea" { return true }
+        }
+        return false
+    }
+
+    func paste(_ text: String, joiningWords: Bool = false) -> Bool {
         guard let current = verifiedElement() else { return false }
+        let insertion = joiningWords ? spaced(text, in: current) : text
         var canInsert: DarwinBoolean = false
-        if AXUIElementIsAttributeSettable(current, kAXSelectedTextAttribute as CFString, &canInsert) == .success,
+        // Web editors can acknowledge an AX write without updating the document.
+        if !isWebEditor(current),
+           AXUIElementIsAttributeSettable(current, kAXSelectedTextAttribute as CFString, &canInsert) == .success,
            canInsert.boolValue,
            verifiedElement() != nil,
-           AXUIElementSetAttributeValue(current, kAXSelectedTextAttribute as CFString, text as CFString) == .success {
+           AXUIElementSetAttributeValue(current, kAXSelectedTextAttribute as CFString, insertion as CFString) == .success {
             return true
         }
         let role = Self.attribute(current, kAXRoleAttribute) as? String
@@ -185,7 +228,7 @@ struct TextTarget {
               verifiedElement() != nil, pasteboard.changeCount == originalChange
         else { return false }
         pasteboard.clearContents()
-        guard pasteboard.setString(text, forType: .string) else {
+        guard pasteboard.setString(insertion, forType: .string) else {
             if !snapshot.isEmpty { pasteboard.writeObjects(snapshot) }
             return false
         }

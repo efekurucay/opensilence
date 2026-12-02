@@ -32,7 +32,7 @@ final class Engine {
         self.receive = receive
         self.onExit = onExit
         process.executableURL = runtime.appendingPathComponent(".venv/bin/python")
-        process.arguments = ["-B", "-m", "opensilence.macos_worker", "--runtime", runtime.path,
+        process.arguments = ["-B", "-P", "-m", "opensilence.macos_worker", "--runtime", runtime.path,
                              "--commands", commands.path]
         if let head { process.arguments! += ["--ctc-head", head.path] }
         var environment = ProcessInfo.processInfo.environment

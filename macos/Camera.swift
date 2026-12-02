@@ -5,6 +5,7 @@ struct CaptureRequest {
     let id: String
     let mode: RecognitionMode
     let label: String
+    let cameraID: String?
 
     var message: [String: String] { ["op": "begin", "id": id, "mode": mode.rawValue, "label": label] }
 }
@@ -19,13 +20,29 @@ final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     var onFirstFrame: ((String) -> Void)?
     var onFailure: ((String, String) -> Void)?
 
+    static func devices() -> [AVCaptureDevice] {
+        AVCaptureDevice.DiscoverySession(deviceTypes: [.builtInWideAngleCamera, .external, .continuityCamera],
+                                         mediaType: .video, position: .unspecified).devices
+    }
+
+    private static func device(_ id: String?) throws -> AVCaptureDevice {
+        if let id {
+            guard let selected = devices().first(where: { $0.uniqueID == id }) else {
+                throw AppError("The selected camera is unavailable. Choose another from the Camera menu.")
+            }
+            return selected
+        }
+        guard let camera = AVCaptureDevice.systemPreferredCamera ?? AVCaptureDevice.default(for: .video) else {
+            throw AppError("Connect a Mac camera and try again.")
+        }
+        return camera
+    }
+
     func start(_ request: CaptureRequest, engine: Engine) {
         sessionQueue.async { [self] in
             do {
                 guard self.session == nil else { throw AppError("The camera is busy.") }
-                guard let device = AVCaptureDevice.default(for: .video) else {
-                    throw AppError("Connect a Mac camera and try again.")
-                }
+                let device = try Self.device(request.cameraID)
                 let input = try AVCaptureDeviceInput(device: device)
                 let session = AVCaptureSession()
                 if session.canSetSessionPreset(.vga640x480) { session.sessionPreset = .vga640x480 }

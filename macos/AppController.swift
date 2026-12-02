@@ -5,7 +5,7 @@ import Darwin
 import Foundation
 import UniformTypeIdentifiers
 
-final class AppController: NSObject, NSApplicationDelegate {
+final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private enum Phase { case setup, installing, loading, ready, starting, recording, processing, failed }
 
     private struct Take {
@@ -23,6 +23,7 @@ final class AppController: NSObject, NSApplicationDelegate {
     private lazy var hud = CaptureStatus()
     private let bar = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let menu = NSMenu()
+    private let cameras = NSMenu(title: "Camera")
 
     private var phase: Phase = .setup
     private var detail = ""
@@ -33,8 +34,8 @@ final class AppController: NSObject, NSApplicationDelegate {
     private var engine: Engine?
     private var engineID: UUID?
     private var engineTimeout: DispatchWorkItem?
-    private var installer: Process?
-    private var installLogBuffer = ""
+    private lazy var installer = RuntimeInstaller(resources: resources, runtime: runtime)
+    private var pendingRepair = false
     private var lastText = ""
     private var commandMode = false
     private var trainingLabel: String?
@@ -52,10 +53,13 @@ final class AppController: NSObject, NSApplicationDelegate {
     private var automaticPaste: Bool { defaults.object(forKey: "automaticPaste") as? Bool ?? true }
     private var automaticCommands: Bool { defaults.bool(forKey: "automaticCommands") }
     private var cameraAllowed: Bool { AVCaptureDevice.authorizationStatus(for: .video) == .authorized }
+    private var cameraID: String? { defaults.string(forKey: "cameraID") }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         signal(SIGPIPE, SIG_IGN)
         bar.menu = menu
+        cameras.delegate = self
+        updateCameraMenu([])
         shortcut.toggle = { [weak self] in self?.toggle() }
         shortcut.beganHold = { [weak self] in self?.beginFromHold() ?? false }
         shortcut.endedHold = { [weak self] cancel in
@@ -83,7 +87,7 @@ final class AppController: NSObject, NSApplicationDelegate {
         hideHUD?.cancel()
         engineTimeout?.cancel()
         engine?.shutdown()
-        if installer?.isRunning == true { installer?.terminate() }
+        installer.cancel()
     }
 
     private func update(_ state: Phase, _ text: String = "") {
@@ -140,8 +144,14 @@ final class AppController: NSObject, NSApplicationDelegate {
         item("English Dictation", #selector(useDictation)).state = !commandMode && trainingLabel == nil ? .on : .off
         item("Personal Commands", #selector(useCommands)).state = commandMode && trainingLabel == nil ? .on : .off
         item("Teach a Command…", #selector(teach))
-        if !lastText.isEmpty { item("Copy Last Result", #selector(copyLast)) }
+        if !lastText.isEmpty {
+            item("Copy Last Result", #selector(copyLast))
+            item("Review Last Result…", #selector(reviewLast))
+        }
         menu.addItem(.separator())
+        let cameraMenu = NSMenuItem(title: "Camera", action: nil, keyEquivalent: "")
+        cameraMenu.submenu = cameras
+        menu.addItem(cameraMenu)
         item("Settings…", #selector(showSetup))
         item("Command Examples", #selector(showCommands))
         item("Load Research CTC Head…", #selector(chooseHead))
@@ -176,6 +186,36 @@ final class AppController: NSObject, NSApplicationDelegate {
         item.target = self
         menu.addItem(item)
         return item
+    }
+
+    func menuWillOpen(_ menu: NSMenu) {
+        if menu === cameras { updateCameraMenu(Camera.devices()) }
+    }
+
+    private func updateCameraMenu(_ devices: [AVCaptureDevice]) {
+        cameras.removeAllItems()
+        func add(_ title: String, id: String?) {
+            let item = NSMenuItem(title: title, action: #selector(selectCamera(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = id
+            item.state = id == cameraID ? .on : .off
+            cameras.addItem(item)
+        }
+        add("System Default", id: nil)
+        for device in devices {
+            add(device.localizedName, id: device.uniqueID)
+        }
+        if let cameraID, !devices.contains(where: { $0.uniqueID == cameraID }) {
+            cameras.addItem(.separator())
+            let unavailable = NSMenuItem(title: "Selected camera unavailable", action: nil, keyEquivalent: "")
+            unavailable.state = .on
+            cameras.addItem(unavailable)
+        }
+    }
+
+    @objc private func selectCamera(_ sender: NSMenuItem) {
+        if let id = sender.representedObject as? String { defaults.set(id, forKey: "cameraID") }
+        else { defaults.removeObject(forKey: "cameraID") }
     }
 
     @objc private func refreshPermissions() {
@@ -255,7 +295,7 @@ final class AppController: NSObject, NSApplicationDelegate {
 
     @objc func installOrStart() {
         if phase == .installing {
-            installer?.terminate()
+            installer.cancel()
             return
         }
         let repair = installed && phase == .failed
@@ -263,56 +303,33 @@ final class AppController: NSObject, NSApplicationDelegate {
             startEngine()
             return
         }
-        guard installer == nil else { return }
+        guard !installer.isBusy else { return }
+        if repair, let engine {
+            pendingRepair = true
+            engine.shutdown()
+            update(.failed, "Waiting for the recognizer to stop before repair…")
+            return
+        }
         do {
-            let log = try logHandle()
-            let process = Process()
-            let progress = Pipe()
-            installLogBuffer = ""
-            process.executableURL = URL(fileURLWithPath: "/bin/bash")
-            process.arguments = [resources.appendingPathComponent("install-runtime.sh").path,
-                                 resources.path, runtime.path]
-            if repair { process.arguments! += ["repair"] }
-            process.standardOutput = progress
-            process.standardError = log
-            progress.fileHandleForReading.readabilityHandler = { [weak self] pipe in
-                let data = pipe.availableData
-                if data.isEmpty { pipe.readabilityHandler = nil }
-                else if let text = String(data: data, encoding: .utf8) {
-                    DispatchQueue.main.async { self?.installProgress(text) }
-                }
+            try installer.start(repair: repair, log: logHandle()) { [weak self] line in
+                guard let self, self.phase == .installing else { return }
+                self.detail = line
+                self.render()
+            } finished: { [weak self] status in
+                guard let self else { return }
+                if status == 0 && self.installed { self.startEngine() }
+                else if status == 130 || status == 143 { self.update(.setup, "Setup cancelled.") }
+                else { self.update(.failed, "Setup stopped. Review the log, then retry.") }
             }
-            process.terminationHandler = { [weak self] process in
-                let successful = process.terminationStatus == 0
-                DispatchQueue.main.async {
-                    guard let self else { return }
-                    self.installer = nil
-                    if successful && self.installed { self.startEngine() }
-                    else { self.update(.failed, "Setup stopped. Review the log, then retry.") }
-                }
-            }
-            installer = process
-            try process.run()
             update(.installing, "Preparing the local model and Python runtime…")
         } catch {
-            installer = nil
             update(.failed, error.localizedDescription)
         }
     }
 
-    private func installProgress(_ chunk: String) {
-        guard phase == .installing else { return }
-        installLogBuffer += chunk
-        while let end = installLogBuffer.firstIndex(of: "\n") {
-            detail = String(installLogBuffer[..<end])
-            installLogBuffer.removeSubrange(...end)
-        }
-        render()
-    }
-
     private func startEngine() {
         guard installed else { update(.setup); return }
-        guard engine == nil, installer == nil else { return }
+        guard engine == nil, !installer.isBusy else { return }
         let id = UUID()
         do {
             let log = try logHandle()
@@ -351,6 +368,10 @@ final class AppController: NSObject, NSApplicationDelegate {
         timeout?.cancel()
         if phase != .failed { update(.failed, "The recognizer stopped (\(code)). Reload it from Settings.") }
         dismissHUD()
+        if pendingRepair {
+            pendingRepair = false
+            installOrStart()
+        }
     }
 
     @objc private func toggle() {
@@ -380,7 +401,7 @@ final class AppController: NSObject, NSApplicationDelegate {
         active = Take(id: id, mode: mode, target: mode == .enroll ? nil : TextTarget.current(), hold: hold)
         update(.starting)
         showHUD("Starting the camera", "video")
-        camera.start(CaptureRequest(id: id, mode: mode, label: label), engine: engine)
+        camera.start(CaptureRequest(id: id, mode: mode, label: label, cameraID: cameraID), engine: engine)
         let startup = DispatchWorkItem { [weak self] in
             guard let self, self.active?.id == id, self.phase == .starting else { return }
             self.cameraFailed(id, message: "The camera took too long to start.")
@@ -475,7 +496,8 @@ final class AppController: NSObject, NSApplicationDelegate {
         }
         lastText = text
         let insertMode = take.mode == .dictation || automaticCommands
-        let inserted = automaticPaste && insertMode && !holdDown && take.target?.paste(text) == true
+        let inserted = automaticPaste && insertMode && !holdDown
+            && take.target?.paste(text, joiningWords: take.mode == .dictation) == true
         update(.ready, inserted ? "Sent to the editor." : "Result ready. Choose Copy Last Result.")
         flash(inserted ? "Sent to editor" : "Result ready to copy", inserted ? "checkmark" : "doc.on.doc")
     }
@@ -534,6 +556,31 @@ final class AppController: NSObject, NSApplicationDelegate {
         NSPasteboard.general.setString(lastText, forType: .string)
     }
 
+    @objc private func reviewLast() {
+        guard !lastText.isEmpty else { return }
+        NSApp.activate(ignoringOtherApps: true)
+        let alert = NSAlert()
+        alert.messageText = "Review last result"
+        alert.addButton(withTitle: "Copy")
+        alert.addButton(withTitle: "Close")
+        let view = NSScrollView(frame: NSRect(x: 0, y: 0, width: 330, height: 135))
+        view.hasVerticalScroller = true
+        view.borderType = .bezelBorder
+        let editor = NSTextView(frame: view.bounds)
+        editor.autoresizingMask = [.width]
+        editor.textContainerInset = NSSize(width: 8, height: 8)
+        editor.font = .systemFont(ofSize: 15)
+        editor.string = lastText
+        view.documentView = editor
+        alert.accessoryView = view
+        alert.window.initialFirstResponder = editor
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        let text = editor.string.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        lastText = text
+        copyLast()
+    }
+
     @objc private func showCommands() {
         do {
             try ensureDirectories()
@@ -546,7 +593,7 @@ final class AppController: NSObject, NSApplicationDelegate {
     }
 
     @objc private func chooseHead() {
-        guard active == nil, installer == nil else { return }
+        guard active == nil, !installer.isBusy else { return }
         NSApp.activate(ignoringOtherApps: true)
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [UTType(filenameExtension: "npz") ?? .data]
@@ -557,7 +604,7 @@ final class AppController: NSObject, NSApplicationDelegate {
     }
 
     @objc private func clearHead() {
-        guard active == nil, installer == nil else { return }
+        guard active == nil, !installer.isBusy else { return }
         defaults.removeObject(forKey: "ctcHead")
         reloadEngine()
     }
