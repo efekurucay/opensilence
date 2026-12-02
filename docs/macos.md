@@ -1,6 +1,6 @@
 # OpenSilence for Mac
 
-[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.0/OpenSilence.dmg) · Apple silicon · macOS 14 or later
+[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.1/OpenSilence.dmg) · Apple silicon · macOS 14 or later
 
 OpenSilence is a menu bar app for camera-based silent speech. It runs recognition on
 your Mac and can insert the result into the focused text field. The free dictation
@@ -25,16 +25,34 @@ The preview is ad hoc signed. If macOS blocks a downloaded copy, follow Apple's
 after attempting to open it.
 
 OpenSilence checks the original app, focused accessibility element and selection
-before inserting. Secure fields are excluded. When insertion is off or unavailable,
-choose **Copy Last Result** from the menu. The current result stays in memory.
+before inserting. Secure fields and editors that do not expose their selection are
+excluded. To correct the transcription before
+using it, turn off automatic insertion and choose **Review Last Result…**. Edit the
+result there and copy it when ready. **Copy Last Result** copies without review.
+The current result stays in memory.
+Where the editor exposes its text boundary, dictation separates adjacent words.
 If the app uses the clipboard to paste, it restores the previous contents when
 another process has not updated the clipboard in the meantime.
+
+The **Camera** submenu lets you choose a built-in camera, USB camera or iPhone
+Continuity Camera when macOS lists it. **System Default** follows macOS. [Continuity Camera setup](https://support.apple.com/en-us/102546)
 
 Keep your face in frame in even light and keep your lips visible. The app rejects
 open dictation takes with insufficient visible lip movement. This was tested on
 40 silent utterances and 40 fixed-mouth controls made from silent clips of one
 participant. Live webcam behavior and different users need separate measurement.
 See the [motion results](results/macos-dictation-motion.json) and [camera benchmarks](visual.md).
+
+The stock English model had 67.7% word error rate on 40 held-out silent clips
+from one SoniSpeech participant. Short personal calibration did not consistently
+improve results on those clips. On 12 independently sourced, prepared mouth clips,
+the stock model scored 38.5% word error rate and a head adapted to a SoniSpeech
+participant scored 47.4%. These are small tests, with different capture pipelines.
+The stock model is the default.
+
+[Personal calibration](results/macos-dictation-calibration.json) ·
+[Independent clips](results/macos-dictation-external.json) ·
+[Beam hypothesis analysis](results/macos-dictation-oracle.json)
 
 ## Teach a personal command
 
@@ -66,18 +84,30 @@ model weights by checksum at first setup. The [model and dataset terms](visual.m
 apply to those external weights. For a configured Developer ID distribution build,
 set `OPENSILENCE_SIGN_IDENTITY` to the signing identity and notarize the output.
 
-The native code is split into the camera session, worker pipe, keyboard and
-Accessibility integration, and app interface. The Python worker reuses the
+The native code separates the [camera session](../macos/Camera.swift),
+[worker pipe](../macos/Engine.swift), [keyboard and Accessibility integration](../macos/Input.swift),
+[runtime installer](../macos/RuntimeInstaller.swift) and [interface](../macos/Interface.swift).
+The Python worker reuses the
 visual recognizer and personal command code. Audio and network transport are
 outside the frame pipe.
 
 To exercise the native frame pipe with a recorded clip and an existing runtime:
 
 ```sh
-xcrun swiftc -swift-version 5 -target arm64-apple-macos14.0 \
+xcrun swiftc -swift-version 5 -target arm64-apple-macosx14.0 \
   macos/Engine.swift macos/tests/EngineSmoke.swift -o /tmp/opensilence-engine-smoke
 /tmp/opensilence-engine-smoke "$HOME/Library/Application Support/OpenSilence/Runtime" \
   /Applications/OpenSilence.app/Contents/Resources /path/to/clip.mp4 0 4
+```
+
+With Accessibility access for the test host, check insertion in a temporary
+AppKit editor and a WebKit form:
+
+```sh
+xcrun swiftc -swift-version 5 -target arm64-apple-macosx14.0 \
+  macos/Input.swift macos/Engine.swift macos/tests/PasteSmoke.swift -o /tmp/opensilence-paste-smoke
+/tmp/opensilence-paste-smoke
+/tmp/opensilence-paste-smoke --web
 ```
 
 The app keeps its setup log, runtime and command examples under
