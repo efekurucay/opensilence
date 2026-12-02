@@ -2,6 +2,8 @@
 
 Keep articulation, input modality and evaluation split visible in every report. RF-only inference on vocalized speech, silent sEMG, synthetic fixtures and wearable silent RF are separate experiments.
 
+Published aggregate reports include counts and confusion tables for [Dresden held-out sessions](results/dresden-session.json), [Dresden held-out speakers](results/dresden-speaker.json) and [Somach silent mouthing](results/mouthing.json). The [synthetic sequence report](results/ctc-synthetic.json) includes predictions for the generated examples.
+
 ## Reproduce published-data benchmarks
 
 The commands download the two archives used for these runs. The Dresden ZIP is 1.43 GB. Store downloads under an ignored directory. The commands are intended for a shell with curl and shasum.

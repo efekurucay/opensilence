@@ -12,7 +12,7 @@ from . import librevna
 from .acoustic import inspect_wav
 from .demo import generate_ctc_demo, generate_demo
 from .protocol import compare_sweeps, inspect_recording, read_recording
-from .recognition import evaluate_commands, load_split
+from .recognition import CommandModel, evaluate_commands, fit_commands, load_split
 
 
 def emit(value):
@@ -59,6 +59,12 @@ def build_parser():
     benchmark.add_argument("train", type=Path)
     benchmark.add_argument("test", type=Path)
     split_argument(benchmark)
+    command_fit = commands.add_parser("command-fit", help="save a closed-vocabulary model")
+    command_fit.add_argument("train", type=Path)
+    command_fit.add_argument("model", type=Path)
+    command_predict = commands.add_parser("command-predict", help="classify one bounded take")
+    command_predict.add_argument("model", type=Path)
+    command_predict.add_argument("recording", type=Path)
 
     dresden = commands.add_parser("benchmark-dresden", help="evaluate the TU Dresden radar corpus")
     dresden.add_argument("archive", type=Path)
@@ -112,6 +118,13 @@ def run(args):
             emit(inspect_recording(read_recording(args.output)))
         case "benchmark":
             emit(evaluate_commands(load_split(args.train), load_split(args.test), args.split_by))
+        case "command-fit":
+            train = load_split(args.train)
+            model = fit_commands(train)
+            model.save(args.model)
+            emit({"train": len(train), "classes": list(model.labels), "model": str(args.model)})
+        case "command-predict":
+            emit(CommandModel.load(args.model).predict(read_recording(args.recording)))
         case "benchmark-dresden":
             from .dresden import benchmark_archive
             emit(benchmark_archive(args.archive, args.split_by))

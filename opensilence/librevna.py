@@ -32,9 +32,10 @@ def sweeps(lines, points, channels, clock_ns=time.monotonic_ns):
         if index != len(values):
             raise ValueError("missing or out-of-order sweep point")
 
-        frequency = point.get("frequency")
-        if type(frequency) is not int or frequency <= 0:
-            raise ValueError("expected a frequency sweep with integer Hz, not zero-span")
+        hz = point.get("frequency")
+        if type(hz) not in (int, float) or not math.isfinite(hz) or hz < 1:
+            raise ValueError("expected a positive VNA frequency in Hz, not zero-span")
+        frequency = round(hz)
         if frequencies and frequency <= frequencies[-1]:
             raise ValueError("expected increasing frequencies (disable segmented sweeps)")
         point_settings = (point["dBm"], point["Z0"])

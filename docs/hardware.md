@@ -3,6 +3,7 @@
 The first physical milestone is a repeatable motion-sensitive RF measurement in a cabled, shielded fixture. A lab VNA characterizes the channel and timing before a wearable PCB is designed.
 
 Existing headphones can also be used for a separate [acoustic experiment](headphone-audio.md).
+For the wiring, LibreVNA settings and commands from capture through prediction, use the [build guide](build.md).
 
 ## Bill of materials for the bench
 

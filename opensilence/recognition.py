@@ -1,6 +1,8 @@
 """Features, a nearest-centroid command baseline, and transcript scoring."""
 
 from collections import Counter
+from dataclasses import dataclass
+import json
 import unicodedata
 
 import numpy as np
@@ -52,37 +54,69 @@ def command_features(recording, steps=32):
     return np.stack([np.interp(grid, elapsed, channel) for channel in values.T], axis=1)
 
 
-def evaluate_commands(train, test, split_by):
-    if split_by is not None:
-        validate_split(train, test, split_by)
-    else:
-        require_layout([*train, *test])
+@dataclass(frozen=True)
+class CommandModel:
+    layout: str
+    labels: tuple[str, ...]
+    scale: np.ndarray
+    templates: np.ndarray
+
+    def predict(self, recording):
+        if json.dumps(recording.header.layout) != self.layout:
+            raise ValueError("capture layout differs from the command model's training layout")
+        features = command_features(recording)
+        distances = np.mean(((self.templates - features) / self.scale) ** 2, axis=(1, 2))
+        index = int(np.argmin(distances))
+        return {"prediction": self.labels[index], "distance": float(distances[index])}
+
+    def save(self, path):
+        with path.open("xb") as stream:
+            np.savez_compressed(stream, layout=self.layout, labels=self.labels,
+                                scale=self.scale, templates=self.templates)
+
+    @classmethod
+    def load(cls, path):
+        with np.load(path, allow_pickle=False) as data:
+            return cls(data["layout"].item(), tuple(data["labels"].tolist()),
+                       data["scale"], data["templates"])
+
+
+def fit_commands(train):
+    require_layout(train)
     labels = sorted({recording.header.prompt for recording in train})
     if len(labels) < 2:
         raise ValueError("command classification needs at least two training labels")
-    unseen = {recording.header.prompt for recording in test} - set(labels)
-    if unseen:
-        raise ValueError(f"unseen test labels in closed-vocabulary evaluation: {sorted(unseen)}")
     training = np.stack([command_features(recording) for recording in train])
     deviations = training.std(axis=(0, 1))
     floors = max(float(deviations.max()) * 0.01, 1e-8)
     scale = np.maximum(deviations, floors)
     train_labels = np.array([recording.header.prompt for recording in train])
     templates = np.stack([training[train_labels == label].mean(axis=0) for label in labels])
+    return CommandModel(json.dumps(train[0].header.layout), tuple(labels), scale, templates)
+
+
+def evaluate_commands(train, test, split_by):
+    if split_by is not None:
+        validate_split(train, test, split_by)
+    else:
+        require_layout([*train, *test])
+    model = fit_commands(train)
+    labels = model.labels
+    unseen = {recording.header.prompt for recording in test} - set(labels)
+    if unseen:
+        raise ValueError(f"unseen test labels in closed-vocabulary evaluation: {sorted(unseen)}")
     counts = Counter()
     correct_by_speaker = Counter()
     total_by_speaker = Counter()
     for recording in test:
-        features = command_features(recording)
-        distances = np.mean(((templates - features) / scale) ** 2, axis=(1, 2))
-        prediction = labels[int(np.argmin(distances))]
+        prediction = model.predict(recording)["prediction"]
         expected = recording.header.prompt
         speaker = recording.header.speaker
         counts[expected, prediction] += 1
         total_by_speaker[speaker] += 1
         correct_by_speaker[speaker] += prediction == expected
     correct = sum(counts[label, label] for label in labels)
-    training_counts = Counter(train_labels.tolist())
+    training_counts = Counter(recording.header.prompt for recording in train)
     majority = min(labels, key=lambda label: (-training_counts[label], label))
     test_counts = Counter(recording.header.prompt for recording in test)
     return {

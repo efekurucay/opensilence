@@ -1,0 +1,294 @@
+{
+  "dataset": "Somach facial sEMG",
+  "articulation": "mouthing and controls",
+  "participants": 1,
+  "used_input": "sEMG only",
+  "studies": {
+    "studyA_3phase": {
+      "baseline": "resampled-nearest-centroid",
+      "source": "somach-studyA_3phase",
+      "split_by": "within-session repetition",
+      "train": 210,
+      "test": 90,
+      "classes": 6,
+      "accuracy": 0.4,
+      "majority_accuracy": 0.16666666666666666,
+      "per_speaker": {
+        "participant": {
+          "correct": 36,
+          "total": 90
+        }
+      },
+      "confusion": [
+        {
+          "expected": "DOWN",
+          "predicted": "DOWN",
+          "count": 1
+        },
+        {
+          "expected": "DOWN",
+          "predicted": "LEFT",
+          "count": 3
+        },
+        {
+          "expected": "DOWN",
+          "predicted": "RIGHT",
+          "count": 2
+        },
+        {
+          "expected": "DOWN",
+          "predicted": "SILENCE",
+          "count": 7
+        },
+        {
+          "expected": "DOWN",
+          "predicted": "UP",
+          "count": 2
+        },
+        {
+          "expected": "LEFT",
+          "predicted": "DOWN",
+          "count": 2
+        },
+        {
+          "expected": "LEFT",
+          "predicted": "LEFT",
+          "count": 7
+        },
+        {
+          "expected": "LEFT",
+          "predicted": "RIGHT",
+          "count": 3
+        },
+        {
+          "expected": "LEFT",
+          "predicted": "SILENCE",
+          "count": 3
+        },
+        {
+          "expected": "NOISE",
+          "predicted": "DOWN",
+          "count": 3
+        },
+        {
+          "expected": "NOISE",
+          "predicted": "NOISE",
+          "count": 6
+        },
+        {
+          "expected": "NOISE",
+          "predicted": "SILENCE",
+          "count": 4
+        },
+        {
+          "expected": "NOISE",
+          "predicted": "UP",
+          "count": 2
+        },
+        {
+          "expected": "RIGHT",
+          "predicted": "DOWN",
+          "count": 2
+        },
+        {
+          "expected": "RIGHT",
+          "predicted": "NOISE",
+          "count": 1
+        },
+        {
+          "expected": "RIGHT",
+          "predicted": "RIGHT",
+          "count": 3
+        },
+        {
+          "expected": "RIGHT",
+          "predicted": "SILENCE",
+          "count": 9
+        },
+        {
+          "expected": "SILENCE",
+          "predicted": "DOWN",
+          "count": 1
+        },
+        {
+          "expected": "SILENCE",
+          "predicted": "RIGHT",
+          "count": 1
+        },
+        {
+          "expected": "SILENCE",
+          "predicted": "SILENCE",
+          "count": 13
+        },
+        {
+          "expected": "UP",
+          "predicted": "DOWN",
+          "count": 3
+        },
+        {
+          "expected": "UP",
+          "predicted": "LEFT",
+          "count": 3
+        },
+        {
+          "expected": "UP",
+          "predicted": "NOISE",
+          "count": 1
+        },
+        {
+          "expected": "UP",
+          "predicted": "RIGHT",
+          "count": 2
+        },
+        {
+          "expected": "UP",
+          "predicted": "UP",
+          "count": 6
+        }
+      ]
+    },
+    "studyB_5phase": {
+      "baseline": "resampled-nearest-centroid",
+      "source": "somach-studyB_5phase",
+      "split_by": "within-session repetition",
+      "train": 210,
+      "test": 90,
+      "classes": 6,
+      "accuracy": 0.4111111111111111,
+      "majority_accuracy": 0.16666666666666666,
+      "per_speaker": {
+        "participant": {
+          "correct": 37,
+          "total": 90
+        }
+      },
+      "confusion": [
+        {
+          "expected": "DOWN",
+          "predicted": "DOWN",
+          "count": 3
+        },
+        {
+          "expected": "DOWN",
+          "predicted": "LEFT",
+          "count": 1
+        },
+        {
+          "expected": "DOWN",
+          "predicted": "NOISE",
+          "count": 8
+        },
+        {
+          "expected": "DOWN",
+          "predicted": "UP",
+          "count": 3
+        },
+        {
+          "expected": "LEFT",
+          "predicted": "DOWN",
+          "count": 1
+        },
+        {
+          "expected": "LEFT",
+          "predicted": "LEFT",
+          "count": 10
+        },
+        {
+          "expected": "LEFT",
+          "predicted": "NOISE",
+          "count": 3
+        },
+        {
+          "expected": "LEFT",
+          "predicted": "UP",
+          "count": 1
+        },
+        {
+          "expected": "NOISE",
+          "predicted": "DOWN",
+          "count": 1
+        },
+        {
+          "expected": "NOISE",
+          "predicted": "LEFT",
+          "count": 1
+        },
+        {
+          "expected": "NOISE",
+          "predicted": "NOISE",
+          "count": 2
+        },
+        {
+          "expected": "NOISE",
+          "predicted": "SILENCE",
+          "count": 10
+        },
+        {
+          "expected": "NOISE",
+          "predicted": "UP",
+          "count": 1
+        },
+        {
+          "expected": "RIGHT",
+          "predicted": "LEFT",
+          "count": 6
+        },
+        {
+          "expected": "RIGHT",
+          "predicted": "NOISE",
+          "count": 5
+        },
+        {
+          "expected": "RIGHT",
+          "predicted": "RIGHT",
+          "count": 2
+        },
+        {
+          "expected": "RIGHT",
+          "predicted": "SILENCE",
+          "count": 1
+        },
+        {
+          "expected": "RIGHT",
+          "predicted": "UP",
+          "count": 1
+        },
+        {
+          "expected": "SILENCE",
+          "predicted": "DOWN",
+          "count": 1
+        },
+        {
+          "expected": "SILENCE",
+          "predicted": "SILENCE",
+          "count": 14
+        },
+        {
+          "expected": "UP",
+          "predicted": "DOWN",
+          "count": 2
+        },
+        {
+          "expected": "UP",
+          "predicted": "LEFT",
+          "count": 2
+        },
+        {
+          "expected": "UP",
+          "predicted": "NOISE",
+          "count": 2
+        },
+        {
+          "expected": "UP",
+          "predicted": "RIGHT",
+          "count": 3
+        },
+        {
+          "expected": "UP",
+          "predicted": "UP",
+          "count": 6
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "baseline": "character-gru-ctc",
+  "source": "synthetic-ctc",
+  "split_by": "speaker",
+  "test": 40,
+  "errors": 20,
+  "reference_words": 70,
+  "wer": 0.2857142857142857,
+  "unseen_references": 40,
+  "predictions": [
+    {
+      "speaker": "d",
+      "reference": "open menu",
+      "prediction": "openmenu"
+    },
+    {
+      "speaker": "d",
+      "reference": "open menu",
+      "prediction": "openmenu"
+    },
+    {
+      "speaker": "d",
+      "reference": "open menu",
+      "prediction": "openmenu"
+    },
+    {
+      "speaker": "d",
+      "reference": "open menu",
+      "prediction": "openmenu"
+    },
+    {
+      "speaker": "d",
+      "reference": "open menu",
+      "prediction": "openmenu"
+    },
+    {
+      "speaker": "d",
+      "reference": "pause step",
+      "prediction": "pause step"
+    },
+    {
+      "speaker": "d",
+      "reference": "pause step",
+      "prediction": "pause step"
+    },
+    {
+      "speaker": "d",
+      "reference": "pause step",
+      "prediction": "pause step"
+    },
+    {
+      "speaker": "d",
+      "reference": "pause step",
+      "prediction": "pause step"
+    },
+    {
+      "speaker": "d",
+      "reference": "pause step",
+      "prediction": "pause step"
+    },
+    {
+      "speaker": "d",
+      "reference": "resume",
+      "prediction": "resume"
+    },
+    {
+      "speaker": "d",
+      "reference": "resume",
+      "prediction": "resume"
+    },
+    {
+      "speaker": "d",
+      "reference": "resume",
+      "prediction": "resume"
+    },
+    {
+      "speaker": "d",
+      "reference": "resume",
+      "prediction": "resume"
+    },
+    {
+      "speaker": "d",
+      "reference": "resume",
+      "prediction": "resume"
+    },
+    {
+      "speaker": "d",
+      "reference": "stop door",
+      "prediction": "stop door"
+    },
+    {
+      "speaker": "d",
+      "reference": "stop door",
+      "prediction": "stop door"
+    },
+    {
+      "speaker": "d",
+      "reference": "stop door",
+      "prediction": "stop door"
+    },
+    {
+      "speaker": "d",
+      "reference": "stop door",
+      "prediction": "stop door"
+    },
+    {
+      "speaker": "d",
+      "reference": "stop door",
+      "prediction": "stop door"
+    },
+    {
+      "speaker": "e",
+      "reference": "open menu",
+      "prediction": "openmenu"
+    },
+    {
+      "speaker": "e",
+      "reference": "open menu",
+      "prediction": "openmenu"
+    },
+    {
+      "speaker": "e",
+      "reference": "open menu",
+      "prediction": "openmenu"
+    },
+    {
+      "speaker": "e",
+      "reference": "open menu",
+      "prediction": "openmenu"
+    },
+    {
+      "speaker": "e",
+      "reference": "open menu",
+      "prediction": "openmenu"
+    },
+    {
+      "speaker": "e",
+      "reference": "pause step",
+      "prediction": "pause step"
+    },
+    {
+      "speaker": "e",
+      "reference": "pause step",
+      "prediction": "pause step"
+    },
+    {
+      "speaker": "e",
+      "reference": "pause step",
+      "prediction": "pause step"
+    },
+    {
+      "speaker": "e",
+      "reference": "pause step",
+      "prediction": "pause step"
+    },
+    {
+      "speaker": "e",
+      "reference": "pause step",
+      "prediction": "pause step"
+    },
+    {
+      "speaker": "e",
+      "reference": "resume",
+      "prediction": "resume"
+    },
+    {
+      "speaker": "e",
+      "reference": "resume",
+      "prediction": "resume"
+    },
+    {
+      "speaker": "e",
+      "reference": "resume",
+      "prediction": "resume"
+    },
+    {
+      "speaker": "e",
+      "reference": "resume",
+      "prediction": "resume"
+    },
+    {
+      "speaker": "e",
+      "reference": "resume",
+      "prediction": "resume"
+    },
+    {
+      "speaker": "e",
+      "reference": "stop door",
+      "prediction": "stop door"
+    },
+    {
+      "speaker": "e",
+      "reference": "stop door",
+      "prediction": "stop door"
+    },
+    {
+      "speaker": "e",
+      "reference": "stop door",
+      "prediction": "stop door"
+    },
+    {
+      "speaker": "e",
+      "reference": "stop door",
+      "prediction": "stop door"
+    },
+    {
+      "speaker": "e",
+      "reference": "stop door",
+      "prediction": "stop door"
+    }
+  ]
+}

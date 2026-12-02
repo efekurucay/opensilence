@@ -11,7 +11,7 @@ OpenSilence is a research toolkit for recording speech-related sensor signals, c
 | Sequence decoding | Character-CTC training and decoding run locally. The demo tests unseen text combinations and speakers on synthetic inputs. |
 | RF capture | The LibreVNA adapter is exercised against a local TCP fixture matching the upstream JSON framing. Physical capture and silent wearable RF recognition are pending. |
 
-[Project site](https://efekurucay.com/opensilence/) · [Reproduce the results](docs/validation.md) · [Read the recording protocol](docs/protocol.md) · [Plan the RF bench](docs/hardware.md) · [Test existing headphones](docs/headphone-audio.md)
+[Project site](https://efekurucay.com/opensilence/) · [Build a prototype](docs/build.md) · [Reproduce the results](docs/validation.md) · [Read the recording protocol](docs/protocol.md) · [Test existing headphones](docs/headphone-audio.md)
 
 ## Try it
 
@@ -20,6 +20,8 @@ Python 3.11+ is required. With [uv](https://docs.astral.sh/uv/), run:
 ```sh
 uv sync --locked
 uv run opensilence demo runs/commands
+uv run opensilence command-fit runs/commands/train runs/commands/model.npz
+uv run opensilence command-predict runs/commands/model.npz runs/commands/test/d-open-0.jsonl
 uv run opensilence inspect runs/commands/test/d-open-0.jsonl
 uv run opensilence replay runs/commands/test/d-open-0.jsonl
 ```

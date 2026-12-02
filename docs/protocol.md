@@ -38,6 +38,8 @@ f1/ch0/I, f1/ch0/Q, f1/ch1/I, f1/ch1/Q
 
 For `features`, provide one finite scalar per named channel. All stored samples must remain finite after conversion to float32. Use a new take if the channel order or frequency grid changes. Finish with `{"end": N}`, where `N` is the frame count. A reader treats a missing final count, extra records or sequence gaps as invalid. A producer should close the stream after the count.
 
+The LibreVNA adapter rounds the instrument's numeric frequency to the nearest integer Hz for storage, then validates the resulting grid.
+
 ## Interoperability
 
 `opensilence inspect` checks the layout and reports timing. `opensilence replay` validates a saved take and writes its records to stdout without enforcing wall-clock timing. The command and CTC baselines require identical source, kind, channels, grid and RF settings across compatible recordings. Archive readers can supply these same records in memory to avoid duplicating a large dataset.

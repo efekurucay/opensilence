@@ -1,0 +1,5952 @@
+{
+  "dataset": "TU Dresden 2022 command-word corpus",
+  "articulation": "vocalized",
+  "used_input": "RF only",
+  "split_by": "speaker",
+  "mean_accuracy": 0.020333333333333335,
+  "folds": [
+    {
+      "baseline": "resampled-nearest-centroid",
+      "source": "dresden-vocalized",
+      "split_by": "speaker",
+      "train": 1500,
+      "test": 1500,
+      "classes": 50,
+      "accuracy": 0.023333333333333334,
+      "majority_accuracy": 0.02,
+      "per_speaker": {
+        "S001": {
+          "correct": 35,
+          "total": 1500
+        }
+      },
+      "confusion": [
+        {
+          "expected": "acht",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "acht",
+          "predicted": "buero",
+          "count": 6
+        },
+        {
+          "expected": "acht",
+          "predicted": "buffet",
+          "count": 7
+        },
+        {
+          "expected": "acht",
+          "predicted": "depot",
+          "count": 4
+        },
+        {
+          "expected": "acht",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "acht",
+          "predicted": "ego",
+          "count": 2
+        },
+        {
+          "expected": "acht",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "acht",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "acht",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "acht",
+          "predicted": "locher",
+          "count": 5
+        },
+        {
+          "expected": "acht",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "acht",
+          "count": 3
+        },
+        {
+          "expected": "aera",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "feier",
+          "count": 3
+        },
+        {
+          "expected": "aera",
+          "predicted": "gage",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "sieben",
+          "count": 7
+        },
+        {
+          "expected": "aera",
+          "predicted": "vier",
+          "count": 2
+        },
+        {
+          "expected": "aera",
+          "predicted": "zeugin",
+          "count": 12
+        },
+        {
+          "expected": "akku",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "buffet",
+          "count": 6
+        },
+        {
+          "expected": "akku",
+          "predicted": "depot",
+          "count": 3
+        },
+        {
+          "expected": "akku",
+          "predicted": "detail",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "faehig",
+          "count": 2
+        },
+        {
+          "expected": "akku",
+          "predicted": "feier",
+          "count": 3
+        },
+        {
+          "expected": "akku",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "nachteil",
+          "count": 3
+        },
+        {
+          "expected": "akku",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "zeugin",
+          "count": 4
+        },
+        {
+          "expected": "akku",
+          "predicted": "zwei",
+          "count": 3
+        },
+        {
+          "expected": "boeig",
+          "predicted": "buero",
+          "count": 19
+        },
+        {
+          "expected": "boeig",
+          "predicted": "buffet",
+          "count": 8
+        },
+        {
+          "expected": "boeig",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "boeig",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "boeig",
+          "predicted": "vier",
+          "count": 1
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "buffet",
+          "count": 17
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "hoehe",
+          "count": 4
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "moerser",
+          "count": 2
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "buero",
+          "count": 2
+        },
+        {
+          "expected": "buero",
+          "predicted": "buffet",
+          "count": 8
+        },
+        {
+          "expected": "buero",
+          "predicted": "dachstuhl",
+          "count": 4
+        },
+        {
+          "expected": "buero",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "buero",
+          "predicted": "feuer",
+          "count": 2
+        },
+        {
+          "expected": "buero",
+          "predicted": "gage",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "hoehe",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "moerser",
+          "count": 2
+        },
+        {
+          "expected": "buero",
+          "predicted": "nachteil",
+          "count": 2
+        },
+        {
+          "expected": "buero",
+          "predicted": "wiese",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "buffet",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "buffet",
+          "predicted": "buffet",
+          "count": 14
+        },
+        {
+          "expected": "buffet",
+          "predicted": "feier",
+          "count": 3
+        },
+        {
+          "expected": "buffet",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "buffet",
+          "predicted": "hoehe",
+          "count": 2
+        },
+        {
+          "expected": "buffet",
+          "predicted": "sechs",
+          "count": 3
+        },
+        {
+          "expected": "buffet",
+          "predicted": "vier",
+          "count": 2
+        },
+        {
+          "expected": "buffet",
+          "predicted": "wohnhaus",
+          "count": 1
+        },
+        {
+          "expected": "buffet",
+          "predicted": "zeugin",
+          "count": 2
+        },
+        {
+          "expected": "buffet",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "cello",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "cello",
+          "predicted": "drei",
+          "count": 3
+        },
+        {
+          "expected": "cello",
+          "predicted": "feier",
+          "count": 18
+        },
+        {
+          "expected": "cello",
+          "predicted": "gage",
+          "count": 5
+        },
+        {
+          "expected": "cello",
+          "predicted": "nachteil",
+          "count": 1
+        },
+        {
+          "expected": "cello",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "buero",
+          "count": 6
+        },
+        {
+          "expected": "chaos",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "depot",
+          "count": 3
+        },
+        {
+          "expected": "chaos",
+          "predicted": "detail",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "ego",
+          "count": 3
+        },
+        {
+          "expected": "chaos",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "chaos",
+          "predicted": "feuer",
+          "count": 5
+        },
+        {
+          "expected": "chaos",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "locher",
+          "count": 5
+        },
+        {
+          "expected": "chaos",
+          "predicted": "muehe",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "buero",
+          "count": 7
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "buffet",
+          "count": 9
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "dachstuhl",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "locher",
+          "count": 3
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "nachteil",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "vier",
+          "count": 2
+        },
+        {
+          "expected": "depot",
+          "predicted": "buffet",
+          "count": 9
+        },
+        {
+          "expected": "depot",
+          "predicted": "dachstuhl",
+          "count": 3
+        },
+        {
+          "expected": "depot",
+          "predicted": "detail",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "moerser",
+          "count": 5
+        },
+        {
+          "expected": "depot",
+          "predicted": "nachteil",
+          "count": 7
+        },
+        {
+          "expected": "depot",
+          "predicted": "vier",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "zuechtung",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "zwei",
+          "count": 2
+        },
+        {
+          "expected": "detail",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "detail",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "detail",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "detail",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "detail",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "detail",
+          "predicted": "feuer",
+          "count": 2
+        },
+        {
+          "expected": "detail",
+          "predicted": "hoehe",
+          "count": 6
+        },
+        {
+          "expected": "detail",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "detail",
+          "predicted": "loesung",
+          "count": 1
+        },
+        {
+          "expected": "detail",
+          "predicted": "moerser",
+          "count": 5
+        },
+        {
+          "expected": "detail",
+          "predicted": "sechs",
+          "count": 8
+        },
+        {
+          "expected": "detail",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "buero",
+          "count": 4
+        },
+        {
+          "expected": "drei",
+          "predicted": "buffet",
+          "count": 15
+        },
+        {
+          "expected": "drei",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "ego",
+          "count": 2
+        },
+        {
+          "expected": "drei",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "locher",
+          "count": 2
+        },
+        {
+          "expected": "drei",
+          "predicted": "naehe",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "duell",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "duell",
+          "predicted": "buero",
+          "count": 15
+        },
+        {
+          "expected": "duell",
+          "predicted": "buffet",
+          "count": 4
+        },
+        {
+          "expected": "duell",
+          "predicted": "ego",
+          "count": 1
+        },
+        {
+          "expected": "duell",
+          "predicted": "hoehe",
+          "count": 1
+        },
+        {
+          "expected": "duell",
+          "predicted": "locher",
+          "count": 7
+        },
+        {
+          "expected": "duell",
+          "predicted": "loesung",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "drei",
+          "count": 4
+        },
+        {
+          "expected": "ego",
+          "predicted": "faehig",
+          "count": 3
+        },
+        {
+          "expected": "ego",
+          "predicted": "feier",
+          "count": 6
+        },
+        {
+          "expected": "ego",
+          "predicted": "gage",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "moerser",
+          "count": 2
+        },
+        {
+          "expected": "ego",
+          "predicted": "nachteil",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "sechs",
+          "count": 6
+        },
+        {
+          "expected": "ego",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "zeugin",
+          "count": 4
+        },
+        {
+          "expected": "ehe",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "ehe",
+          "predicted": "detail",
+          "count": 1
+        },
+        {
+          "expected": "ehe",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "ehe",
+          "predicted": "ehe",
+          "count": 3
+        },
+        {
+          "expected": "ehe",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "ehe",
+          "predicted": "feier",
+          "count": 12
+        },
+        {
+          "expected": "ehe",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "ehe",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "ehe",
+          "predicted": "sechs",
+          "count": 5
+        },
+        {
+          "expected": "ehe",
+          "predicted": "wohnhaus",
+          "count": 3
+        },
+        {
+          "expected": "ehe",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "eins",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "eins",
+          "predicted": "buero",
+          "count": 3
+        },
+        {
+          "expected": "eins",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "eins",
+          "predicted": "feier",
+          "count": 7
+        },
+        {
+          "expected": "eins",
+          "predicted": "locher",
+          "count": 13
+        },
+        {
+          "expected": "eins",
+          "predicted": "nachteil",
+          "count": 2
+        },
+        {
+          "expected": "eins",
+          "predicted": "sechs",
+          "count": 2
+        },
+        {
+          "expected": "faehig",
+          "predicted": "acht",
+          "count": 3
+        },
+        {
+          "expected": "faehig",
+          "predicted": "buffet",
+          "count": 8
+        },
+        {
+          "expected": "faehig",
+          "predicted": "ehe",
+          "count": 2
+        },
+        {
+          "expected": "faehig",
+          "predicted": "eins",
+          "count": 4
+        },
+        {
+          "expected": "faehig",
+          "predicted": "faehig",
+          "count": 2
+        },
+        {
+          "expected": "faehig",
+          "predicted": "hoehe",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "moerser",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "sechs",
+          "count": 6
+        },
+        {
+          "expected": "faehig",
+          "predicted": "vier",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "wiese",
+          "count": 1
+        },
+        {
+          "expected": "feier",
+          "predicted": "acht",
+          "count": 3
+        },
+        {
+          "expected": "feier",
+          "predicted": "buffet",
+          "count": 8
+        },
+        {
+          "expected": "feier",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "feier",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "feier",
+          "predicted": "ehe",
+          "count": 2
+        },
+        {
+          "expected": "feier",
+          "predicted": "feier",
+          "count": 9
+        },
+        {
+          "expected": "feier",
+          "predicted": "hoehe",
+          "count": 1
+        },
+        {
+          "expected": "feier",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "feier",
+          "predicted": "sieben",
+          "count": 4
+        },
+        {
+          "expected": "feuer",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "boeig",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "buffet",
+          "count": 5
+        },
+        {
+          "expected": "feuer",
+          "predicted": "dachstuhl",
+          "count": 3
+        },
+        {
+          "expected": "feuer",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "ego",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "feier",
+          "count": 4
+        },
+        {
+          "expected": "feuer",
+          "predicted": "neun",
+          "count": 2
+        },
+        {
+          "expected": "feuer",
+          "predicted": "sieben",
+          "count": 10
+        },
+        {
+          "expected": "feuer",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "acht",
+          "count": 2
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "buero",
+          "count": 2
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "buffet",
+          "count": 7
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "feier",
+          "count": 14
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "neubau",
+          "count": 1
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "vier",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "buffet",
+          "count": 4
+        },
+        {
+          "expected": "gage",
+          "predicted": "depot",
+          "count": 8
+        },
+        {
+          "expected": "gage",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "locher",
+          "count": 9
+        },
+        {
+          "expected": "gage",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "buero",
+          "count": 4
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "buffet",
+          "count": 9
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "chaos",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "hoehe",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "loesung",
+          "count": 2
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "moerser",
+          "count": 3
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "sieben",
+          "count": 4
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "vier",
+          "count": 3
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "acht",
+          "count": 2
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "aera",
+          "count": 2
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "buffet",
+          "count": 10
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "hoehe",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "nachteil",
+          "count": 3
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "neubau",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "sechs",
+          "count": 5
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "buero",
+          "count": 2
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "buffet",
+          "count": 3
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "feier",
+          "count": 3
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "feuer",
+          "count": 3
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "sieben",
+          "count": 3
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "vier",
+          "count": 6
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "wohnhaus",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "zwei",
+          "count": 2
+        },
+        {
+          "expected": "judo",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "judo",
+          "predicted": "dachstuhl",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "feier",
+          "count": 5
+        },
+        {
+          "expected": "judo",
+          "predicted": "gage",
+          "count": 4
+        },
+        {
+          "expected": "judo",
+          "predicted": "moerser",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "nachteil",
+          "count": 5
+        },
+        {
+          "expected": "judo",
+          "predicted": "sechs",
+          "count": 4
+        },
+        {
+          "expected": "judo",
+          "predicted": "vier",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "zeugin",
+          "count": 5
+        },
+        {
+          "expected": "juli",
+          "predicted": "buero",
+          "count": 13
+        },
+        {
+          "expected": "juli",
+          "predicted": "buffet",
+          "count": 9
+        },
+        {
+          "expected": "juli",
+          "predicted": "juli",
+          "count": 1
+        },
+        {
+          "expected": "juli",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "juli",
+          "predicted": "locher",
+          "count": 5
+        },
+        {
+          "expected": "juli",
+          "predicted": "moerser",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "buffet",
+          "count": 7
+        },
+        {
+          "expected": "jury",
+          "predicted": "ego",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "hoehe",
+          "count": 9
+        },
+        {
+          "expected": "jury",
+          "predicted": "null",
+          "count": 4
+        },
+        {
+          "expected": "jury",
+          "predicted": "vier",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "zeugin",
+          "count": 3
+        },
+        {
+          "expected": "jury",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "drei",
+          "count": 4
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "feier",
+          "count": 11
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "gage",
+          "count": 2
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "hoehe",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "juli",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "moerser",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "nachteil",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "sieben",
+          "count": 3
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "vier",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "vision",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "boeig",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "locher",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "detail",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "locher",
+          "predicted": "feuer",
+          "count": 2
+        },
+        {
+          "expected": "locher",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "jury",
+          "count": 2
+        },
+        {
+          "expected": "locher",
+          "predicted": "nachteil",
+          "count": 3
+        },
+        {
+          "expected": "locher",
+          "predicted": "null",
+          "count": 4
+        },
+        {
+          "expected": "locher",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "zeugin",
+          "count": 7
+        },
+        {
+          "expected": "locher",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "faehig",
+          "count": 4
+        },
+        {
+          "expected": "loesung",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "hoehe",
+          "count": 3
+        },
+        {
+          "expected": "loesung",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "locher",
+          "count": 4
+        },
+        {
+          "expected": "loesung",
+          "predicted": "moerser",
+          "count": 3
+        },
+        {
+          "expected": "loesung",
+          "predicted": "sieben",
+          "count": 2
+        },
+        {
+          "expected": "loesung",
+          "predicted": "wohnhaus",
+          "count": 2
+        },
+        {
+          "expected": "loesung",
+          "predicted": "zeugin",
+          "count": 2
+        },
+        {
+          "expected": "loesung",
+          "predicted": "zwei",
+          "count": 4
+        },
+        {
+          "expected": "moerser",
+          "predicted": "buero",
+          "count": 2
+        },
+        {
+          "expected": "moerser",
+          "predicted": "buffet",
+          "count": 15
+        },
+        {
+          "expected": "moerser",
+          "predicted": "depot",
+          "count": 4
+        },
+        {
+          "expected": "moerser",
+          "predicted": "detail",
+          "count": 2
+        },
+        {
+          "expected": "moerser",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "moerser",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "moerser",
+          "predicted": "hoehe",
+          "count": 1
+        },
+        {
+          "expected": "moerser",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "moerser",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "moerser",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "moerser",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "muehe",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "muehe",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "muehe",
+          "predicted": "duell",
+          "count": 1
+        },
+        {
+          "expected": "muehe",
+          "predicted": "faehig",
+          "count": 2
+        },
+        {
+          "expected": "muehe",
+          "predicted": "feier",
+          "count": 9
+        },
+        {
+          "expected": "muehe",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "muehe",
+          "predicted": "moerser",
+          "count": 2
+        },
+        {
+          "expected": "muehe",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "muehe",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "muehe",
+          "predicted": "sechs",
+          "count": 3
+        },
+        {
+          "expected": "muehe",
+          "predicted": "vier",
+          "count": 3
+        },
+        {
+          "expected": "muehe",
+          "predicted": "wohnhaus",
+          "count": 3
+        },
+        {
+          "expected": "muehe",
+          "predicted": "zwei",
+          "count": 2
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "buffet",
+          "count": 7
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "feier",
+          "count": 7
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "locher",
+          "count": 2
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "shampoo",
+          "count": 3
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "vier",
+          "count": 2
+        },
+        {
+          "expected": "naehe",
+          "predicted": "acht",
+          "count": 3
+        },
+        {
+          "expected": "naehe",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "naehe",
+          "predicted": "drei",
+          "count": 2
+        },
+        {
+          "expected": "naehe",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "naehe",
+          "predicted": "feier",
+          "count": 16
+        },
+        {
+          "expected": "naehe",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "naehe",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "naehe",
+          "predicted": "sechs",
+          "count": 3
+        },
+        {
+          "expected": "naehe",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "naehe",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "acht",
+          "count": 2
+        },
+        {
+          "expected": "neubau",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "neubau",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "drei",
+          "count": 2
+        },
+        {
+          "expected": "neubau",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "feier",
+          "count": 7
+        },
+        {
+          "expected": "neubau",
+          "predicted": "nachteil",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "sechs",
+          "count": 10
+        },
+        {
+          "expected": "neubau",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "vier",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "zeugin",
+          "count": 2
+        },
+        {
+          "expected": "neun",
+          "predicted": "buffet",
+          "count": 12
+        },
+        {
+          "expected": "neun",
+          "predicted": "ego",
+          "count": 1
+        },
+        {
+          "expected": "neun",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "neun",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "neun",
+          "predicted": "hoehe",
+          "count": 5
+        },
+        {
+          "expected": "neun",
+          "predicted": "locher",
+          "count": 9
+        },
+        {
+          "expected": "neun",
+          "predicted": "moerser",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "aera",
+          "count": 2
+        },
+        {
+          "expected": "null",
+          "predicted": "buero",
+          "count": 8
+        },
+        {
+          "expected": "null",
+          "predicted": "buffet",
+          "count": 6
+        },
+        {
+          "expected": "null",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "null",
+          "predicted": "locher",
+          "count": 6
+        },
+        {
+          "expected": "null",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "wiese",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "buero",
+          "count": 2
+        },
+        {
+          "expected": "regie",
+          "predicted": "buffet",
+          "count": 16
+        },
+        {
+          "expected": "regie",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "regie",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "hoehe",
+          "count": 4
+        },
+        {
+          "expected": "regie",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "vier",
+          "count": 1
+        },
+        {
+          "expected": "sechs",
+          "predicted": "buero",
+          "count": 2
+        },
+        {
+          "expected": "sechs",
+          "predicted": "buffet",
+          "count": 5
+        },
+        {
+          "expected": "sechs",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "sechs",
+          "predicted": "ego",
+          "count": 6
+        },
+        {
+          "expected": "sechs",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "sechs",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "sechs",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "sechs",
+          "predicted": "feier",
+          "count": 5
+        },
+        {
+          "expected": "sechs",
+          "predicted": "feuer",
+          "count": 5
+        },
+        {
+          "expected": "sechs",
+          "predicted": "hoehe",
+          "count": 1
+        },
+        {
+          "expected": "sechs",
+          "predicted": "moerser",
+          "count": 1
+        },
+        {
+          "expected": "sechs",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "buffet",
+          "count": 12
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "ehe",
+          "count": 2
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "faehig",
+          "count": 3
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "hoehe",
+          "count": 3
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "moerser",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "muehe",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "nachteil",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "acht",
+          "count": 3
+        },
+        {
+          "expected": "sieben",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "sieben",
+          "predicted": "ego",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "ehe",
+          "count": 2
+        },
+        {
+          "expected": "sieben",
+          "predicted": "faehig",
+          "count": 2
+        },
+        {
+          "expected": "sieben",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "sieben",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "naehe",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "sechs",
+          "count": 14
+        },
+        {
+          "expected": "sieben",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "acht",
+          "count": 2
+        },
+        {
+          "expected": "vier",
+          "predicted": "detail",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "faehig",
+          "count": 2
+        },
+        {
+          "expected": "vier",
+          "predicted": "feier",
+          "count": 5
+        },
+        {
+          "expected": "vier",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "nachteil",
+          "count": 2
+        },
+        {
+          "expected": "vier",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "sieben",
+          "count": 12
+        },
+        {
+          "expected": "vier",
+          "predicted": "wiese",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "zwei",
+          "count": 2
+        },
+        {
+          "expected": "vision",
+          "predicted": "acht",
+          "count": 2
+        },
+        {
+          "expected": "vision",
+          "predicted": "feier",
+          "count": 14
+        },
+        {
+          "expected": "vision",
+          "predicted": "feuer",
+          "count": 3
+        },
+        {
+          "expected": "vision",
+          "predicted": "gage",
+          "count": 2
+        },
+        {
+          "expected": "vision",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "moerser",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "sechs",
+          "count": 2
+        },
+        {
+          "expected": "vision",
+          "predicted": "vier",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "zeugin",
+          "count": 4
+        },
+        {
+          "expected": "wiese",
+          "predicted": "acht",
+          "count": 3
+        },
+        {
+          "expected": "wiese",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "wiese",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "wiese",
+          "predicted": "faehig",
+          "count": 2
+        },
+        {
+          "expected": "wiese",
+          "predicted": "feier",
+          "count": 15
+        },
+        {
+          "expected": "wiese",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "wiese",
+          "predicted": "sieben",
+          "count": 3
+        },
+        {
+          "expected": "wiese",
+          "predicted": "vier",
+          "count": 2
+        },
+        {
+          "expected": "wiese",
+          "predicted": "wohnhaus",
+          "count": 1
+        },
+        {
+          "expected": "wiese",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "boeig",
+          "count": 1
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "locher",
+          "count": 4
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "sieben",
+          "count": 22
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "aera",
+          "count": 2
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "buero",
+          "count": 15
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "buffet",
+          "count": 8
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "locher",
+          "count": 2
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "buffet",
+          "count": 4
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "ehe",
+          "count": 3
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "feier",
+          "count": 6
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "feuer",
+          "count": 2
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "gage",
+          "count": 1
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "hoehe",
+          "count": 4
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "loesung",
+          "count": 1
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "moerser",
+          "count": 1
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "zeugin",
+          "count": 5
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "zwei",
+          "count": 3
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "acht",
+          "count": 5
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "buffet",
+          "count": 15
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "faehig",
+          "count": 3
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "juli",
+          "count": 1
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "zwei",
+          "count": 2
+        },
+        {
+          "expected": "zwei",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "boeig",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "buffet",
+          "count": 8
+        },
+        {
+          "expected": "zwei",
+          "predicted": "eins",
+          "count": 2
+        },
+        {
+          "expected": "zwei",
+          "predicted": "hoehe",
+          "count": 8
+        },
+        {
+          "expected": "zwei",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "moerser",
+          "count": 2
+        },
+        {
+          "expected": "zwei",
+          "predicted": "neubau",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "zwei",
+          "count": 1
+        }
+      ],
+      "held_out_speaker": "S001"
+    },
+    {
+      "baseline": "resampled-nearest-centroid",
+      "source": "dresden-vocalized",
+      "split_by": "speaker",
+      "train": 1500,
+      "test": 1500,
+      "classes": 50,
+      "accuracy": 0.017333333333333333,
+      "majority_accuracy": 0.02,
+      "per_speaker": {
+        "S002": {
+          "correct": 26,
+          "total": 1500
+        }
+      },
+      "confusion": [
+        {
+          "expected": "acht",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "acht",
+          "predicted": "buffet",
+          "count": 5
+        },
+        {
+          "expected": "acht",
+          "predicted": "faehig",
+          "count": 4
+        },
+        {
+          "expected": "acht",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "acht",
+          "predicted": "fuenf",
+          "count": 7
+        },
+        {
+          "expected": "acht",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "acht",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "acht",
+          "predicted": "shampoo",
+          "count": 3
+        },
+        {
+          "expected": "acht",
+          "predicted": "zuechtung",
+          "count": 3
+        },
+        {
+          "expected": "acht",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "boeig",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "buffet",
+          "count": 5
+        },
+        {
+          "expected": "aera",
+          "predicted": "cello",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "feuer",
+          "count": 3
+        },
+        {
+          "expected": "aera",
+          "predicted": "fuenf",
+          "count": 2
+        },
+        {
+          "expected": "aera",
+          "predicted": "juli",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "ketchup",
+          "count": 3
+        },
+        {
+          "expected": "aera",
+          "predicted": "regie",
+          "count": 7
+        },
+        {
+          "expected": "aera",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "aera",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "akku",
+          "count": 2
+        },
+        {
+          "expected": "akku",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "cello",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "faehig",
+          "count": 4
+        },
+        {
+          "expected": "akku",
+          "predicted": "feier",
+          "count": 4
+        },
+        {
+          "expected": "akku",
+          "predicted": "feuer",
+          "count": 6
+        },
+        {
+          "expected": "akku",
+          "predicted": "fuenf",
+          "count": 5
+        },
+        {
+          "expected": "akku",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "shampoo",
+          "count": 3
+        },
+        {
+          "expected": "akku",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "akku",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "boeig",
+          "predicted": "boeschung",
+          "count": 7
+        },
+        {
+          "expected": "boeig",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "boeig",
+          "predicted": "cello",
+          "count": 1
+        },
+        {
+          "expected": "boeig",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "boeig",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "boeig",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "boeig",
+          "predicted": "jury",
+          "count": 5
+        },
+        {
+          "expected": "boeig",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "boeig",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "boeig",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "boeig",
+          "predicted": "shampoo",
+          "count": 4
+        },
+        {
+          "expected": "boeig",
+          "predicted": "zwei",
+          "count": 2
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "faehig",
+          "count": 4
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "feuer",
+          "count": 8
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "neun",
+          "count": 2
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "regie",
+          "count": 6
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "sechs",
+          "count": 2
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "vision",
+          "count": 1
+        },
+        {
+          "expected": "boeschung",
+          "predicted": "zeugin",
+          "count": 2
+        },
+        {
+          "expected": "buero",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "buero",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "faehig",
+          "count": 2
+        },
+        {
+          "expected": "buero",
+          "predicted": "feier",
+          "count": 8
+        },
+        {
+          "expected": "buero",
+          "predicted": "feuer",
+          "count": 6
+        },
+        {
+          "expected": "buero",
+          "predicted": "juli",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "buero",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "buero",
+          "predicted": "zeugin",
+          "count": 3
+        },
+        {
+          "expected": "buffet",
+          "predicted": "boeschung",
+          "count": 3
+        },
+        {
+          "expected": "buffet",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "buffet",
+          "predicted": "buffet",
+          "count": 4
+        },
+        {
+          "expected": "buffet",
+          "predicted": "faehig",
+          "count": 4
+        },
+        {
+          "expected": "buffet",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "buffet",
+          "predicted": "feuer",
+          "count": 5
+        },
+        {
+          "expected": "buffet",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "buffet",
+          "predicted": "moerser",
+          "count": 1
+        },
+        {
+          "expected": "buffet",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "buffet",
+          "predicted": "regie",
+          "count": 5
+        },
+        {
+          "expected": "buffet",
+          "predicted": "sechs",
+          "count": 2
+        },
+        {
+          "expected": "buffet",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "buffet",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "cello",
+          "predicted": "akku",
+          "count": 2
+        },
+        {
+          "expected": "cello",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "cello",
+          "predicted": "detail",
+          "count": 1
+        },
+        {
+          "expected": "cello",
+          "predicted": "eins",
+          "count": 5
+        },
+        {
+          "expected": "cello",
+          "predicted": "feuer",
+          "count": 5
+        },
+        {
+          "expected": "cello",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "cello",
+          "predicted": "hausmuell",
+          "count": 1
+        },
+        {
+          "expected": "cello",
+          "predicted": "juli",
+          "count": 1
+        },
+        {
+          "expected": "cello",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "cello",
+          "predicted": "ketchup",
+          "count": 2
+        },
+        {
+          "expected": "cello",
+          "predicted": "locher",
+          "count": 3
+        },
+        {
+          "expected": "cello",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "cello",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "cello",
+          "predicted": "sechs",
+          "count": 3
+        },
+        {
+          "expected": "cello",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "buffet",
+          "count": 5
+        },
+        {
+          "expected": "chaos",
+          "predicted": "cello",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "faehig",
+          "count": 3
+        },
+        {
+          "expected": "chaos",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "chaos",
+          "predicted": "fuenf",
+          "count": 4
+        },
+        {
+          "expected": "chaos",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "null",
+          "count": 2
+        },
+        {
+          "expected": "chaos",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "chaos",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "chaos",
+          "predicted": "zuechtung",
+          "count": 4
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "buero",
+          "count": 2
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "feuer",
+          "count": 11
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "locher",
+          "count": 2
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "regie",
+          "count": 3
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "dachstuhl",
+          "predicted": "sieben",
+          "count": 4
+        },
+        {
+          "expected": "depot",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "feier",
+          "count": 3
+        },
+        {
+          "expected": "depot",
+          "predicted": "feuer",
+          "count": 6
+        },
+        {
+          "expected": "depot",
+          "predicted": "fuenf",
+          "count": 3
+        },
+        {
+          "expected": "depot",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "regie",
+          "count": 6
+        },
+        {
+          "expected": "depot",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "depot",
+          "predicted": "zeugin",
+          "count": 3
+        },
+        {
+          "expected": "detail",
+          "predicted": "akku",
+          "count": 2
+        },
+        {
+          "expected": "detail",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "detail",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "detail",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "detail",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "detail",
+          "predicted": "feuer",
+          "count": 5
+        },
+        {
+          "expected": "detail",
+          "predicted": "fuenf",
+          "count": 8
+        },
+        {
+          "expected": "detail",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "detail",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "detail",
+          "predicted": "sechs",
+          "count": 4
+        },
+        {
+          "expected": "detail",
+          "predicted": "shampoo",
+          "count": 3
+        },
+        {
+          "expected": "detail",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "boeschung",
+          "count": 3
+        },
+        {
+          "expected": "drei",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "feuer",
+          "count": 5
+        },
+        {
+          "expected": "drei",
+          "predicted": "fuenf",
+          "count": 9
+        },
+        {
+          "expected": "drei",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "drei",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "drei",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "duell",
+          "predicted": "boeschung",
+          "count": 4
+        },
+        {
+          "expected": "duell",
+          "predicted": "buero",
+          "count": 2
+        },
+        {
+          "expected": "duell",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "duell",
+          "predicted": "faehig",
+          "count": 3
+        },
+        {
+          "expected": "duell",
+          "predicted": "feuer",
+          "count": 6
+        },
+        {
+          "expected": "duell",
+          "predicted": "fuenf",
+          "count": 2
+        },
+        {
+          "expected": "duell",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "duell",
+          "predicted": "jury",
+          "count": 5
+        },
+        {
+          "expected": "duell",
+          "predicted": "ketchup",
+          "count": 2
+        },
+        {
+          "expected": "duell",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "duell",
+          "predicted": "neubau",
+          "count": 1
+        },
+        {
+          "expected": "duell",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "duell",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "feier",
+          "count": 10
+        },
+        {
+          "expected": "ego",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "ego",
+          "predicted": "hirschkuh",
+          "count": 2
+        },
+        {
+          "expected": "ego",
+          "predicted": "nachteil",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "neubau",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "ego",
+          "predicted": "shampoo",
+          "count": 2
+        },
+        {
+          "expected": "ego",
+          "predicted": "zeugin",
+          "count": 4
+        },
+        {
+          "expected": "ehe",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "ehe",
+          "predicted": "boeschung",
+          "count": 3
+        },
+        {
+          "expected": "ehe",
+          "predicted": "buffet",
+          "count": 5
+        },
+        {
+          "expected": "ehe",
+          "predicted": "faehig",
+          "count": 4
+        },
+        {
+          "expected": "ehe",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "ehe",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "ehe",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "ehe",
+          "predicted": "neun",
+          "count": 3
+        },
+        {
+          "expected": "ehe",
+          "predicted": "regie",
+          "count": 3
+        },
+        {
+          "expected": "ehe",
+          "predicted": "shampoo",
+          "count": 2
+        },
+        {
+          "expected": "ehe",
+          "predicted": "sieben",
+          "count": 2
+        },
+        {
+          "expected": "ehe",
+          "predicted": "zeugin",
+          "count": 2
+        },
+        {
+          "expected": "ehe",
+          "predicted": "zuechtung",
+          "count": 1
+        },
+        {
+          "expected": "eins",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "eins",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "eins",
+          "predicted": "buffet",
+          "count": 8
+        },
+        {
+          "expected": "eins",
+          "predicted": "faehig",
+          "count": 10
+        },
+        {
+          "expected": "eins",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "eins",
+          "predicted": "hirschkuh",
+          "count": 2
+        },
+        {
+          "expected": "eins",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "eins",
+          "predicted": "neubau",
+          "count": 1
+        },
+        {
+          "expected": "eins",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "eins",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "eins",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "eins",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "faehig",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "faehig",
+          "count": 3
+        },
+        {
+          "expected": "faehig",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "feuer",
+          "count": 8
+        },
+        {
+          "expected": "faehig",
+          "predicted": "fuenf",
+          "count": 2
+        },
+        {
+          "expected": "faehig",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "juli",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "jury",
+          "count": 2
+        },
+        {
+          "expected": "faehig",
+          "predicted": "ketchup",
+          "count": 2
+        },
+        {
+          "expected": "faehig",
+          "predicted": "loesung",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "faehig",
+          "predicted": "shampoo",
+          "count": 2
+        },
+        {
+          "expected": "feier",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "feier",
+          "predicted": "boeschung",
+          "count": 2
+        },
+        {
+          "expected": "feier",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "feier",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "feier",
+          "predicted": "feuer",
+          "count": 13
+        },
+        {
+          "expected": "feier",
+          "predicted": "fuenf",
+          "count": 5
+        },
+        {
+          "expected": "feier",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "feier",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "feier",
+          "predicted": "muehe",
+          "count": 1
+        },
+        {
+          "expected": "feier",
+          "predicted": "sechs",
+          "count": 2
+        },
+        {
+          "expected": "feier",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "eins",
+          "count": 2
+        },
+        {
+          "expected": "feuer",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "feuer",
+          "count": 8
+        },
+        {
+          "expected": "feuer",
+          "predicted": "fuenf",
+          "count": 7
+        },
+        {
+          "expected": "feuer",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "sechs",
+          "count": 2
+        },
+        {
+          "expected": "feuer",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "feuer",
+          "predicted": "zuechtung",
+          "count": 2
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "cello",
+          "count": 1
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "faehig",
+          "count": 3
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "feuer",
+          "count": 6
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "jury",
+          "count": 2
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "ketchup",
+          "count": 2
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "sechs",
+          "count": 2
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "vision",
+          "count": 2
+        },
+        {
+          "expected": "fuenf",
+          "predicted": "zuechtung",
+          "count": 3
+        },
+        {
+          "expected": "gage",
+          "predicted": "boeschung",
+          "count": 4
+        },
+        {
+          "expected": "gage",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "buffet",
+          "count": 4
+        },
+        {
+          "expected": "gage",
+          "predicted": "faehig",
+          "count": 9
+        },
+        {
+          "expected": "gage",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "juli",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "shampoo",
+          "count": 4
+        },
+        {
+          "expected": "gage",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "gage",
+          "predicted": "zuechtung",
+          "count": 2
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "ego",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "faehig",
+          "count": 2
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "feuer",
+          "count": 8
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "hirschkuh",
+          "count": 2
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "ketchup",
+          "count": 3
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "neubau",
+          "count": 1
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "regie",
+          "count": 3
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "sieben",
+          "count": 5
+        },
+        {
+          "expected": "hausmuell",
+          "predicted": "wohnhaus",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "faehig",
+          "count": 2
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "neubau",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "null",
+          "count": 2
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "regie",
+          "count": 3
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "sechs",
+          "count": 8
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "hirschkuh",
+          "predicted": "zeugin",
+          "count": 3
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "boeschung",
+          "count": 9
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "faehig",
+          "count": 8
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "feuer",
+          "count": 2
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "regie",
+          "count": 3
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "shampoo",
+          "count": 3
+        },
+        {
+          "expected": "hoehe",
+          "predicted": "zwei",
+          "count": 2
+        },
+        {
+          "expected": "judo",
+          "predicted": "aera",
+          "count": 2
+        },
+        {
+          "expected": "judo",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "eins",
+          "count": 2
+        },
+        {
+          "expected": "judo",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "feier",
+          "count": 6
+        },
+        {
+          "expected": "judo",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "judo",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "nachteil",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "judo",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "judo",
+          "predicted": "zeugin",
+          "count": 4
+        },
+        {
+          "expected": "judo",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "juli",
+          "predicted": "acht",
+          "count": 1
+        },
+        {
+          "expected": "juli",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "juli",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "juli",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "juli",
+          "predicted": "cello",
+          "count": 2
+        },
+        {
+          "expected": "juli",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "juli",
+          "predicted": "faehig",
+          "count": 10
+        },
+        {
+          "expected": "juli",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "juli",
+          "predicted": "feuer",
+          "count": 2
+        },
+        {
+          "expected": "juli",
+          "predicted": "fuenf",
+          "count": 5
+        },
+        {
+          "expected": "juli",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "juli",
+          "predicted": "locher",
+          "count": 2
+        },
+        {
+          "expected": "juli",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "boeschung",
+          "count": 5
+        },
+        {
+          "expected": "jury",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "buffet",
+          "count": 3
+        },
+        {
+          "expected": "jury",
+          "predicted": "faehig",
+          "count": 4
+        },
+        {
+          "expected": "jury",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "jury",
+          "predicted": "fuenf",
+          "count": 2
+        },
+        {
+          "expected": "jury",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "jury",
+          "count": 2
+        },
+        {
+          "expected": "jury",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "jury",
+          "predicted": "sieben",
+          "count": 3
+        },
+        {
+          "expected": "jury",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "feier",
+          "count": 4
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "feuer",
+          "count": 6
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "sechs",
+          "count": 7
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "shampoo",
+          "count": 2
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "sieben",
+          "count": 4
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "wohnhaus",
+          "count": 1
+        },
+        {
+          "expected": "ketchup",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "eins",
+          "count": 5
+        },
+        {
+          "expected": "locher",
+          "predicted": "faehig",
+          "count": 2
+        },
+        {
+          "expected": "locher",
+          "predicted": "feier",
+          "count": 3
+        },
+        {
+          "expected": "locher",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "fuenf",
+          "count": 11
+        },
+        {
+          "expected": "locher",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "locher",
+          "predicted": "sieben",
+          "count": 2
+        },
+        {
+          "expected": "loesung",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "boeschung",
+          "count": 6
+        },
+        {
+          "expected": "loesung",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "eins",
+          "count": 4
+        },
+        {
+          "expected": "loesung",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "feuer",
+          "count": 5
+        },
+        {
+          "expected": "loesung",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "loesung",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "wohnhaus",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "loesung",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "moerser",
+          "predicted": "boeschung",
+          "count": 6
+        },
+        {
+          "expected": "moerser",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "moerser",
+          "predicted": "faehig",
+          "count": 10
+        },
+        {
+          "expected": "moerser",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "moerser",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "moerser",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "moerser",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "moerser",
+          "predicted": "neubau",
+          "count": 2
+        },
+        {
+          "expected": "moerser",
+          "predicted": "shampoo",
+          "count": 2
+        },
+        {
+          "expected": "moerser",
+          "predicted": "zuechtung",
+          "count": 1
+        },
+        {
+          "expected": "muehe",
+          "predicted": "boeschung",
+          "count": 14
+        },
+        {
+          "expected": "muehe",
+          "predicted": "buffet",
+          "count": 1
+        },
+        {
+          "expected": "muehe",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "muehe",
+          "predicted": "faehig",
+          "count": 3
+        },
+        {
+          "expected": "muehe",
+          "predicted": "feuer",
+          "count": 2
+        },
+        {
+          "expected": "muehe",
+          "predicted": "neun",
+          "count": 3
+        },
+        {
+          "expected": "muehe",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "muehe",
+          "predicted": "shampoo",
+          "count": 3
+        },
+        {
+          "expected": "muehe",
+          "predicted": "zwei",
+          "count": 2
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "buero",
+          "count": 3
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "feier",
+          "count": 4
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "feuer",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "fuenf",
+          "count": 9
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "shampoo",
+          "count": 4
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "nachteil",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "naehe",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "naehe",
+          "predicted": "boeschung",
+          "count": 2
+        },
+        {
+          "expected": "naehe",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "naehe",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "naehe",
+          "predicted": "faehig",
+          "count": 4
+        },
+        {
+          "expected": "naehe",
+          "predicted": "feuer",
+          "count": 8
+        },
+        {
+          "expected": "naehe",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "naehe",
+          "predicted": "juli",
+          "count": 1
+        },
+        {
+          "expected": "naehe",
+          "predicted": "moerser",
+          "count": 2
+        },
+        {
+          "expected": "naehe",
+          "predicted": "neun",
+          "count": 2
+        },
+        {
+          "expected": "naehe",
+          "predicted": "shampoo",
+          "count": 2
+        },
+        {
+          "expected": "naehe",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "naehe",
+          "predicted": "zeugin",
+          "count": 2
+        },
+        {
+          "expected": "naehe",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "neubau",
+          "predicted": "drei",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "feuer",
+          "count": 11
+        },
+        {
+          "expected": "neubau",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "locher",
+          "count": 2
+        },
+        {
+          "expected": "neubau",
+          "predicted": "nachteil",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "sechs",
+          "count": 4
+        },
+        {
+          "expected": "neubau",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "wohnhaus",
+          "count": 1
+        },
+        {
+          "expected": "neubau",
+          "predicted": "zeugin",
+          "count": 2
+        },
+        {
+          "expected": "neun",
+          "predicted": "chaos",
+          "count": 1
+        },
+        {
+          "expected": "neun",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "neun",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "neun",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "neun",
+          "predicted": "fuenf",
+          "count": 5
+        },
+        {
+          "expected": "neun",
+          "predicted": "hirschkuh",
+          "count": 3
+        },
+        {
+          "expected": "neun",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "neun",
+          "predicted": "locher",
+          "count": 2
+        },
+        {
+          "expected": "neun",
+          "predicted": "null",
+          "count": 2
+        },
+        {
+          "expected": "neun",
+          "predicted": "regie",
+          "count": 7
+        },
+        {
+          "expected": "neun",
+          "predicted": "sechs",
+          "count": 2
+        },
+        {
+          "expected": "neun",
+          "predicted": "wohnhaus",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "buffet",
+          "count": 4
+        },
+        {
+          "expected": "null",
+          "predicted": "faehig",
+          "count": 3
+        },
+        {
+          "expected": "null",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "null",
+          "predicted": "feuer",
+          "count": 6
+        },
+        {
+          "expected": "null",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "hirschkuh",
+          "count": 2
+        },
+        {
+          "expected": "null",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "null",
+          "predicted": "shampoo",
+          "count": 2
+        },
+        {
+          "expected": "null",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "null",
+          "predicted": "zwei",
+          "count": 3
+        },
+        {
+          "expected": "regie",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "buero",
+          "count": 6
+        },
+        {
+          "expected": "regie",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "regie",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "faehig",
+          "count": 2
+        },
+        {
+          "expected": "regie",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "feuer",
+          "count": 7
+        },
+        {
+          "expected": "regie",
+          "predicted": "hausmuell",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "muehe",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "regie",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "regie",
+          "predicted": "zuechtung",
+          "count": 1
+        },
+        {
+          "expected": "sechs",
+          "predicted": "buffet",
+          "count": 7
+        },
+        {
+          "expected": "sechs",
+          "predicted": "detail",
+          "count": 1
+        },
+        {
+          "expected": "sechs",
+          "predicted": "faehig",
+          "count": 6
+        },
+        {
+          "expected": "sechs",
+          "predicted": "feier",
+          "count": 3
+        },
+        {
+          "expected": "sechs",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "sechs",
+          "predicted": "fuenf",
+          "count": 2
+        },
+        {
+          "expected": "sechs",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "sechs",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "sechs",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "sechs",
+          "predicted": "sieben",
+          "count": 3
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "buffet",
+          "count": 4
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "eins",
+          "count": 2
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "feier",
+          "count": 4
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "fuenf",
+          "count": 3
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "locher",
+          "count": 3
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "neubau",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "sechs",
+          "count": 3
+        },
+        {
+          "expected": "shampoo",
+          "predicted": "zeugin",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "boeschung",
+          "count": 3
+        },
+        {
+          "expected": "sieben",
+          "predicted": "buero",
+          "count": 2
+        },
+        {
+          "expected": "sieben",
+          "predicted": "buffet",
+          "count": 6
+        },
+        {
+          "expected": "sieben",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "feuer",
+          "count": 3
+        },
+        {
+          "expected": "sieben",
+          "predicted": "fuenf",
+          "count": 3
+        },
+        {
+          "expected": "sieben",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "locher",
+          "count": 2
+        },
+        {
+          "expected": "sieben",
+          "predicted": "sechs",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "sieben",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "wiese",
+          "count": 1
+        },
+        {
+          "expected": "sieben",
+          "predicted": "wohnhaus",
+          "count": 3
+        },
+        {
+          "expected": "sieben",
+          "predicted": "zuechtung",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "boeschung",
+          "count": 3
+        },
+        {
+          "expected": "vier",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "buffet",
+          "count": 5
+        },
+        {
+          "expected": "vier",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "vier",
+          "predicted": "feuer",
+          "count": 2
+        },
+        {
+          "expected": "vier",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "jury",
+          "count": 2
+        },
+        {
+          "expected": "vier",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "moerser",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "muehe",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "vier",
+          "predicted": "sechs",
+          "count": 2
+        },
+        {
+          "expected": "vier",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "vier",
+          "predicted": "wohnhaus",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "aera",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "akku",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "vision",
+          "predicted": "chaos",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "feier",
+          "count": 1
+        },
+        {
+          "expected": "vision",
+          "predicted": "feuer",
+          "count": 5
+        },
+        {
+          "expected": "vision",
+          "predicted": "hausmuell",
+          "count": 2
+        },
+        {
+          "expected": "vision",
+          "predicted": "regie",
+          "count": 10
+        },
+        {
+          "expected": "vision",
+          "predicted": "shampoo",
+          "count": 3
+        },
+        {
+          "expected": "wiese",
+          "predicted": "boeschung",
+          "count": 7
+        },
+        {
+          "expected": "wiese",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "wiese",
+          "predicted": "buffet",
+          "count": 3
+        },
+        {
+          "expected": "wiese",
+          "predicted": "faehig",
+          "count": 5
+        },
+        {
+          "expected": "wiese",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "wiese",
+          "predicted": "feuer",
+          "count": 2
+        },
+        {
+          "expected": "wiese",
+          "predicted": "fuenf",
+          "count": 1
+        },
+        {
+          "expected": "wiese",
+          "predicted": "muehe",
+          "count": 1
+        },
+        {
+          "expected": "wiese",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "wiese",
+          "predicted": "shampoo",
+          "count": 3
+        },
+        {
+          "expected": "wiese",
+          "predicted": "sieben",
+          "count": 2
+        },
+        {
+          "expected": "wiese",
+          "predicted": "zwei",
+          "count": 2
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "buffet",
+          "count": 10
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "faehig",
+          "count": 4
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "feuer",
+          "count": 8
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "muehe",
+          "count": 1
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "regie",
+          "count": 3
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "wiese",
+          "count": 1
+        },
+        {
+          "expected": "wohnhaus",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "akku",
+          "count": 2
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "boeschung",
+          "count": 3
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "buero",
+          "count": 1
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "buffet",
+          "count": 6
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "depot",
+          "count": 1
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "feuer",
+          "count": 4
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "fuenf",
+          "count": 4
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "hirschkuh",
+          "count": 1
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "judo",
+          "count": 1
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "neubau",
+          "count": 2
+        },
+        {
+          "expected": "zeugin",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "feier",
+          "count": 2
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "feuer",
+          "count": 11
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "jury",
+          "count": 1
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "ketchup",
+          "count": 1
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "locher",
+          "count": 1
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "regie",
+          "count": 3
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "sechs",
+          "count": 3
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "shampoo",
+          "count": 2
+        },
+        {
+          "expected": "ziehung",
+          "predicted": "zwei",
+          "count": 1
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "boeschung",
+          "count": 7
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "buffet",
+          "count": 3
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "ehe",
+          "count": 1
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "faehig",
+          "count": 3
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "feuer",
+          "count": 8
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "loesung",
+          "count": 1
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "neun",
+          "count": 1
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "regie",
+          "count": 2
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "sechs",
+          "count": 3
+        },
+        {
+          "expected": "zuechtung",
+          "predicted": "ziehung",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "akku",
+          "count": 3
+        },
+        {
+          "expected": "zwei",
+          "predicted": "boeschung",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "buffet",
+          "count": 2
+        },
+        {
+          "expected": "zwei",
+          "predicted": "eins",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "faehig",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "feuer",
+          "count": 3
+        },
+        {
+          "expected": "zwei",
+          "predicted": "fuenf",
+          "count": 12
+        },
+        {
+          "expected": "zwei",
+          "predicted": "null",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "regie",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "sechs",
+          "count": 3
+        },
+        {
+          "expected": "zwei",
+          "predicted": "shampoo",
+          "count": 1
+        },
+        {
+          "expected": "zwei",
+          "predicted": "zeugin",
+          "count": 1
+        }
+      ],
+      "held_out_speaker": "S002"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import tempfile
 import threading
 import time
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -16,13 +17,13 @@ from opensilence.librevna import capture, sweeps
 from opensilence.protocol import (
     Header, compare_sweeps, inspect_recording, read_recording, write_recording,
 )
-from opensilence.recognition import evaluate_commands, load_split, word_errors
+from opensilence.recognition import CommandModel, evaluate_commands, fit_commands, load_split, word_errors
 
 
 def point(index, value=0.1, dbm=-10):
     return json.dumps({
         "pointNum": index,
-        "frequency": 500_000_000 + index * 20_000_000,
+        "frequency": 500_000_000.0 + index * 20_000_000.25,
         "dBm": dbm,
         "Z0": 50,
         "measurements": {"S21_real": value, "S21_imag": -0.01},
@@ -68,6 +69,20 @@ class RecordingTest(unittest.TestCase):
             evaluate_commands(train, train, "speaker")
         with self.assertRaisesRegex(ValueError, "session leakage"):
             evaluate_commands(train, train, "session")
+
+    def test_command_model_roundtrip_and_unlabelled_prediction(self):
+        generate_demo(self.work)
+        model = fit_commands(load_split(self.work / "train"))
+        sample = read_recording(self.work / "test" / "d-open-0.jsonl")
+        unknown = replace(sample, header=replace(sample.header, prompt="unknown"))
+        path = self.work / "commands.npz"
+        model.save(path)
+        loaded = CommandModel.load(path)
+        self.assertEqual(loaded.predict(unknown), model.predict(sample))
+        self.assertEqual(loaded.predict(unknown)["prediction"], "open")
+        mismatch = replace(sample, header=replace(sample.header, source="other"))
+        with self.assertRaisesRegex(ValueError, "capture layout"):
+            loaded.predict(mismatch)
 
     @unittest.skipUnless(importlib.util.find_spec("torch"), "CTC extra required")
     def test_ctc_checkpoint_decoding_and_holdouts(self):
