@@ -19,6 +19,7 @@ struct EngineEvent: Decodable {
     let alternatives: [String]?
     let label: String?
     let commandCount: Int?
+    let commandLabels: [String]?
     let examplesForLabel: Int?
     let faceVisible: Bool?
 }

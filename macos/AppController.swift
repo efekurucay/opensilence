@@ -14,6 +14,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let target: TextTarget?
         let hold: Bool
         let reviewOnly: Bool
+        let isPractice: Bool
     }
 
     private let defaults = UserDefaults.standard
@@ -41,6 +42,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var commandMode = false
     private var trainingLabel: String?
     private var commandCount: Int?
+    private var commandLabels: [String] = []
+    private var practice: PracticeRound?
+    private var practiceReport: String?
     private var holdDown = false
 
     private var resources: URL { Bundle.main.resourceURL! }
@@ -139,7 +143,8 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         menu.addItem(.separator())
         if phase == .ready {
-            let action = trainingLabel.map { "Record example for “\($0)”" } ?? "Start silent recording"
+            let action = practice?.prompt.map { "Practice · \($0.instruction)" }
+                ?? trainingLabel.map { "Record example for “\($0)”" } ?? "Start silent recording"
             let key = shortcut.binding.map { " (\($0.title))" } ?? ""
             item(action + key, #selector(toggle))
         } else if phase == .starting || phase == .recording {
@@ -148,15 +153,23 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         } else if phase == .setup || phase == .failed {
             item("Model Setup…", #selector(showSetup))
         }
-        item("English Dictation", #selector(useDictation)).state = !commandMode && trainingLabel == nil ? .on : .off
-        let progress = commandCount.map { $0 < 2 ? " (\($0)/2 taught)" : "" } ?? ""
-        item("Personal Commands" + progress, #selector(useCommands)).state =
-            commandMode && trainingLabel == nil ? .on : .off
-        if commandMode {
-            item("Match Varying Command Pace (Review Only)", #selector(changeCommandMatcher)).state =
-                elasticCommands ? .on : .off
+        if practice != nil {
+            item("End Practice", #selector(endPractice))
+        } else {
+            item("English Dictation", #selector(useDictation)).state = !commandMode && trainingLabel == nil ? .on : .off
+            let progress = commandCount.map { $0 < 2 ? " (\($0)/2 taught)" : "" } ?? ""
+            item("Personal Commands" + progress, #selector(useCommands)).state =
+                commandMode && trainingLabel == nil ? .on : .off
+            if commandMode {
+                item("Match Varying Command Pace (Review Only)", #selector(changeCommandMatcher)).state =
+                    elasticCommands ? .on : .off
+            }
+            item("Teach a Command…", #selector(teach))
+            if phase == .ready && commandLabels.count >= 2 {
+                item("Practice Personal Commands…", #selector(startPractice))
+            }
         }
-        item("Teach a Command…", #selector(teach))
+        if practiceReport != nil { item("Last Practice Results…", #selector(showPracticeResults)) }
         if !lastText.isEmpty {
             item("Copy Last Result", #selector(copyLast))
             item("Review Last Result…", #selector(reviewLast))
@@ -425,19 +438,21 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return false
         }
         let label = trainingLabel ?? ""
-        let mode: RecognitionMode = trainingLabel != nil ? .enroll : commandMode ? .commands : .dictation
+        let isPractice = practice != nil
+        let mode: RecognitionMode = isPractice ? .commands
+            : trainingLabel != nil ? .enroll : commandMode ? .commands : .dictation
         if mode == .commands, let commandCount, commandCount < 2 {
             explainMissingCommands(commandCount)
             return false
         }
-        if mode != .enroll {
+        if mode != .enroll && !isPractice {
             lastText = ""
             lastAlternatives = []
         }
         let id = UUID().uuidString
         let useDTW = mode == .commands && elasticCommands
-        active = Take(id: id, mode: mode, target: mode == .enroll ? nil : TextTarget.current(),
-                      hold: hold, reviewOnly: useDTW)
+        active = Take(id: id, mode: mode, target: mode == .enroll || isPractice ? nil : TextTarget.current(),
+                      hold: hold, reviewOnly: useDTW, isPractice: isPractice)
         update(.starting)
         showHUD("Starting the camera", "video")
         camera.start(CaptureRequest(id: id, mode: mode, label: label, cameraID: cameraID,
@@ -503,6 +518,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if response.event == .ready {
             engineTimeout?.cancel()
             commandCount = response.commandCount
+            commandLabels = response.commandLabels ?? []
             let device = response.device == "mps" ? "Metal" : "CPU"
             update(.ready, response.message ?? "Video only · \(device)")
             return
@@ -517,7 +533,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if response.event == .tracking {
             guard phase == .recording, let visible = response.faceVisible else { return }
             if visible {
-                showHUD("Mouth your phrase", "record.circle.fill", .systemRed)
+                showHUD(practice?.prompt?.instruction ?? "Mouth your phrase", "record.circle.fill", .systemRed)
             } else {
                 showHUD("Face the camera", "viewfinder")
             }
@@ -525,6 +541,13 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         timeout?.cancel()
         active = nil
+        if take.isPractice, response.event == .result || response.event == .error {
+            let text = response.text ?? ""
+            let outcome: PracticeRound.Outcome = response.event == .error ? .unusable
+                : text.isEmpty ? .rejected : .recognized(text)
+            gradePractice(outcome)
+            return
+        }
         if response.event == .error {
             update(.ready, response.message ?? "The take could not be recognized.")
             flash(response.hint ?? "Recording could not be processed", "arrow.counterclockwise", duration: 2.6)
@@ -534,6 +557,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if take.mode == .enroll {
             let label = response.label ?? "command"
             commandCount = response.commandCount
+            commandLabels = response.commandLabels ?? []
             let count = response.examplesForLabel ?? 1
             let progress = count == 1 ? "1 example" : "\(count) examples"
             let next = commandCount == 1 ? "Teach a different phrase to start." : "Personal Commands is ready."
@@ -544,8 +568,8 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let raw = (response.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         let text = take.mode == .dictation ? formatDictation(raw) : raw
         guard !text.isEmpty else {
-            update(.ready, "No text recognized. Face the camera and try again.")
-            flash("No result", "waveform")
+            update(.ready, response.message ?? "No text recognized. Face the camera and try again.")
+            flash(response.hint ?? "No result", "waveform")
             return
         }
         lastText = text
@@ -594,6 +618,49 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func explainMissingCommands(_ count: Int) {
         update(.ready, "\(count) of 2 distinct commands taught. Choose Teach a Command and enter a different phrase.")
         flash(count == 0 ? "Teach two different commands" : "Teach a second command", "plus.circle")
+    }
+
+    @objc private func startPractice() {
+        guard phase == .ready, commandLabels.count >= 2 else { return }
+        let round = PracticeRound(labels: Array(commandLabels.shuffled().prefix(4)))
+        guard let first = round.prompt else { return }
+        practice = round
+        update(.ready, "Practice \(round.progress) · \(first.instruction)")
+        flash("Practice ready · Press \(shortcut.binding?.title ?? "Record")", "checkmark")
+    }
+
+    @objc private func endPractice() {
+        guard let round = practice else { return }
+        practice = nil
+        if active?.isPractice == true && (phase == .starting || phase == .recording) {
+            finish(cancel: true)
+        }
+        if phase == .ready { update(.ready, "Practice ended · \(round.completed) takes") }
+    }
+
+    private func gradePractice(_ outcome: PracticeRound.Outcome) {
+        guard var round = practice else { update(.ready); dismissHUD(); return }
+        let feedback = round.record(outcome)
+        if let next = round.prompt {
+            practice = round
+            update(.ready, "\(feedback) · Next \(round.progress): \(next.instruction)")
+            flash(feedback, "list.bullet")
+        } else {
+            practice = nil
+            practiceReport = round.summary
+            update(.ready, "Practice complete. Choose Last Practice Results.")
+            flash("Practice finished · See menu", "checkmark", duration: 3)
+        }
+    }
+
+    @objc private func showPracticeResults() {
+        guard let practiceReport else { return }
+        NSApp.activate(ignoringOtherApps: true)
+        let alert = NSAlert()
+        alert.messageText = "Personal Commands practice"
+        alert.informativeText = practiceReport
+        alert.addButton(withTitle: "Done")
+        alert.runModal()
     }
 
     @objc private func changeCommandMatcher() {

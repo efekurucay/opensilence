@@ -17,6 +17,7 @@ FRAME = struct.Struct(">dHHH")
 MAX_PACKET = 8 * 1024 * 1024
 MAX_DURATION = 12
 DICTATION_APERTURE_THRESHOLD = 0.08
+PERSONAL_APERTURE_THRESHOLD = 0.025
 
 
 def packets(source):
@@ -48,7 +49,7 @@ def pixels(payload):
 
 def run(source, emit, visual, commands):
     take = current = mode = label = command_matcher = None
-    tracking = last_tracking = None
+    tracking = last_tracking = first_ready = None
     try:
         for kind, content in packets(source):
             if kind == b"F":
@@ -61,6 +62,8 @@ def run(source, emit, visual, commands):
                             last_tracking = elapsed
                             if visible != tracking:
                                 tracking = visible
+                                if visible and first_ready is None:
+                                    first_ready = elapsed
                                 emit({"event": "tracking", "id": current, "face_visible": visible})
                 continue
 
@@ -74,7 +77,7 @@ def run(source, emit, visual, commands):
                 current, mode = message["id"], message["mode"]
                 label = message.get("label", "").strip()
                 command_matcher = message.get("command_matcher", "shift")
-                tracking = last_tracking = None
+                tracking = last_tracking = first_ready = None
                 if mode not in {"dictation", "commands", "enroll"} or (mode == "enroll" and not label):
                     raise ValueError("invalid recording mode")
                 take = visual.take().__enter__()
@@ -86,21 +89,29 @@ def run(source, emit, visual, commands):
                     if mode == "commands" and len(command_counts(commands)) < 2:
                         raise InsufficientVideo("Teach two different commands before using Personal Commands.",
                                                 hint="Teach a second command")
-                    prepared = take.prepare()
+                    prepared = take.prepare(ready_at=first_ready)
+                    aperture = take.lip_aperture_span(ready_at=first_ready)
                     if mode == "dictation":
-                        if take.lip_aperture_span() < DICTATION_APERTURE_THRESHOLD:
+                        if aperture < DICTATION_APERTURE_THRESHOLD:
                             raise InsufficientVideo(
                                 "Not enough visible lip movement. Face the camera and mouth the words again.",
                                 hint="Not enough lip movement",
                             )
                         result = visual.decode(prepared, nbest=3)
+                    elif aperture < PERSONAL_APERTURE_THRESHOLD:
+                        hint = "Not enough lip movement"
+                        message = "Wait for the prompt, then form the phrase with clear lip movement."
+                        if mode == "enroll":
+                            raise InsufficientVideo(message, hint=hint)
+                        result = {"text": "", "accepted": False, "hint": hint, "message": message}
                     else:
                         features, metadata = encode(visual, prepared)
                         if mode == "enroll":
                             save_example(commands, label, features)
                             counts = command_counts(commands)
                             result = {"label": label, "saved": True, "command_count": len(counts),
-                                      "examples_for_label": counts[label], **metadata}
+                                      "command_labels": sorted(counts), "examples_for_label": counts[label],
+                                      **metadata}
                         else:
                             model = PersonalCommands.load(commands, matcher=command_matcher)
                             result = {**model.predict(features), **metadata}
@@ -143,7 +154,8 @@ def main():
         if args.ctc_head is not None:
             visual.load_ctc_head(args.ctc_head)
         try:
-            inventory = {"command_count": len(command_counts(args.commands))}
+            counts = command_counts(args.commands)
+            inventory = {"command_count": len(counts), "command_labels": sorted(counts)}
         except (OSError, ValueError, KeyError) as exc:
             inventory = {"message": f"Could not read command examples: {exc}"}
         emit({"event": "ready", "device": device, **inventory})

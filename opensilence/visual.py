@@ -1,6 +1,7 @@
 """Local video-only dictation using a separately installed visual checkpoint."""
 
 import argparse
+from bisect import bisect_left
 from contextlib import ExitStack
 import json
 import math
@@ -27,6 +28,7 @@ class VisualTake:
         self.detector = visual.tracker()
         self.timestamps, self.grays, self.anchors = [], [], []
         self._mouth_openings = []
+        self._mouth_opening_times = []
 
     def __enter__(self):
         return self
@@ -35,8 +37,11 @@ class VisualTake:
         self.detector.close()
 
     def add(self, elapsed, frame):
+        timestamp_ms = round(elapsed * 1000)
+        if self.timestamps and timestamp_ms <= round(self.timestamps[-1] * 1000):
+            return
         frame = self.visual.resize(frame)
-        detected = self.detector.detect(frame, round(elapsed * 1000))
+        detected = self.detector.detect(frame, timestamp_ms)
         self.timestamps.append(elapsed)
         self.grays.append(self.visual.cv.cvtColor(frame, self.visual.cv.COLOR_BGR2GRAY))
         self.anchors.append(detected.anchors if detected is not None else None)
@@ -44,11 +49,18 @@ class VisualTake:
             opening = detected.mouth_open
             if math.isfinite(opening):
                 self._mouth_openings.append(opening)
+                self._mouth_opening_times.append(elapsed)
 
-    def lip_aperture_span(self):
-        if len(self._mouth_openings) < 6:
+    @staticmethod
+    def capture_boundary(ready_at):
+        return max(0, (ready_at if ready_at is not None else 0) - 0.25)
+
+    def lip_aperture_span(self, *, ready_at=None):
+        start = bisect_left(self._mouth_opening_times, self.capture_boundary(ready_at))
+        openings = self._mouth_openings[start:]
+        if len(openings) < 6:
             return 0.0
-        low, high = np.percentile(self._mouth_openings, [10, 90])
+        low, high = np.percentile(openings, [10, 90])
         return float(high - low)
 
     def duration(self):
@@ -58,18 +70,24 @@ class VisualTake:
         recent = self.anchors[-6:]
         return sum(anchor is not None for anchor in recent) >= 4 if len(recent) == 6 else None
 
-    def prepare(self):
-        count = len(self.timestamps)
-        if not count or self.timestamps[-1] < 0.35:
+    def prepare(self, *, ready_at=None):
+        start = bisect_left(self.timestamps, self.capture_boundary(ready_at))
+        timestamps = self.timestamps[start:]
+        count = len(timestamps)
+        if count < 2 or timestamps[-1] - timestamps[0] < 0.35:
             raise InsufficientVideo("Wait for the recording indicator. Capture at least half a second.",
                                     hint="Recording too short")
-        found = sum(anchor is not None for anchor in self.anchors)
+        gaps = np.diff(timestamps)
+        if gaps.max() > 0.25 or timestamps[-1] - timestamps[0] > (count - 1) * 0.1001:
+            raise InsufficientVideo("The camera paused or supplied too few frames. Try recording again.",
+                                    hint="Camera frames missing")
+        found = sum(anchor is not None for anchor in self.anchors[start:])
         if found / count < 0.7:
             raise InsufficientVideo("Keep your whole face in frame and try more even light.",
                                     hint="Face tracking lost")
-        indices = self.visual.reader.resample(self.timestamps, count)
-        rois = self.visual.mouth_rois([self.grays[i] for i in indices],
-                                     [self.anchors[i] for i in indices])
+        indices = self.visual.reader.resample(timestamps, count)
+        rois = self.visual.mouth_rois([self.grays[start + i] for i in indices],
+                                     [self.anchors[start + i] for i in indices])
         if rois is None:
             raise InsufficientVideo("Face the camera and keep your lips visible throughout the take.",
                                     hint="Mouth not visible")

@@ -40,12 +40,13 @@ class FakeTake:
     def add(self, timestamp, image):
         self.frames.append((timestamp, image))
 
-    def prepare(self):
+    def prepare(self, *, ready_at=None):
+        self.ready_at = ready_at
         if not self.frames:
             raise InsufficientVideo("record a longer clip")
         return self.frames, len(self.frames), len(self.frames)
 
-    def lip_aperture_span(self):
+    def lip_aperture_span(self, *, ready_at=None):
         return self.visual.aperture
 
     def tracking_visible(self):
@@ -159,3 +160,22 @@ class WorkerTest(unittest.TestCase):
         self.assertEqual(events[0]["id"], "one")
         self.assertIn("lip movement", events[0]["message"])
         self.assertTrue(visual.takes[0].closed)
+
+    def test_still_personal_takes_are_rejected_without_saving_or_predicting(self):
+        visual = FakeVisual()
+        events = []
+        with tempfile.TemporaryDirectory() as folder:
+            commands = Path(folder)
+            sample = control("begin", mode="enroll", label="kapat") + frame() + control("finish")
+            second = control("begin", mode="enroll", label="aç") + frame() + control("finish")
+            run(io.BytesIO(sample + second), events.append, visual, commands)
+            visual.aperture = 0.01
+            visual.reader.encode = self.fail
+            query = control("begin", mode="commands") + frame() + control("finish")
+            run(io.BytesIO(query + sample), events.append, visual, commands)
+            self.assertEqual(len(list(commands.glob("*.npz"))), 2)
+        self.assertEqual(events[2]["event"], "result")
+        self.assertFalse(events[2]["accepted"])
+        self.assertEqual(events[2]["text"], "")
+        self.assertEqual(events[3]["hint"], "Not enough lip movement")
+        self.assertEqual(events[3]["event"], "error")

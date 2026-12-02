@@ -33,3 +33,5 @@ jobs:
           xcrun swiftc "${flags[@]}" macos/*.swift -o "$RUNNER_TEMP/OpenSilence"
           xcrun swiftc "${flags[@]}" macos/Engine.swift macos/tests/EngineSmoke.swift -o "$RUNNER_TEMP/EngineSmoke"
           xcrun swiftc "${flags[@]}" macos/Input.swift macos/Engine.swift macos/tests/PasteSmoke.swift -o "$RUNNER_TEMP/PasteSmoke"
+          xcrun swiftc "${flags[@]}" macos/PracticeRound.swift macos/tests/PracticeRoundSmoke.swift -o "$RUNNER_TEMP/PracticeRoundSmoke"
+          "$RUNNER_TEMP/PracticeRoundSmoke"

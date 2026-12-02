@@ -111,7 +111,8 @@ final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     func captureOutput(_ output: AVCaptureOutput, didOutput sample: CMSampleBuffer,
                        from connection: AVCaptureConnection) {
         guard var take = active, let buffer = CMSampleBufferGetImageBuffer(sample) else { return }
-        let now = ProcessInfo.processInfo.systemUptime
+        let now = CMSampleBufferGetPresentationTimeStamp(sample).seconds
+        guard now.isFinite else { return }
         if take.origin == nil {
             take.origin = now
             active = take
@@ -119,7 +120,7 @@ final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
             DispatchQueue.main.async { [weak self] in self?.onFirstFrame?(id) }
         }
         let elapsed = now - (take.origin ?? now)
-        guard elapsed <= 11.5 else { return }
+        guard elapsed >= 0 && elapsed <= 11.5 else { return }
         do { try take.engine.frame(buffer, elapsed: elapsed) }
         catch {
             let id = take.request.id

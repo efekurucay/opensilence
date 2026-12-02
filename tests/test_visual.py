@@ -8,7 +8,47 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
-from opensilence.visual import VisualReader, camera_loop, file_frames
+from opensilence.visual import InsufficientVideo, VisualReader, VisualTake, camera_loop, file_frames
+
+
+class VisualTakeTimingTest(unittest.TestCase):
+    def setUp(self):
+        self.visual = SimpleNamespace(
+            tracker=Mock(),
+            reader=SimpleNamespace(resample=lambda timestamps, count: range(count)),
+            mouth_rois=lambda grays, anchors: grays,
+        )
+        self.take = VisualTake(self.visual)
+
+    def supply(self, times, anchors):
+        self.take.timestamps = times
+        self.take.grays = times
+        self.take.anchors = anchors
+
+    def test_camera_warmup_is_excluded_with_quarter_second_context(self):
+        times = [i * .04 for i in range(50)]
+        self.supply(times, [None] * 30 + [object()] * 20)
+        with self.assertRaisesRegex(InsufficientVideo, "whole face"):
+            self.take.prepare()
+        rois, count, found = self.take.prepare(ready_at=1.4)
+        self.assertEqual(rois[0], 1.16)
+        self.assertEqual((count, found), (21, 20))
+
+    def test_duration_and_frame_coverage_are_checked_separately(self):
+        self.supply([.8, .84, .88, .92], [object()] * 4)
+        with self.assertRaisesRegex(InsufficientVideo, "half a second"):
+            self.take.prepare()
+        self.supply([0, .92], [object()] * 2)
+        with self.assertRaisesRegex(InsufficientVideo, "camera paused"):
+            self.take.prepare()
+        self.supply([i * .1 for i in range(7)], [object()] * 7)
+        self.assertEqual(self.take.prepare()[1:], (7, 7))
+
+    def test_mouth_aperture_uses_same_capture_boundary(self):
+        self.take._mouth_opening_times = [i * .1 for i in range(18)]
+        self.take._mouth_openings = [0, .9] * 6 + [.4] * 6
+        self.assertGreater(self.take.lip_aperture_span(), .5)
+        self.assertEqual(self.take.lip_aperture_span(ready_at=1.45), 0)
 
 
 class FileFramesTest(unittest.TestCase):
