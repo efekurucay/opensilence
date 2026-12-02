@@ -1,6 +1,6 @@
 # OpenSilence for Mac
 
-[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.6/OpenSilence.dmg) · Apple silicon · macOS 14 or later
+[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.7/OpenSilence.dmg) · Apple silicon · macOS 14 or later
 
 OpenSilence is a menu bar app for camera-based silent speech. It runs recognition on
 your Mac and can insert the result into the focused text field. The free dictation
