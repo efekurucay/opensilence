@@ -1,6 +1,6 @@
 # OpenSilence for Mac
 
-[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.1/OpenSilence.dmg) · Apple silicon · macOS 14 or later
+[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.2/OpenSilence.dmg) · Apple silicon · macOS 14 or later
 
 OpenSilence is a menu bar app for camera-based silent speech. It runs recognition on
 your Mac and can insert the result into the focused text field. The free dictation
@@ -13,9 +13,10 @@ model is English and experimental.
    models and the local runtime. Allow about 1.5 GB of download and 3 GB of disk space.
 3. Click **Allow Camera**. Enable **Accessibility** for OpenSilence if you want automatic
    insertion or the optional hold shortcut.
-4. Focus a text editor. Press **⌘⇧Space**, wait for **Mouth your phrase**, silently form
-   the words facing the camera, then press **⌘⇧Space** again. The app ends a take after
-   ten seconds.
+4. Focus a text editor. Press **⌘⌥⇧D**, wait for **Mouth your phrase**, silently form
+   the words facing the camera, then press the shortcut again. The app ends a take after
+   ten seconds. Choose another combination in **Settings → Recording shortcut**.
+   The menu bar also shows the active shortcut alongside **Start silent recording**.
 5. To use a single modifier, turn on **Hold right Command to dictate** in Settings.
    Hold the right Command key, wait for the recording indicator, mouth your phrase
    and release. A key combination in progress cancels the hold capture.
