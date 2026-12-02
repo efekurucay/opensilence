@@ -21,7 +21,9 @@ ARCHIVE_SIZE = 8550497550
 class DatasetArchive(io.RawIOBase):
     """Read only the selected ZIP members through byte ranges."""
 
-    def __init__(self):
+    def __init__(self, url=ASSET, size=ARCHIVE_SIZE):
+        self.url = url
+        self.size = size
         self.position = 0
 
     def seekable(self):
@@ -31,20 +33,20 @@ class DatasetArchive(io.RawIOBase):
         return self.position
 
     def seek(self, offset, whence=io.SEEK_SET):
-        self.position = (0, self.position, ARCHIVE_SIZE)[whence] + offset
+        self.position = (0, self.position, self.size)[whence] + offset
         return self.position
 
     def read(self, count=-1):
         start = self.position
-        end = min(ARCHIVE_SIZE, start + count) if count >= 0 else ARCHIVE_SIZE
+        end = min(self.size, start + count) if count >= 0 else self.size
         if end <= start:
             return b""
-        request = Request(ASSET, headers={
+        request = Request(self.url, headers={
             "Range": f"bytes={start}-{end - 1}", "User-Agent": "OpenSilence research",
         })
         with urlopen(request, timeout=60) as response:
             if response.status != 206 or response.headers.get("Content-Range") != (
-                f"bytes {start}-{end - 1}/{ARCHIVE_SIZE}"
+                f"bytes {start}-{end - 1}/{self.size}"
             ):
                 raise OSError("the archive server did not honor the requested byte range")
             data = response.read(end - start)

@@ -1,0 +1,17 @@
+{
+  "train": 20,
+  "test": 20,
+  "split_by": "session",
+  "sensor_weight": 0.5,
+  "accuracy": {
+    "video": 0.2,
+    "sensor": 0.1,
+    "fusion": 0.1
+  },
+  "dataset": "SoniSpeech",
+  "scope": "closed-set matched utterance retrieval",
+  "training": "voiced_eval/session_001",
+  "testing": "silent_eval/session_001",
+  "classes": 20,
+  "majority_baseline": 0.05
+}

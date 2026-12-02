@@ -24,6 +24,8 @@ bash scripts/setup-visual.sh
 
 The true-silent test on SoniSpeech scored 67.1% pooled WER on 40 clips from two sessions. See the [results and checkpoint terms](docs/visual.md#what-was-measured).
 
+For a bounded-command prototype with a second sensing channel, see [OpenSilence sensor fusion](docs/fusion.md). The bench can use built-in laptop audio or two cameras, and the evaluation reports each sensor alongside their combination.
+
 ## Try it
 
 Python 3.11+ is required. With [uv](https://docs.astral.sh/uv/), run:

@@ -61,11 +61,14 @@ class CommandModel:
     scale: np.ndarray
     templates: np.ndarray
 
-    def predict(self, recording):
+    def distances(self, recording):
         if json.dumps(recording.header.layout) != self.layout:
             raise ValueError("capture layout differs from the command model's training layout")
         features = command_features(recording)
-        distances = np.mean(((self.templates - features) / self.scale) ** 2, axis=(1, 2))
+        return np.mean(((self.templates - features) / self.scale) ** 2, axis=(1, 2))
+
+    def predict(self, recording):
+        distances = self.distances(recording)
         index = int(np.argmin(distances))
         return {"prediction": self.labels[index], "distance": float(distances[index])}
 

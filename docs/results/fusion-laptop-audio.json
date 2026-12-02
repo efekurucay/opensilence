@@ -1,0 +1,13 @@
+{
+  "hardware": "MacBook Pro M5 built-in microphone and speakers",
+  "test": "stationary duplex acoustic probe",
+  "sample_rate_hz": 48000,
+  "digital_peak_amplitude": 0.02,
+  "minimum_match": 0.25,
+  "minimum_contrast_db": 6,
+  "bands": [
+    {"low_hz": 18000, "high_hz": 21000, "match": 0.12, "contrast_db": 3.4, "accepted": false},
+    {"low_hz": 15000, "high_hz": 18000, "match": 0.20, "contrast_db": 2.7, "accepted": false},
+    {"low_hz": 12000, "high_hz": 15000, "match": 0.10, "contrast_db": -0.9, "accepted": false}
+  ]
+}
