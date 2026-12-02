@@ -1,0 +1,862 @@
+{
+  "dataset": "TaL80",
+  "source": "https://ultrasuite.github.io/data/tal_corpus/",
+  "input": "Physically silent, prerecorded lower-face videos with supplied boundaries.",
+  "encoder": {
+    "model": "Auto-AVSR LRS3_V_WER19.1",
+    "device": "mps"
+  },
+  "classification": "20-label DTW with band 7. Eight labels have held-out registered takes.",
+  "gates": {
+    "distance": "DTW distance to the best registered label.",
+    "runner_up_ratio": "Best registered distance divided by the runner-up registered distance.",
+    "runner_up_gap": "Best registered distance minus the runner-up registered distance.",
+    "unregistered_ratio": "Best registered distance divided by the nearest of nine unrelated control examples."
+  },
+  "selection": "Choose using calibration speakers only. Within each false-accept budget, maximize correct accepts, then minimize wrong registered accepts, then minimize unrelated accepts, then maximize ungated top-1.",
+  "initial_enrollment_speakers": [
+    "01fi",
+    "02fe"
+  ],
+  "additional_enrollment_and_control_speakers": [
+    "13fs",
+    "14fe",
+    "15fe"
+  ],
+  "calibration_speakers": [
+    "16fe",
+    "17ms",
+    "18fo",
+    "19fs",
+    "20fs",
+    "21me"
+  ],
+  "holdout_speakers": [
+    "22me",
+    "23ms",
+    "24fe",
+    "25fs",
+    "26fs",
+    "27fs",
+    "28ms",
+    "29me",
+    "30me",
+    "31ms",
+    "32fe",
+    "33me",
+    "34fe"
+  ],
+  "registered_classes": 20,
+  "held_out_registered_classes": 8,
+  "number_support_examples_by_label": {
+    "1": 12,
+    "4": 8
+  },
+  "control_templates": 9,
+  "targets": {
+    "0.05": {
+      "selected": "multi_min/unregistered_ratio",
+      "calibration": {
+        "one_example/distance": {
+          "cutoff": 0.3789255619049072,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 41,
+            "correct_accepted": 12,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 2,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/runner_up_ratio": {
+          "cutoff": 0.9020690131300313,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 41,
+            "correct_accepted": 28,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 1,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/runner_up_gap": {
+          "cutoff": -0.04466715455055237,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 41,
+            "correct_accepted": 31,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 2,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/unregistered_ratio": {
+          "cutoff": 0.925176656581478,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 41,
+            "correct_accepted": 35,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 1,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/distance": {
+          "cutoff": 0.3672086298465729,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 48,
+            "correct_accepted": 15,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 2,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/runner_up_ratio": {
+          "cutoff": 0.9095132671759535,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 48,
+            "correct_accepted": 44,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 1,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/runner_up_gap": {
+          "cutoff": -0.04366111755371094,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 48,
+            "correct_accepted": 44,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 1,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/unregistered_ratio": {
+          "cutoff": 0.9227386483753927,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 48,
+            "correct_accepted": 45,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 2,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/distance": {
+          "cutoff": 0.38129550218582153,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 45,
+            "correct_accepted": 7,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 2,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/runner_up_ratio": {
+          "cutoff": 0.9015259653011702,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 45,
+            "correct_accepted": 35,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 1,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/runner_up_gap": {
+          "cutoff": -0.04742047190666199,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 45,
+            "correct_accepted": 36,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 1,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/unregistered_ratio": {
+          "cutoff": 0.9310271046567767,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 45,
+            "correct_accepted": 41,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 1,
+            "unusable_takes": 0
+          }
+        }
+      },
+      "holdout": {
+        "one_example/distance": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 69,
+            "correct_accepted": 22,
+            "incorrect_registered_accepted": 2,
+            "unregistered_accepted": 14,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/runner_up_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 69,
+            "correct_accepted": 33,
+            "incorrect_registered_accepted": 2,
+            "unregistered_accepted": 3,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/runner_up_gap": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 69,
+            "correct_accepted": 32,
+            "incorrect_registered_accepted": 2,
+            "unregistered_accepted": 1,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/unregistered_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 69,
+            "correct_accepted": 41,
+            "incorrect_registered_accepted": 4,
+            "unregistered_accepted": 3,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/distance": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 100,
+            "correct_accepted": 42,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 11,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/runner_up_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 100,
+            "correct_accepted": 74,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 11,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/runner_up_gap": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 100,
+            "correct_accepted": 74,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 7,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/unregistered_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 100,
+            "correct_accepted": 90,
+            "incorrect_registered_accepted": 2,
+            "unregistered_accepted": 9,
+            "unusable_takes": 0
+          },
+          "per_speaker": {
+            "22me": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "23ms": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 7,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "24fe": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "25fs": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "26fs": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 7,
+              "correct_accepted": 6,
+              "incorrect_registered_accepted": 1,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "27fs": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 3,
+              "unusable_takes": 0
+            },
+            "28ms": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 7,
+              "correct_accepted": 7,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 1,
+              "unusable_takes": 0
+            },
+            "29me": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 6,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 1,
+              "unusable_takes": 0
+            },
+            "30me": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 7,
+              "correct_accepted": 4,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "31ms": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 7,
+              "correct_accepted": 5,
+              "incorrect_registered_accepted": 1,
+              "unregistered_accepted": 2,
+              "unusable_takes": 0
+            },
+            "32fe": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "33me": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 7,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "34fe": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 2,
+              "unusable_takes": 0
+            }
+          }
+        },
+        "multi_mean/distance": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 82,
+            "correct_accepted": 25,
+            "incorrect_registered_accepted": 1,
+            "unregistered_accepted": 14,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/runner_up_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 82,
+            "correct_accepted": 45,
+            "incorrect_registered_accepted": 1,
+            "unregistered_accepted": 3,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/runner_up_gap": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 82,
+            "correct_accepted": 39,
+            "incorrect_registered_accepted": 1,
+            "unregistered_accepted": 1,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/unregistered_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 82,
+            "correct_accepted": 60,
+            "incorrect_registered_accepted": 4,
+            "unregistered_accepted": 4,
+            "unusable_takes": 0
+          }
+        }
+      }
+    },
+    "0.15": {
+      "selected": "multi_min/unregistered_ratio",
+      "calibration": {
+        "one_example/distance": {
+          "cutoff": 0.40015456080436707,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 41,
+            "correct_accepted": 14,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 8,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/runner_up_ratio": {
+          "cutoff": 0.9383664804628026,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 41,
+            "correct_accepted": 38,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 6,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/runner_up_gap": {
+          "cutoff": -0.028699666261672974,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 41,
+            "correct_accepted": 38,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 5,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/unregistered_ratio": {
+          "cutoff": 0.9460464185600049,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 41,
+            "correct_accepted": 38,
+            "incorrect_registered_accepted": 2,
+            "unregistered_accepted": 8,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/distance": {
+          "cutoff": 0.3820333182811737,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 48,
+            "correct_accepted": 18,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 3,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/runner_up_ratio": {
+          "cutoff": 0.9435577067187717,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 48,
+            "correct_accepted": 45,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 7,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/runner_up_gap": {
+          "cutoff": -0.02722799777984619,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 48,
+            "correct_accepted": 45,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 4,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/unregistered_ratio": {
+          "cutoff": 0.9389212226535796,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 48,
+            "correct_accepted": 47,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 7,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/distance": {
+          "cutoff": 0.3965745270252228,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 45,
+            "correct_accepted": 12,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 7,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/runner_up_ratio": {
+          "cutoff": 0.9308336892654837,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 45,
+            "correct_accepted": 42,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 3,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/runner_up_gap": {
+          "cutoff": -0.03248843550682068,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 45,
+            "correct_accepted": 42,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 4,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/unregistered_ratio": {
+          "cutoff": 0.9368027360395634,
+          "metrics": {
+            "registered_takes": 48,
+            "unregistered_takes": 54,
+            "top1": 45,
+            "correct_accepted": 42,
+            "incorrect_registered_accepted": 1,
+            "unregistered_accepted": 4,
+            "unusable_takes": 0
+          }
+        }
+      },
+      "holdout": {
+        "one_example/distance": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 69,
+            "correct_accepted": 30,
+            "incorrect_registered_accepted": 4,
+            "unregistered_accepted": 39,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/runner_up_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 69,
+            "correct_accepted": 44,
+            "incorrect_registered_accepted": 5,
+            "unregistered_accepted": 16,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/runner_up_gap": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 69,
+            "correct_accepted": 45,
+            "incorrect_registered_accepted": 3,
+            "unregistered_accepted": 15,
+            "unusable_takes": 0
+          }
+        },
+        "one_example/unregistered_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 69,
+            "correct_accepted": 52,
+            "incorrect_registered_accepted": 7,
+            "unregistered_accepted": 7,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/distance": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 100,
+            "correct_accepted": 47,
+            "incorrect_registered_accepted": 1,
+            "unregistered_accepted": 22,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/runner_up_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 100,
+            "correct_accepted": 89,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 20,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/runner_up_gap": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 100,
+            "correct_accepted": 87,
+            "incorrect_registered_accepted": 0,
+            "unregistered_accepted": 19,
+            "unusable_takes": 0
+          }
+        },
+        "multi_min/unregistered_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 100,
+            "correct_accepted": 91,
+            "incorrect_registered_accepted": 3,
+            "unregistered_accepted": 14,
+            "unusable_takes": 0
+          },
+          "per_speaker": {
+            "22me": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 1,
+              "unusable_takes": 0
+            },
+            "23ms": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 7,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "24fe": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 1,
+              "unusable_takes": 0
+            },
+            "25fs": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "26fs": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 7,
+              "correct_accepted": 6,
+              "incorrect_registered_accepted": 1,
+              "unregistered_accepted": 2,
+              "unusable_takes": 0
+            },
+            "27fs": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 3,
+              "unusable_takes": 0
+            },
+            "28ms": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 7,
+              "correct_accepted": 7,
+              "incorrect_registered_accepted": 1,
+              "unregistered_accepted": 1,
+              "unusable_takes": 0
+            },
+            "29me": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 6,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 1,
+              "unusable_takes": 0
+            },
+            "30me": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 7,
+              "correct_accepted": 4,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "31ms": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 7,
+              "correct_accepted": 6,
+              "incorrect_registered_accepted": 1,
+              "unregistered_accepted": 2,
+              "unusable_takes": 0
+            },
+            "32fe": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "33me": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 7,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 0,
+              "unusable_takes": 0
+            },
+            "34fe": {
+              "registered_takes": 8,
+              "unregistered_takes": 9,
+              "top1": 8,
+              "correct_accepted": 8,
+              "incorrect_registered_accepted": 0,
+              "unregistered_accepted": 3,
+              "unusable_takes": 0
+            }
+          }
+        },
+        "multi_mean/distance": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 82,
+            "correct_accepted": 33,
+            "incorrect_registered_accepted": 3,
+            "unregistered_accepted": 33,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/runner_up_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 82,
+            "correct_accepted": 57,
+            "incorrect_registered_accepted": 2,
+            "unregistered_accepted": 15,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/runner_up_gap": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 82,
+            "correct_accepted": 54,
+            "incorrect_registered_accepted": 2,
+            "unregistered_accepted": 10,
+            "unusable_takes": 0
+          }
+        },
+        "multi_mean/unregistered_ratio": {
+          "total": {
+            "registered_takes": 104,
+            "unregistered_takes": 117,
+            "top1": 82,
+            "correct_accepted": 60,
+            "incorrect_registered_accepted": 4,
+            "unregistered_accepted": 6,
+            "unusable_takes": 0
+          }
+        }
+      }
+    }
+  }
+}

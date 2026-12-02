@@ -178,8 +178,19 @@ from the two algorithms require separate calibration.
 [Camera report](results/silent-camera.json) ·
 [Subvox's constrained DTW approach](https://github.com/joeblau/subvox#how-decoding-works)
 
+A larger test used separate enrollment and calibration speakers and 13 new
+TaL80 speakers. It retained 20 enrolled labels, including eight shared labels
+with test recordings. Raising enrollment from one to four examples for the
+shared labels increased top-candidate accuracy from 69/104 to 100/104. A
+gate selected on calibration speakers and based on the nearest unfamiliar
+example accepted 90/104 correctly, accepted two wrong registered predictions,
+and accepted 9/117 unfamiliar test phrases. The 5% limit was applied during
+calibration. The unfamiliar test acceptance rate was 7.7%.
+[Enrollment and rejection report](results/silent-rejection.json)
+
 ```sh
 runs/visual/.venv/bin/python -m scripts.benchmark_silent_camera --download --encoder-device mps
+runs/visual/.venv/bin/python -m scripts.benchmark_silent_rejection --download --encoder-device mps
 runs/visual/.venv/bin/python -m opensilence.personal calibrate \
   runs/commands/train runs/commands/validation-known runs/commands/validation-unknown --matcher dtw
 runs/visual/.venv/bin/python -m opensilence.personal camera runs/commands/train --matcher dtw
