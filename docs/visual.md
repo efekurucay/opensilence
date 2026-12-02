@@ -257,6 +257,14 @@ The clips show vocalized speech and speaker identities were not used to partitio
 runs/visual/.venv/bin/python -m scripts.benchmark_turkish_commands
 ```
 
+An exploratory comparison used 31 further held-out clips covering four Turkish
+phrases. The command template matcher found 26 correct labels from 31 attempts
+with two unusable clips. The published Oxford MultiVSR checkpoint, prompted
+with its Turkish language token, obtained usable video for 23 attempts and
+zero exact transcriptions. The recordings show vocalized articulation and both
+methods read video only. The split uses clip IDs without speaker labels.
+[Turkish decoder pilot](results/turkish-multivsr-pilot.json)
+
 ## What was measured
 
 - A 7.7-second public White House clip was converted to a video with no audio stream. On an Apple M5, the visual model detected the face in 231/231 frames. Inference ran in 1.6–1.9 seconds after model loading and preprocessing. The speaker originally spoke aloud in this clip.

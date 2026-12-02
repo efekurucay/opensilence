@@ -1,0 +1,79 @@
+{
+  "dataset": "Visual Lip Reading Dataset in Turkish",
+  "source": "https://doi.org/10.17632/4t8vs4dr4v.1",
+  "checkpoint": "https://github.com/Sindhu-Hegde/multivsr/tree/af28d8c4b687ee7e41942732eb240e0cdfff3ccd",
+  "capture": "Vocalized speech, video only. Archive JPEG sequence timing approximated at 30 fps.",
+  "sample_clips": {
+    "design": "One clip per label from the publisher's sample folder.",
+    "automatic": {
+      "n": 10,
+      "tracked": 5,
+      "errors": 26,
+      "words": 15,
+      "exact": 0,
+      "recognized_turkish": 0
+    },
+    "turkish_language_prompt": {
+      "n": 10,
+      "tracked": 5,
+      "errors": 22,
+      "words": 15,
+      "exact": 0,
+      "recognized_turkish": 5
+    }
+  },
+  "archive_clips": {
+    "design": "Four label archives. Enrollment and query use disjoint clip-ID halves. Speaker identities are unavailable. Choose up to eight evenly spaced clips with at least 12 frames in each half and class.",
+    "turkish_language_prompt": {
+      "takes": 31,
+      "tracked": 23,
+      "edits": 115,
+      "words": 47,
+      "exact": 0
+    },
+    "fixed_labels": {
+      "takes": 31,
+      "unusable": 2,
+      "usable": 29,
+      "correct": 26
+    },
+    "per_phrase": {
+      "afiyet olsun": {
+        "enrollment_attempted": 8,
+        "enrollment_usable": 6,
+        "takes": 8,
+        "tracked": 6,
+        "edits": 40,
+        "words": 16,
+        "exact": 0
+      },
+      "günaydın": {
+        "enrollment_attempted": 6,
+        "enrollment_usable": 4,
+        "takes": 7,
+        "tracked": 5,
+        "edits": 35,
+        "words": 7,
+        "exact": 0
+      },
+      "merhaba": {
+        "enrollment_attempted": 8,
+        "enrollment_usable": 8,
+        "takes": 8,
+        "tracked": 5,
+        "edits": 17,
+        "words": 8,
+        "exact": 0
+      },
+      "teşekkür ederim": {
+        "enrollment_attempted": 8,
+        "enrollment_usable": 6,
+        "takes": 8,
+        "tracked": 7,
+        "edits": 23,
+        "words": 16,
+        "exact": 0
+      }
+    }
+  }
+}
