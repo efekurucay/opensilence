@@ -36,6 +36,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private lazy var installer = RuntimeInstaller(resources: resources, runtime: runtime)
     private var pendingRepair = false
     private var lastText = ""
+    private var lastAlternatives: [String] = []
     private var commandMode = false
     private var trainingLabel: String?
     private var holdDown = false
@@ -49,7 +50,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         files.fileExists(atPath: runtime.appendingPathComponent(".ready").path)
             && files.isExecutableFile(atPath: runtime.appendingPathComponent(".venv/bin/python").path)
     }
-    private var automaticPaste: Bool { defaults.object(forKey: "automaticPaste") as? Bool ?? true }
+    private var automaticPaste: Bool { defaults.bool(forKey: "automaticPaste") }
     private var automaticCommands: Bool { defaults.bool(forKey: "automaticCommands") }
     private var cameraAllowed: Bool { AVCaptureDevice.authorizationStatus(for: .video) == .authorized }
     private var cameraID: String? { defaults.string(forKey: "cameraID") }
@@ -416,6 +417,10 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         let label = trainingLabel ?? ""
         let mode: RecognitionMode = trainingLabel != nil ? .enroll : commandMode ? .commands : .dictation
+        if mode != .enroll {
+            lastText = ""
+            lastAlternatives = []
+        }
         let id = UUID().uuidString
         active = Take(id: id, mode: mode, target: mode == .enroll ? nil : TextTarget.current(), hold: hold)
         update(.starting)
@@ -514,11 +519,12 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return
         }
         lastText = text
+        lastAlternatives = (response.alternatives ?? []).map(formatDictation).filter { !$0.isEmpty && $0 != text }
         let insertMode = take.mode == .dictation || automaticCommands
         let inserted = automaticPaste && insertMode && !holdDown
             && take.target?.paste(text, joiningWords: take.mode == .dictation) == true
-        update(.ready, inserted ? "Sent to the editor." : "Result ready. Choose Copy Last Result.")
-        flash(inserted ? "Sent to editor" : "Result ready to copy", inserted ? "checkmark" : "doc.on.doc")
+        update(.ready, inserted ? "Sent to the editor." : "Draft ready. Choose Review Last Result.")
+        flash(inserted ? "Sent to editor" : "Draft ready in the menu", inserted ? "checkmark" : "doc.on.doc")
     }
 
     private func showHUD(_ message: String, _ symbol: String, _ color: NSColor = .labelColor) {
@@ -582,21 +588,14 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         alert.messageText = "Review last result"
         alert.addButton(withTitle: "Copy")
         alert.addButton(withTitle: "Close")
-        let view = NSScrollView(frame: NSRect(x: 0, y: 0, width: 330, height: 135))
-        view.hasVerticalScroller = true
-        view.borderType = .bezelBorder
-        let editor = NSTextView(frame: view.bounds)
-        editor.autoresizingMask = [.width]
-        editor.textContainerInset = NSSize(width: 8, height: 8)
-        editor.font = .systemFont(ofSize: 15)
-        editor.string = lastText
-        view.documentView = editor
-        alert.accessoryView = view
-        alert.window.initialFirstResponder = editor
+        let draft = DraftReview(text: lastText, alternatives: lastAlternatives)
+        alert.accessoryView = draft
+        alert.window.initialFirstResponder = draft.editor
         guard alert.runModal() == .alertFirstButtonReturn else { return }
-        let text = editor.string.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = draft.editor.string.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
         lastText = text
+        lastAlternatives.removeAll()
         copyLast()
     }
 

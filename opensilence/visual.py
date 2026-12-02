@@ -127,11 +127,21 @@ class VisualReader:
     def finish(self, take):
         return self.decode(take.prepare())
 
-    def decode(self, prepared):
+    def decode(self, prepared, *, nbest=1):
         rois, frame_count, found = prepared
-        text, elapsed = self.reader.read(rois)
-        return {"text": text, "frames": frame_count, "face_frames": found,
-                "inference_seconds": round(elapsed, 3), "input": "video-only"}
+        if nbest == 1:
+            text, elapsed = self.reader.read(rois)
+            alternatives = []
+        else:
+            start = time.monotonic()
+            candidates = self.reader.beam_search(self.reader.encode(rois), nbest=nbest)
+            text, *alternatives = candidates or [""]
+            elapsed = time.monotonic() - start
+        result = {"text": text, "frames": frame_count, "face_frames": found,
+                  "inference_seconds": round(elapsed, 3), "input": "video-only"}
+        if alternatives:
+            result["alternatives"] = alternatives
+        return result
 
 
 def file_frames(cv, path, start, duration):

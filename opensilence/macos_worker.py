@@ -79,7 +79,7 @@ def run(source, emit, visual, commands):
                             raise InsufficientVideo(
                                 "Not enough visible lip movement. Face the camera and mouth the words again."
                             )
-                        result = visual.decode(prepared)
+                        result = visual.decode(prepared, nbest=3)
                     else:
                         features, metadata = encode(visual, prepared)
                         if mode == "enroll":

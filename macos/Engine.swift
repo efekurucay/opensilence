@@ -15,6 +15,7 @@ struct EngineEvent: Decodable {
     let device: String?
     let message: String?
     let text: String?
+    let alternatives: [String]?
     let label: String?
 }
 

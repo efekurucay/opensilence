@@ -9,7 +9,7 @@ final class SetupWindow {
     let accessibility = NSButton(title: "", target: nil, action: nil)
     let shortcut = NSPopUpButton()
     let hold = NSButton(checkboxWithTitle: "Hold right Command to dictate", target: nil, action: nil)
-    let paste = NSButton(checkboxWithTitle: "Insert into the focused text field", target: nil, action: nil)
+    let paste = NSButton(checkboxWithTitle: "Automatically insert unreviewed results", target: nil, action: nil)
     let pasteCommands = NSButton(checkboxWithTitle: "Insert personal commands automatically", target: nil, action: nil)
     let log = NSButton(title: "Show Setup Log", target: nil, action: nil)
 
@@ -87,6 +87,44 @@ final class SetupWindow {
     private func bind(_ button: NSButton, _ controller: AppController, _ action: Selector) {
         button.target = controller
         button.action = action
+    }
+}
+
+final class DraftReview: NSView {
+    let editor = NSTextView(frame: NSRect(x: 0, y: 0, width: 354, height: 112))
+    private let choices: [String]
+
+    init(text: String, alternatives: [String]) {
+        choices = [text] + alternatives
+        let height: CGFloat = alternatives.isEmpty ? 112 : 148
+        super.init(frame: NSRect(x: 0, y: 0, width: 354, height: height))
+        let scroll = NSScrollView(frame: editor.frame)
+        scroll.hasVerticalScroller = true
+        scroll.borderType = .bezelBorder
+        editor.autoresizingMask = [.width]
+        editor.textContainerInset = NSSize(width: 8, height: 8)
+        editor.font = .systemFont(ofSize: 15)
+        editor.string = text
+        scroll.documentView = editor
+        addSubview(scroll)
+        if !alternatives.isEmpty {
+            let picker = NSPopUpButton(frame: NSRect(x: 0, y: 120, width: 354, height: 25))
+            picker.setAccessibilityLabel("Draft alternatives")
+            for (index, choice) in choices.enumerated() {
+                let preview = choice.count > 50 ? String(choice.prefix(49)) + "…" : choice
+                picker.addItem(withTitle: "\(index + 1). \(preview)")
+            }
+            picker.target = self
+            picker.action = #selector(selectDraft(_:))
+            addSubview(picker)
+        }
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    @objc private func selectDraft(_ sender: NSPopUpButton) {
+        guard choices.indices.contains(sender.indexOfSelectedItem) else { return }
+        editor.string = choices[sender.indexOfSelectedItem]
     }
 }
 

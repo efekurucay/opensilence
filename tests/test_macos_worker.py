@@ -63,9 +63,10 @@ class FakeVisual:
         self.takes.append(take)
         return take
 
-    def decode(self, prepared):
+    def decode(self, prepared, *, nbest=1):
         image = prepared[0][0][1]
-        return {"text": "test phrase", "frames": prepared[1], "width": image.shape[1]}
+        return {"text": "test phrase", "frames": prepared[1], "width": image.shape[1],
+                "alternatives": ["second guess", "third guess"][:nbest - 1]}
 
 
 class WorkerTest(unittest.TestCase):
@@ -95,7 +96,8 @@ class WorkerTest(unittest.TestCase):
         run(io.BytesIO(content), events.append, visual, Path("."))
         self.assertEqual(events[0], {"event": "cancelled", "id": "one"})
         self.assertEqual(events[1], {"event": "result", "id": "two", "mode": "dictation",
-                                     "text": "test phrase", "frames": 1, "width": 2})
+                                     "text": "test phrase", "frames": 1, "width": 2,
+                                     "alternatives": ["second guess", "third guess"]})
         self.assertTrue(all(take.closed for take in visual.takes))
 
     def test_teaching_keeps_label_and_embedding_locally(self):
