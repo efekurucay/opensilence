@@ -73,6 +73,15 @@ The stock model is the default. Automatic endpoint trimming stays off. It saved
 77–106 ms of median inference on simulated pauses but increased word errors. The
 change on naturally padded takes was uncertain at the tested sample size.
 
+The [FLARE comparison](results/flare-dictation.json) used 30 genuinely silent
+full-face SoniSpeech clips from one participant. Auto-AVSR had 75.5% word error
+rate, FLARE with mouth crops had 67.1%, and FLARE with mouth and face crops had
+65.3%. All three modes produced zero exact transcripts. On 12 separately
+sourced Heard mouth crops, FLARE made 29 edits across 78 reference words and
+Auto-AVSR made 30, with one exact result each. The FLARE weights are available
+separately for non-commercial use. This benchmark uses [Ke Wang's pinned FLARE
+wrapper and its checkpoint conversion recipe](https://github.com/KeWang0622/silent-dictation/tree/23e266193062e27692a6a5ebdc4398ecdc47589b).
+
 The [decoder confidence benchmark](results/dictation-confidence.json) tested
 agreement between hypotheses and CTC token confidence. Its thresholds were
 chosen on one SoniSpeech session and applied to four other sessions from the
@@ -97,6 +106,10 @@ runs/visual/.venv/bin/python -m scripts.benchmark_macos_dictation oracle
 runs/visual/.venv/bin/python -m scripts.benchmark_dictation_confidence --encoder-device mps
 runs/visual/.venv/bin/python -m scripts.benchmark_external_dictation --encoder-device mps
 runs/visual/.venv/bin/python -m scripts.benchmark_mac_endpoints --encoder-device mps
+runs/visual/.venv/bin/python -m scripts.benchmark_flare \
+  --flare-wrapper runs/upstream/flare-dictation \
+  --flare-weights runs/upstream/flare-dictation/models/flare_large/model.pt \
+  --encoder-device mps
 ```
 
 ## Teach a personal command

@@ -1,0 +1,65 @@
+{
+  "encoder_device": "mps",
+  "flare_wrapper": "https://github.com/KeWang0622/silent-dictation/tree/23e266193062e27692a6a5ebdc4398ecdc47589b",
+  "input": "Genuinely silent articulation. No audio, personalization or postprocessing.",
+  "sonispeech": {
+    "source": "https://doi.org/10.7298/xjjr-9m85",
+    "participants": 1,
+    "sessions": [
+      "009",
+      "013",
+      "016"
+    ],
+    "results": {
+      "auto_avsr": {
+        "takes": 30,
+        "edits": 326,
+        "words": 432,
+        "exact": 0,
+        "empty": 0,
+        "processing_seconds": 64.68125516799046,
+        "wer": 0.7546296296296297
+      },
+      "flare_mouth_and_face": {
+        "takes": 30,
+        "edits": 282,
+        "words": 432,
+        "exact": 0,
+        "empty": 0,
+        "processing_seconds": 47.622002162999706,
+        "wer": 0.6527777777777778
+      },
+      "flare_mouth": {
+        "takes": 30,
+        "edits": 290,
+        "words": 432,
+        "exact": 0,
+        "empty": 0,
+        "processing_seconds": 43.37997474495205,
+        "wer": 0.6712962962962963
+      }
+    }
+  },
+  "heard": {
+    "source": "https://huggingface.co/datasets/eschmechel/heard-lipread-pairs/tree/765c9c4a8831c32a9e0f099a587bd2705f616cc4",
+    "input": "Prepared mouth crops",
+    "results": {
+      "auto_avsr": {
+        "takes": 12,
+        "edits": 30,
+        "words": 78,
+        "exact": 1,
+        "empty": 0,
+        "wer": 0.38461538461538464
+      },
+      "flare_mouth": {
+        "takes": 12,
+        "edits": 29,
+        "words": 78,
+        "exact": 1,
+        "empty": 0,
+        "wer": 0.3717948717948718
+      }
+    }
+  }
+}
