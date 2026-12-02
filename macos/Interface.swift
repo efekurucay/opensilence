@@ -7,13 +7,14 @@ final class SetupWindow {
     let model = NSButton(title: "", target: nil, action: nil)
     let camera = NSButton(title: "", target: nil, action: nil)
     let accessibility = NSButton(title: "", target: nil, action: nil)
+    let shortcut = NSPopUpButton()
     let hold = NSButton(checkboxWithTitle: "Hold right Command to dictate", target: nil, action: nil)
     let paste = NSButton(checkboxWithTitle: "Insert into the focused text field", target: nil, action: nil)
     let pasteCommands = NSButton(checkboxWithTitle: "Insert personal commands automatically", target: nil, action: nil)
     let log = NSButton(title: "Show Setup Log", target: nil, action: nil)
 
     init(controller: AppController) {
-        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 475),
+        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 510),
                           styleMask: [.titled, .closable, .miniaturizable], backing: .buffered,
                           defer: false)
         window.title = "OpenSilence"
@@ -22,9 +23,19 @@ final class SetupWindow {
 
         let title = NSTextField(labelWithString: "OpenSilence")
         title.font = .systemFont(ofSize: 31, weight: .semibold)
-        let shortcut = NSTextField(wrappingLabelWithString:
-            "Press ⌘⇧Space, silently mouth a phrase, then press it again. Wait for the recording indicator before starting.")
-        shortcut.textColor = .secondaryLabelColor
+        let instructions = NSTextField(wrappingLabelWithString:
+            "Press the recording shortcut to start and finish. Wait for the recording indicator before mouthing a phrase.")
+        instructions.textColor = .secondaryLabelColor
+        let shortcutLabel = NSTextField(labelWithString: "Recording shortcut")
+        shortcut.setAccessibilityLabel("Recording shortcut")
+        let shortcuts = NSStackView(views: [shortcutLabel, shortcut])
+        shortcuts.spacing = 10
+        for choice in DictationShortcut.allCases {
+            shortcut.addItem(withTitle: choice.title)
+            shortcut.lastItem?.tag = choice.rawValue
+        }
+        shortcut.target = controller
+        shortcut.action = #selector(AppController.changeShortcut(_:))
         let privacy = NSTextField(wrappingLabelWithString:
             "The camera runs during a take. Recognition stays on this Mac. Free dictation is experimental and uses an English research model.")
         privacy.font = .systemFont(ofSize: 12)
@@ -40,13 +51,13 @@ final class SetupWindow {
         let setup = NSStackView(views: [model, log])
         setup.orientation = .horizontal
         setup.spacing = 10
-        let stack = NSStackView(views: [title, shortcut, headline, detail, setup, permissions, paste,
-                                        pasteCommands, hold, privacy])
+        let stack = NSStackView(views: [title, instructions, headline, detail, setup, permissions, paste,
+                                        pasteCommands, shortcuts, hold, privacy])
         stack.orientation = .vertical
         stack.alignment = .leading
         stack.spacing = 12
         stack.edgeInsets = NSEdgeInsets(top: 24, left: 25, bottom: 24, right: 25)
-        stack.setCustomSpacing(20, after: shortcut)
+        stack.setCustomSpacing(20, after: instructions)
         stack.setCustomSpacing(17, after: permissions)
         stack.setCustomSpacing(17, after: hold)
         let root = NSView()
@@ -57,7 +68,7 @@ final class SetupWindow {
             stack.trailingAnchor.constraint(equalTo: root.trailingAnchor),
             stack.topAnchor.constraint(equalTo: root.topAnchor),
             stack.bottomAnchor.constraint(lessThanOrEqualTo: root.bottomAnchor),
-            shortcut.widthAnchor.constraint(equalToConstant: 448),
+            instructions.widthAnchor.constraint(equalToConstant: 448),
             detail.widthAnchor.constraint(equalToConstant: 448),
             privacy.widthAnchor.constraint(equalToConstant: 448),
         ])

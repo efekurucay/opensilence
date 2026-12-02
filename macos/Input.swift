@@ -2,6 +2,25 @@ import AppKit
 import ApplicationServices
 import Carbon
 
+enum DictationShortcut: Int, CaseIterable {
+    case commandOptionShiftD = 1
+    case commandOptionShiftJ
+    case controlOptionShiftD
+
+    var title: String {
+        switch self {
+        case .commandOptionShiftD: return "⌘⌥⇧D"
+        case .commandOptionShiftJ: return "⌘⌥⇧J"
+        case .controlOptionShiftD: return "⌃⌥⇧D"
+        }
+    }
+
+    var keyCode: UInt32 { UInt32(self == .commandOptionShiftJ ? kVK_ANSI_J : kVK_ANSI_D) }
+    var modifiers: UInt32 {
+        UInt32(optionKey | shiftKey | (self == .controlOptionShiftD ? controlKey : cmdKey))
+    }
+}
+
 final class GlobalShortcut {
     var toggle: (() -> Void)?
     var beganHold: (() -> Bool)?
@@ -13,9 +32,23 @@ final class GlobalShortcut {
     private var pending: DispatchWorkItem?
     private var holding = false
     private var armed = false
+    private(set) var binding: DictationShortcut?
 
-    func register() -> Bool {
-        let id = EventHotKeyID(signature: 0x4F534C4E, id: 1)
+    func register(_ choice: DictationShortcut) -> Bool {
+        if binding == choice { return true }
+        if handler == nil && !installHandler() { return false }
+        let id = EventHotKeyID(signature: 0x4F534C4E, id: UInt32(choice.rawValue))
+        var next: EventHotKeyRef?
+        guard RegisterEventHotKey(choice.keyCode, choice.modifiers, id,
+                                  GetApplicationEventTarget(), UInt32(kEventHotKeyExclusive), &next) == noErr,
+              let next else { return false }
+        if let hotkey { UnregisterEventHotKey(hotkey) }
+        hotkey = next
+        binding = choice
+        return true
+    }
+
+    private func installHandler() -> Bool {
         var event = EventTypeSpec(eventClass: OSType(kEventClassKeyboard),
                                   eventKind: UInt32(kEventHotKeyPressed))
         let status = InstallEventHandler(GetApplicationEventTarget(), { _, event, context in
@@ -24,17 +57,16 @@ final class GlobalShortcut {
             let result = GetEventParameter(event, EventParamName(kEventParamDirectObject),
                                            EventParamType(typeEventHotKeyID), nil,
                                            MemoryLayout<EventHotKeyID>.size, nil, &pressed)
-            guard result == noErr, pressed.signature == 0x4F534C4E, pressed.id == 1 else {
+            let shortcut = Unmanaged<GlobalShortcut>.fromOpaque(context).takeUnretainedValue()
+            guard result == noErr, pressed.signature == 0x4F534C4E,
+                  Int(pressed.id) == shortcut.binding?.rawValue else {
                 return OSStatus(eventNotHandledErr)
             }
-            let shortcut = Unmanaged<GlobalShortcut>.fromOpaque(context).takeUnretainedValue()
             shortcut.cancelHold()
             shortcut.toggle?()
             return noErr
         }, 1, &event, Unmanaged.passUnretained(self).toOpaque(), &handler)
-        guard status == noErr else { return false }
-        return RegisterEventHotKey(UInt32(kVK_Space), UInt32(cmdKey | shiftKey), id,
-                                   GetApplicationEventTarget(), 0, &hotkey) == noErr
+        return status == noErr
     }
 
     func enableHold(_ enabled: Bool) -> Bool {

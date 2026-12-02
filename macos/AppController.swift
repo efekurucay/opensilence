@@ -27,7 +27,6 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private var phase: Phase = .setup
     private var detail = ""
-    private var registered = false
     private var active: Take?
     private var timeout: DispatchWorkItem?
     private var hideHUD: DispatchWorkItem?
@@ -67,7 +66,10 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             self.holdDown = false
             if self.active?.hold == true { self.finish(cancel: cancel) }
         }
-        registered = shortcut.register()
+        let preferred = DictationShortcut(rawValue: defaults.integer(forKey: "dictationShortcut"))
+        for choice in ([preferred].compactMap { $0 } + DictationShortcut.allCases) {
+            if shortcut.register(choice) { break }
+        }
         if defaults.bool(forKey: "holdToDictate") { _ = shortcut.enableHold(true) }
         camera.onFirstFrame = { [weak self] id in self?.cameraStarted(id) }
         camera.onFailure = { [weak self] id, message in self?.cameraFailed(id, message: message) }
@@ -126,15 +128,16 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             line.isEnabled = false
             menu.addItem(line)
         }
-        if !registered {
-            let line = NSMenuItem(title: "⌘⇧Space is unavailable. Use this menu to record.", action: nil, keyEquivalent: "")
+        if shortcut.binding == nil {
+            let line = NSMenuItem(title: "Shortcut unavailable. Use this menu to record.", action: nil, keyEquivalent: "")
             line.isEnabled = false
             menu.addItem(line)
         }
         menu.addItem(.separator())
         if phase == .ready {
             let action = trainingLabel.map { "Record example for “\($0)”" } ?? "Start silent recording"
-            item(action, #selector(toggle))
+            let key = shortcut.binding.map { " (\($0.title))" } ?? ""
+            item(action + key, #selector(toggle))
         } else if phase == .starting || phase == .recording {
             item("Finish recording", #selector(toggle))
             item("Cancel recording", #selector(cancelRecording))
@@ -162,6 +165,11 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         item("Quit OpenSilence", #selector(quit)).keyEquivalent = "q"
 
         if setup.window.isVisible {
+            if let choice = shortcut.binding {
+                setup.shortcut.selectItem(withTag: choice.rawValue)
+            } else {
+                setup.shortcut.select(nil)
+            }
             setup.headline.stringValue = headline
             setup.detail.stringValue = detail.isEmpty
                 ? (installed ? "The model is stored locally." : "First setup downloads about 1.5 GB. Keep OpenSilence open while it installs.")
@@ -264,6 +272,17 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let enabled = sender.state == .on
         defaults.set(enabled, forKey: "holdToDictate")
         if !shortcut.enableHold(enabled) { requestAccessibility() }
+    }
+
+    @objc func changeShortcut(_ sender: NSPopUpButton) {
+        guard let choice = DictationShortcut(rawValue: sender.selectedTag()) else { return }
+        if shortcut.register(choice) {
+            defaults.set(choice.rawValue, forKey: "dictationShortcut")
+            render()
+        } else {
+            render()
+            setup.detail.stringValue = "\(choice.title) is unavailable. Choose a different shortcut."
+        }
     }
 
     @objc func changePaste(_ sender: NSButton) {
@@ -536,7 +555,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
         alert.messageText = "Teach a personal command"
-        alert.informativeText = "Enter the exact text you want inserted. After saving, use ⌘⇧Space to silently mouth the phrase and again to finish. Record several examples for at least two distinct commands."
+        alert.informativeText = "Enter the exact text you want inserted. Use your recording shortcut or the OpenSilence menu to start and finish. Record several examples for at least two distinct commands."
         alert.addButton(withTitle: "Continue")
         alert.addButton(withTitle: "Cancel")
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 315, height: 26))
