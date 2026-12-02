@@ -109,8 +109,9 @@ Once two distinct phrases are taught, select **Practice Personal Commands…**.
 Start and stop each take using the recording shortcut. Wait for the overlay to
 show the instruction. The round uses two takes per phrase for up to four
 taught phrases, one still-mouth control, and two untaught phrases of your
-choice. Choose **Last Practice Results…** for separate counts. The round
-keeps results in memory and does not train on the practice takes.
+choice. The overlay displays capture issues such as lost face tracking when
+they happen. Choose **Last Practice Results…** for scores and capture issue
+counts. The round keeps results in memory and does not train on practice takes.
 
 The [capture checks](results/capture-quality.json) use 60 genuinely silent,
 full-face takes from one SoniSpeech participant. All 60 passed after a

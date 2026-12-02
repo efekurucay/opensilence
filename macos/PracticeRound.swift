@@ -31,6 +31,7 @@ struct PracticeRound {
     private(set) var controlsRejected = 0
     private(set) var unregisteredAccepted = 0
     private(set) var unregisteredRejected = 0
+    private var captureIssues: [String: Int] = [:]
     private let phraseCount: Int
 
     init(labels: [String]) {
@@ -44,21 +45,25 @@ struct PracticeRound {
 
     var summary: String {
         let still = falseAccepts > 0 ? "accepted" : controlsRejected > 0 ? "rejected" : "unusable"
-        return [
+        var lines = [
             "Taught phrases: \(correct)/\(phraseCount) correct, \(wrong) wrong, \(missed) missed",
             "Still-mouth control: \(still)",
             "Untaught phrases: \(unregisteredAccepted) accepted, \(unregisteredRejected) rejected",
             "Unusable takes: \(unusable)",
-        ].joined(separator: "\n")
+        ]
+        for (issue, count) in captureIssues.sorted(by: { $0.key < $1.key }) {
+            lines.append("\(issue) · \(count)")
+        }
+        return lines.joined(separator: "\n")
     }
 
-    mutating func record(_ outcome: Outcome) -> String {
+    mutating func record(_ outcome: Outcome, hint: String? = nil) -> String {
         guard let prompt else { return "Practice complete" }
         completed += 1
         switch (prompt, outcome) {
         case (_, .unusable):
             unusable += 1
-            return "Take unusable"
+            return captureFeedback(hint, fallback: "Take unusable")
         case (.still, .recognized):
             falseAccepts += 1
             return "Still control accepted"
@@ -79,7 +84,13 @@ struct PracticeRound {
             return "Wrong command"
         case (.phrase, .rejected):
             missed += 1
-            return "No command recognized"
+            return captureFeedback(hint, fallback: "No command recognized")
         }
+    }
+
+    private mutating func captureFeedback(_ hint: String?, fallback: String) -> String {
+        guard let hint else { return fallback }
+        captureIssues[hint, default: 0] += 1
+        return hint
     }
 }

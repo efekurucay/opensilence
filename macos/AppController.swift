@@ -545,7 +545,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let text = response.text ?? ""
             let outcome: PracticeRound.Outcome = response.event == .error ? .unusable
                 : text.isEmpty ? .rejected : .recognized(text)
-            gradePractice(outcome)
+            gradePractice(outcome, hint: response.hint)
             return
         }
         if response.event == .error {
@@ -644,9 +644,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if phase == .ready { update(.ready, "Practice ended · \(round.completed) takes") }
     }
 
-    private func gradePractice(_ outcome: PracticeRound.Outcome) {
+    private func gradePractice(_ outcome: PracticeRound.Outcome, hint: String?) {
         guard var round = practice else { update(.ready); dismissHUD(); return }
-        let feedback = round.record(outcome)
+        let feedback = round.record(outcome, hint: hint)
         if let next = round.prompt {
             practice = round
             update(.ready, "\(feedback) · Next \(round.progress): \(next.instruction)")
@@ -655,7 +655,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             practice = nil
             practiceReport = round.summary
             update(.ready, "Practice complete. Choose Last Practice Results.")
-            flash("Practice finished · See menu", "checkmark", duration: 3)
+            flash("\(feedback) · Practice finished", "checkmark", duration: 3)
         }
     }
 
