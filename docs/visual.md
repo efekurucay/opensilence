@@ -257,7 +257,7 @@ The clips show vocalized speech and speaker identities were not used to partitio
 runs/visual/.venv/bin/python -m scripts.benchmark_turkish_commands
 ```
 
-An exploratory comparison used 31 further held-out clips covering four Turkish
+An exploratory comparison used 31 held-out clips covering four Turkish
 phrases. The command template matcher found 26 correct labels from 31 attempts
 with two unusable clips. The published Oxford MultiVSR checkpoint, prompted
 with its Turkish language token, obtained usable video for 23 attempts and
