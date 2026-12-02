@@ -1,0 +1,44 @@
+{
+  "dataset": "SoniSpeech",
+  "input": "video-only",
+  "participants": 1,
+  "development_session": "001",
+  "held_out_sessions": [
+    "009",
+    "018"
+  ],
+  "controls": "Fixed-pose video generated from one source frame with affine and lighting jitter.",
+  "control_decoder_beam": 6,
+  "sessions": {
+    "001": {
+      "threshold": 0.08,
+      "spoken_silently": 20,
+      "spoken_silently_accepted": 20,
+      "minimum_speech_aperture_span": 0.19119133153076223,
+      "synthetic_still_controls": 20,
+      "synthetic_still_controls_rejected": 20,
+      "maximum_still_aperture_span": 0.07503627119882895,
+      "synthetic_controls_with_text_without_gate": 20
+    },
+    "009": {
+      "threshold": 0.08,
+      "spoken_silently": 20,
+      "spoken_silently_accepted": 20,
+      "minimum_speech_aperture_span": 0.1435435375923665,
+      "synthetic_still_controls": 20,
+      "synthetic_still_controls_rejected": 20,
+      "maximum_still_aperture_span": 0.04150376136522668,
+      "synthetic_controls_with_text_without_gate": 20
+    },
+    "018": {
+      "threshold": 0.08,
+      "spoken_silently": 20,
+      "spoken_silently_accepted": 20,
+      "minimum_speech_aperture_span": 0.19623287969932315,
+      "synthetic_still_controls": 20,
+      "synthetic_still_controls_rejected": 20,
+      "maximum_still_aperture_span": 0.03875746267939525,
+      "synthetic_controls_with_text_without_gate": 20
+    }
+  }
+}

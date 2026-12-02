@@ -10,6 +10,8 @@ import textwrap
 import time
 from pathlib import Path
 
+import numpy as np
+
 
 class InsufficientVideo(ValueError):
     """A take is too short or its face cannot be tracked."""
@@ -20,6 +22,7 @@ class VisualTake:
         self.visual = visual
         self.detector = visual.tracker()
         self.timestamps, self.grays, self.anchors = [], [], []
+        self._mouth_openings = []
 
     def __enter__(self):
         return self
@@ -33,6 +36,16 @@ class VisualTake:
         self.timestamps.append(elapsed)
         self.grays.append(self.visual.cv.cvtColor(frame, self.visual.cv.COLOR_BGR2GRAY))
         self.anchors.append(detected.anchors if detected is not None else None)
+        if detected is not None:
+            opening = detected.mouth_open
+            if math.isfinite(opening):
+                self._mouth_openings.append(opening)
+
+    def lip_aperture_span(self):
+        if len(self._mouth_openings) < 6:
+            return 0.0
+        low, high = np.percentile(self._mouth_openings, [10, 90])
+        return float(high - low)
 
     def duration(self):
         return self.timestamps[-1] - self.timestamps[0] if self.timestamps else 0

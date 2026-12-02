@@ -1,0 +1,130 @@
+import AppKit
+
+final class SetupWindow {
+    let window: NSWindow
+    let headline = NSTextField(labelWithString: "")
+    let detail = NSTextField(wrappingLabelWithString: "")
+    let model = NSButton(title: "", target: nil, action: nil)
+    let camera = NSButton(title: "", target: nil, action: nil)
+    let accessibility = NSButton(title: "", target: nil, action: nil)
+    let hold = NSButton(checkboxWithTitle: "Hold right Command to dictate", target: nil, action: nil)
+    let paste = NSButton(checkboxWithTitle: "Insert into the focused text field", target: nil, action: nil)
+    let pasteCommands = NSButton(checkboxWithTitle: "Insert personal commands automatically", target: nil, action: nil)
+    let log = NSButton(title: "Show Setup Log", target: nil, action: nil)
+
+    init(controller: AppController) {
+        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 475),
+                          styleMask: [.titled, .closable, .miniaturizable], backing: .buffered,
+                          defer: false)
+        window.title = "OpenSilence"
+        window.isReleasedWhenClosed = false
+        window.center()
+
+        let title = NSTextField(labelWithString: "OpenSilence")
+        title.font = .systemFont(ofSize: 31, weight: .semibold)
+        let shortcut = NSTextField(wrappingLabelWithString:
+            "Press ⌘⇧Space, silently mouth a phrase, then press it again. Wait for the recording indicator before starting.")
+        shortcut.textColor = .secondaryLabelColor
+        let privacy = NSTextField(wrappingLabelWithString:
+            "The camera runs during a take. Recognition stays on this Mac. Free dictation is experimental and uses an English research model.")
+        privacy.font = .systemFont(ofSize: 12)
+        privacy.textColor = .secondaryLabelColor
+        headline.font = .systemFont(ofSize: 14, weight: .semibold)
+        detail.font = .systemFont(ofSize: 12)
+        detail.textColor = .secondaryLabelColor
+        detail.maximumNumberOfLines = 3
+
+        let permissions = NSStackView(views: [camera, accessibility])
+        permissions.orientation = .horizontal
+        permissions.spacing = 10
+        let setup = NSStackView(views: [model, log])
+        setup.orientation = .horizontal
+        setup.spacing = 10
+        let stack = NSStackView(views: [title, shortcut, headline, detail, setup, permissions, paste,
+                                        pasteCommands, hold, privacy])
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 12
+        stack.edgeInsets = NSEdgeInsets(top: 24, left: 25, bottom: 24, right: 25)
+        stack.setCustomSpacing(20, after: shortcut)
+        stack.setCustomSpacing(17, after: permissions)
+        stack.setCustomSpacing(17, after: hold)
+        let root = NSView()
+        root.addSubview(stack)
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            stack.leadingAnchor.constraint(equalTo: root.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: root.trailingAnchor),
+            stack.topAnchor.constraint(equalTo: root.topAnchor),
+            stack.bottomAnchor.constraint(lessThanOrEqualTo: root.bottomAnchor),
+            shortcut.widthAnchor.constraint(equalToConstant: 448),
+            detail.widthAnchor.constraint(equalToConstant: 448),
+            privacy.widthAnchor.constraint(equalToConstant: 448),
+        ])
+        window.contentView = root
+
+        bind(model, controller, #selector(AppController.installOrStart))
+        bind(camera, controller, #selector(AppController.requestCamera))
+        bind(accessibility, controller, #selector(AppController.requestAccessibility))
+        bind(hold, controller, #selector(AppController.changeHold(_:)))
+        bind(paste, controller, #selector(AppController.changePaste(_:)))
+        bind(pasteCommands, controller, #selector(AppController.changePasteCommands(_:)))
+        bind(log, controller, #selector(AppController.showLog))
+        model.keyEquivalent = "\r"
+    }
+
+    private func bind(_ button: NSButton, _ controller: AppController, _ action: Selector) {
+        button.target = controller
+        button.action = action
+    }
+}
+
+final class CaptureStatus {
+    private let panel: NSPanel
+    private let title = NSTextField(labelWithString: "")
+    private let signal = NSImageView()
+
+    init() {
+        panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 290, height: 46),
+                        styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.hasShadow = true
+        panel.level = .floating
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
+        panel.ignoresMouseEvents = true
+        let material = NSVisualEffectView()
+        material.material = .hudWindow
+        material.state = .active
+        material.wantsLayer = true
+        material.layer?.cornerRadius = 14
+        material.layer?.masksToBounds = true
+        let stack = NSStackView(views: [signal, title])
+        stack.spacing = 9
+        stack.alignment = .centerY
+        title.font = .systemFont(ofSize: 13, weight: .semibold)
+        signal.imageScaling = .scaleProportionallyDown
+        material.addSubview(stack)
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            stack.centerXAnchor.constraint(equalTo: material.centerXAnchor),
+            stack.centerYAnchor.constraint(equalTo: material.centerYAnchor),
+            signal.widthAnchor.constraint(equalToConstant: 15),
+            signal.heightAnchor.constraint(equalToConstant: 15),
+        ])
+        panel.contentView = material
+    }
+
+    func show(_ message: String, symbol: String, color: NSColor = .labelColor) {
+        title.stringValue = message
+        signal.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
+        signal.contentTintColor = color
+        if let screen = NSScreen.screens.first(where: { $0.frame.contains(NSEvent.mouseLocation) }) ?? NSScreen.main {
+            let visible = screen.visibleFrame
+            panel.setFrameOrigin(NSPoint(x: visible.midX - panel.frame.width / 2, y: visible.minY + 60))
+        }
+        panel.orderFrontRegardless()
+    }
+
+    func hide() { panel.orderOut(nil) }
+}

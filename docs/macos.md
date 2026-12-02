@@ -1,0 +1,86 @@
+# OpenSilence for Mac
+
+[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.0/OpenSilence.dmg) · Apple silicon · macOS 14 or later
+
+OpenSilence is a menu bar app for camera-based silent speech. It runs recognition on
+your Mac and can insert the result into the focused text field. The free dictation
+model is English and experimental.
+
+## Install and dictate
+
+1. Open the DMG and drag **OpenSilence** to Applications. Open the app from Applications.
+2. Click **Download Model** in Settings. The first setup downloads the upstream vision
+   models and the local runtime. Allow about 1.5 GB of download and 3 GB of disk space.
+3. Click **Allow Camera**. Enable **Accessibility** for OpenSilence if you want automatic
+   insertion or the optional hold shortcut.
+4. Focus a text editor. Press **⌘⇧Space**, wait for **Mouth your phrase**, silently form
+   the words facing the camera, then press **⌘⇧Space** again. The app ends a take after
+   ten seconds.
+5. To use a single modifier, turn on **Hold right Command to dictate** in Settings.
+   Hold the right Command key, wait for the recording indicator, mouth your phrase
+   and release. A key combination in progress cancels the hold capture.
+
+The preview is ad hoc signed. If macOS blocks a downloaded copy, follow Apple's
+[Open Anyway instructions](https://support.apple.com/en-us/102445) for OpenSilence
+after attempting to open it.
+
+OpenSilence checks the original app, focused accessibility element and selection
+before inserting. Secure fields are excluded. When insertion is off or unavailable,
+choose **Copy Last Result** from the menu. The current result stays in memory.
+If the app uses the clipboard to paste, it restores the previous contents when
+another process has not updated the clipboard in the meantime.
+
+Keep your face in frame in even light and keep your lips visible. The app rejects
+open dictation takes with insufficient visible lip movement. This was tested on
+40 silent utterances and 40 fixed-mouth controls made from silent clips of one
+participant. Live webcam behavior and different users need separate measurement.
+See the [motion results](results/macos-dictation-motion.json) and [camera benchmarks](visual.md).
+
+## Teach a personal command
+
+1. Choose **Teach a Command…** from the menu. Enter exactly what the Mac should insert,
+   such as `müziği aç`.
+2. Start a take and silently mouth that phrase. Finish the take to save a visual example.
+   Record several takes with small variations in lighting, position and pace.
+3. Repeat for another distinct command. Select **Personal Commands** when you have
+   at least two commands, then record as usual. Each successful take returns the
+   text label of the closest learned example.
+
+Personal Commands can use Turkish labels and labels in other languages. The app
+stores the label and visual embedding in the local Commands folder. It does
+not save the raw camera frames or access a microphone.
+Command results start in copy mode. After testing with a fresh set of takes,
+you can turn on **Insert personal commands automatically** in Settings.
+
+## Build and verify
+
+Use an Apple-silicon Mac with the Apple developer tools installed:
+
+```sh
+bash scripts/build-macos.sh
+```
+
+The DMG is written to `dist/macos/OpenSilence.dmg`. The DMG contains the native app,
+Python worker, pinned Lipflow source and the runtime installer. It fetches the
+model weights by checksum at first setup. The [model and dataset terms](visual.md#sources-and-rights)
+apply to those external weights. For a configured Developer ID distribution build,
+set `OPENSILENCE_SIGN_IDENTITY` to the signing identity and notarize the output.
+
+The native code is split into the camera session, worker pipe, keyboard and
+Accessibility integration, and app interface. The Python worker reuses the
+visual recognizer and personal command code. Audio and network transport are
+outside the frame pipe.
+
+To exercise the native frame pipe with a recorded clip and an existing runtime:
+
+```sh
+xcrun swiftc -swift-version 5 -target arm64-apple-macos14.0 \
+  macos/Engine.swift macos/tests/EngineSmoke.swift -o /tmp/opensilence-engine-smoke
+/tmp/opensilence-engine-smoke "$HOME/Library/Application Support/OpenSilence/Runtime" \
+  /Applications/OpenSilence.app/Contents/Resources /path/to/clip.mp4 0 4
+```
+
+The app keeps its setup log, runtime and command examples under
+`~/Library/Application Support/OpenSilence`. Open **Show Setup Log** in Settings
+if installation or the worker stops unexpectedly. **Repair Runtime** reinstalls
+Python and the model dependencies while keeping your command examples.

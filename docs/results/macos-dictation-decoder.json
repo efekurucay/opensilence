@@ -1,0 +1,509 @@
+{
+  "dataset": "SoniSpeech",
+  "input": "video-only",
+  "participants": 1,
+  "development_session": "001",
+  "held_out_sessions": [
+    "009",
+    "018"
+  ],
+  "timing": "Median decoder time after visual features are available.",
+  "sessions": {
+    "001": [
+      {
+        "config": {
+          "beam": 12,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 167,
+        "reference_words": 269,
+        "wer": 0.620817843866171,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.4932835414947476
+      },
+      {
+        "config": {
+          "beam": 4,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 168,
+        "reference_words": 269,
+        "wer": 0.6245353159851301,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.40463095850282116
+      },
+      {
+        "config": {
+          "beam": 6,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 166,
+        "reference_words": 269,
+        "wer": 0.6171003717472119,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.44909335400006967
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 166,
+        "reference_words": 269,
+        "wer": 0.6171003717472119,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.3629109579997021
+      },
+      {
+        "config": {
+          "beam": 16,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 167,
+        "reference_words": 269,
+        "wer": 0.620817843866171,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.4642842289977125
+      },
+      {
+        "config": {
+          "beam": 24,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 166,
+        "reference_words": 269,
+        "wer": 0.6171003717472119,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.5847363539942307
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0,
+          "length_bonus": 0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 167,
+        "reference_words": 269,
+        "wer": 0.620817843866171,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.3630549370063818
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0,
+          "length_bonus": 0.5,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 182,
+        "reference_words": 269,
+        "wer": 0.6765799256505576,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.3644738749935641
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0,
+          "length_bonus": 1,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 206,
+        "reference_words": 269,
+        "wer": 0.7657992565055762,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.37284495850326493
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.5,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 167,
+        "reference_words": 269,
+        "wer": 0.620817843866171,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.3648894790021586
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.1,
+          "length_bonus": 1,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 181,
+        "reference_words": 269,
+        "wer": 0.6728624535315985,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.36373222900147084
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.3,
+          "length_bonus": 0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 169,
+        "reference_words": 269,
+        "wer": 0.6282527881040892,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.3233840005050297
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.3,
+          "length_bonus": 0.5,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 166,
+        "reference_words": 269,
+        "wer": 0.6171003717472119,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.3533149590002722
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.3,
+          "length_bonus": 1,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 166,
+        "reference_words": 269,
+        "wer": 0.6171003717472119,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.35910791649803286
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.5,
+          "length_bonus": 0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 177,
+        "reference_words": 269,
+        "wer": 0.6579925650557621,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.4542155829985859
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.5,
+          "length_bonus": 0.5,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 177,
+        "reference_words": 269,
+        "wer": 0.6579925650557621,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.5057146454928443
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.5,
+          "length_bonus": 1,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 178,
+        "reference_words": 269,
+        "wer": 0.6617100371747212,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.4979225415008841
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.7,
+          "length_bonus": 0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 190,
+        "reference_words": 269,
+        "wer": 0.7063197026022305,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.38196762499865144
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.7,
+          "length_bonus": 0.5,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 188,
+        "reference_words": 269,
+        "wer": 0.6988847583643123,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.4721511664974969
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.7,
+          "length_bonus": 1,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 187,
+        "reference_words": 269,
+        "wer": 0.6951672862453532,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.42903893750190036
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.3,
+          "length_bonus": 0,
+          "pre_beam_ratio": 4
+        },
+        "word_edits": 169,
+        "reference_words": 269,
+        "wer": 0.6282527881040892,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.3971177080020425
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.1,
+          "length_bonus": 0,
+          "pre_beam_ratio": 4
+        },
+        "word_edits": 166,
+        "reference_words": 269,
+        "wer": 0.6171003717472119,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.2952195834950544
+      },
+      {
+        "config": {
+          "beam": 4,
+          "ctc_weight": 0.1,
+          "length_bonus": 0,
+          "pre_beam_ratio": 4
+        },
+        "word_edits": 168,
+        "reference_words": 269,
+        "wer": 0.6245353159851301,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.24547299999539973
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.3,
+          "length_bonus": 0,
+          "pre_beam_ratio": 10
+        },
+        "word_edits": 169,
+        "reference_words": 269,
+        "wer": 0.6282527881040892,
+        "exact": 1,
+        "clips": 20,
+        "median_decode_seconds": 0.3187813330005156
+      },
+      {
+        "config": {
+          "beam": null,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 193,
+        "reference_words": 269,
+        "wer": 0.7174721189591078,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.0012469169960240833
+      }
+    ],
+    "009": [
+      {
+        "config": {
+          "beam": 12,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 181,
+        "reference_words": 250,
+        "wer": 0.724,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.30153772899939213
+      },
+      {
+        "config": {
+          "beam": 6,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 182,
+        "reference_words": 250,
+        "wer": 0.728,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.2527465624953038
+      },
+      {
+        "config": {
+          "beam": 4,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 181,
+        "reference_words": 250,
+        "wer": 0.724,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.20451989600405795
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.3,
+          "length_bonus": 0.5,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 186,
+        "reference_words": 250,
+        "wer": 0.744,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.256065708497772
+      },
+      {
+        "config": {
+          "beam": null,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 186,
+        "reference_words": 250,
+        "wer": 0.744,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.0010608330048853531
+      }
+    ],
+    "018": [
+      {
+        "config": {
+          "beam": 12,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 150,
+        "reference_words": 239,
+        "wer": 0.6276150627615062,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.2866533959895605
+      },
+      {
+        "config": {
+          "beam": 6,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 155,
+        "reference_words": 239,
+        "wer": 0.6485355648535565,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.23813481249817414
+      },
+      {
+        "config": {
+          "beam": 4,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 159,
+        "reference_words": 239,
+        "wer": 0.6652719665271967,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.21736191650416004
+      },
+      {
+        "config": {
+          "beam": 8,
+          "ctc_weight": 0.3,
+          "length_bonus": 0.5,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 157,
+        "reference_words": 239,
+        "wer": 0.6569037656903766,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.26234166699578054
+      },
+      {
+        "config": {
+          "beam": null,
+          "ctc_weight": 0.1,
+          "length_bonus": 0.0,
+          "pre_beam_ratio": 1.5
+        },
+        "word_edits": 161,
+        "reference_words": 239,
+        "wer": 0.6736401673640168,
+        "exact": 0,
+        "clips": 20,
+        "median_decode_seconds": 0.0011718124951585196
+      }
+    ]
+  }
+}
