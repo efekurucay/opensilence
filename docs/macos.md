@@ -62,6 +62,7 @@ entry points. The external comparison also accepts `--ctc-head` with a head
 exported by the [CTC training recipe](visual.md#silent-video-adaptation).
 
 ```sh
+uv pip install --python runs/visual/.venv/bin/python 'sentencepiece==0.2.3'
 runs/visual/.venv/bin/python -m scripts.benchmark_macos_dictation calibration
 runs/visual/.venv/bin/python -m scripts.benchmark_macos_dictation oracle
 runs/visual/.venv/bin/python -m scripts.benchmark_external_dictation --encoder-device mps
