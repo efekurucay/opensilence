@@ -25,6 +25,16 @@ OpenSilence uses independent code and a public data format. The first experiment
 
 For the hardware available to OpenSilence, collect the same silent takes from the camera and headset, including quiet rest, head turns and headset refitting. Compare the two inputs independently and together on held-out takes. See [the synchronization and evaluation procedure](fusion.md#headphone-motion-on-macos).
 
+## Community implementations
+
+| Project | What its source implements | Evaluation evidence |
+| --- | --- | --- |
+| [Oliver Hull's Silent Dictation](https://github.com/oliverbhull/silent-dictation) | AirPods motion templates learned from paired audible and silent takes, with explicit rest and head-motion controls. | Its evaluation compares both motion-only template models against identical fresh silent takes and controls from the user. |
+| [Subvox](https://github.com/joeblau/subvox) | Core Motion, bounded DTW, acceleration, rotation and attitude channel selection. | Leave-one-out command retrieval and a label-permutation baseline. |
+| [SilentLink](https://github.com/kohqingjia/silentlink) | Gap-aware processing and a session and day holdout for AirPods recordings. Separate camera practice uses an Auto-AVSR backend. | The source describes the split and recording protocol. It reports no measured headphone recognition performance. |
+| [Hushkey](https://github.com/amirrsyed/hushkey) | Auto-AVSR with trainable LoRA and a kinematic branch that uses visible lip, jaw and throat movement. | The training guide includes an ablation for the kinematic input. The released architecture initializes the branch's contribution at zero. |
+| [Mindreader](https://github.com/cambaughn/mindreader/blob/main/docs/report.md) and [Ke Wang's Silent Dictation engine](https://github.com/KeWang0622/silent-dictation) | FLARE uses aligned mouth and whole-face streams, with a personal fine-tuning path. | Mindreader reports 36.3% word error rate and six exact results on 28 held-out silent sentences after training on 113 silent takes from the same person. The FLARE checkpoint has its own non-commercial terms. |
+
 ## Road to continuous RF dictation
 
 First show that a wearable fixture captures repeatable changes for silent articulation. Then measure predefined command recognition with no-motion and nuisance controls, keeping users and sessions separate as appropriate. Only then use a richer sentence corpus to compare CTC and other decoders under disjoint speakers and text. Compare sensor-only results against any language model or personalization before attributing gains to sensing. See [validation](validation.md).

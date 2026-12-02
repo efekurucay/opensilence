@@ -63,6 +63,13 @@ runs/visual/.venv/bin/python -m opensilence.fusion_capture capture runs/fusion/t
 
 The microphone activation and acoustic emission for a paired take start after pressing **Space** in the preview. For inference a low-quality acoustic channel can be omitted with `--allow-camera-only`. A model for the camera features is still required. If the built-in audio route cannot pass the bench check, two existing cameras provide a second way to prepare paired inputs. Record the same take from the front and a second angle with both lips visible. Use a clear shared visual start cue so you can select the start time for each video.
 
+A wired or USB microphone is a candidate if its input path passes the same
+carrier test. Bluetooth headphone playback and two-way microphone use can
+select different audio profiles. Test the actual input and output together,
+since a nominal sample rate cannot establish that the 18–21 kHz carriers
+survive the route. Core Motion uses the headset's separate motion stream.
+[Apple's Bluetooth audio guidance](https://support.apple.com/en-us/102217)
+
 `tone-check` compares individual steady tones against adjacent frequency bins and quiet times.
 A useful control is to repeat it at system mute. Detected carriers confirm coupling through
 the audio route. They can include a strong direct speaker-to-microphone path. The key comparison
