@@ -47,7 +47,7 @@ def pixels(payload):
 
 
 def run(source, emit, visual, commands):
-    take = current = mode = label = None
+    take = current = mode = label = command_matcher = None
     try:
         for kind, content in packets(source):
             if kind == b"F":
@@ -65,6 +65,7 @@ def run(source, emit, visual, commands):
                     raise ValueError("take already active")
                 current, mode = message["id"], message["mode"]
                 label = message.get("label", "").strip()
+                command_matcher = message.get("command_matcher", "shift")
                 if mode not in {"dictation", "commands", "enroll"} or (mode == "enroll" and not label):
                     raise ValueError("invalid recording mode")
                 take = visual.take().__enter__()
@@ -86,7 +87,7 @@ def run(source, emit, visual, commands):
                             save_example(commands, label, features)
                             result = {"label": label, "saved": True, **metadata}
                         else:
-                            model = PersonalCommands.load(commands)
+                            model = PersonalCommands.load(commands, matcher=command_matcher)
                             result = {**model.predict(features), **metadata}
                     emit({"event": "result", "id": current, "mode": mode, **result})
                 except (OSError, ValueError, KeyError) as exc:

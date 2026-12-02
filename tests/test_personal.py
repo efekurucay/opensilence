@@ -6,7 +6,8 @@ from pathlib import Path
 import numpy as np
 
 from opensilence.personal import (
-    STEPS, PersonalCommands, calibrate_examples, predict_views, save_example, trajectory,
+    STEPS, PersonalCommands, banded_trajectory_distances, calibrate_examples, predict_views, save_example,
+    trajectory,
 )
 from opensilence.visual import InsufficientVideo
 
@@ -91,3 +92,15 @@ class PersonalCommandsTest(unittest.TestCase):
         model = PersonalCommands([("right", pattern), ("other", off_target)])
         self.assertEqual(model.predict(query)["text"], "right")
         np.testing.assert_array_equal(model.distances(query, tolerance=0), [1, 1])
+
+    def test_elastic_matching_stays_within_band_and_handles_local_tempo(self):
+        template = np.eye(STEPS, dtype=np.float32)
+        other = np.roll(template, 10, axis=1)
+        indices = np.clip(np.rint(np.linspace(0, 1, STEPS) ** 1.5 * (STEPS - 1)).astype(int), 0, STEPS - 1)
+        query = template[indices]
+        scores = banded_trajectory_distances(np.stack([template, other]), query, 7)
+        self.assertLess(scores[0], scores[1])
+        self.assertLess(scores[0], 1 - (template * query).sum(axis=1).mean())
+        model = PersonalCommands([("right", template), ("other", other)], matcher="dtw")
+        self.assertEqual(model.predict(query)["text"], "right")
+        np.testing.assert_allclose(banded_trajectory_distances(np.stack([template]), template, 0), [0])

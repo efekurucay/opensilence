@@ -16,6 +16,8 @@ from .visual import InsufficientVideo, VisualReader, camera_loop, file_frames
 
 STEPS = 32
 TIMING_TOLERANCE = 4
+DTW_BAND = 7
+MATCHERS = ("shift", "dtw")
 
 
 def trajectory(embedding):
@@ -47,7 +49,10 @@ def load_examples(folder, field="trajectory"):
 
 
 class PersonalCommands:
-    def __init__(self, samples):
+    def __init__(self, samples, matcher="shift"):
+        if matcher not in MATCHERS:
+            raise ValueError("unknown command matcher")
+        self.matcher = matcher
         samples = sorted(samples, key=lambda sample: sample[0])
         self.labels, self.starts = np.unique([label for label, _ in samples], return_index=True)
         if len(self.labels) < 2:
@@ -60,12 +65,15 @@ class PersonalCommands:
         self.templates = np.stack(features)
 
     @classmethod
-    def load(cls, folder, field="trajectory"):
-        return cls(load_examples(folder, field))
+    def load(cls, folder, field="trajectory", matcher="shift"):
+        return cls(load_examples(folder, field), matcher)
 
     def distances(self, sample, tolerance=TIMING_TOLERANCE):
         if sample.shape != self.templates.shape[1:] or not np.isfinite(sample).all():
             raise ValueError("sample must match the example feature shape and be finite")
+        if self.matcher == "dtw":
+            distances = banded_trajectory_distances(self.templates, sample, DTW_BAND)
+            return np.minimum.reduceat(distances, self.starts)
         similarities = []
         # Compare only overlapping frames so a late start does not repeat a boundary frame.
         for shift in range(-tolerance, tolerance + 1):
@@ -86,6 +94,21 @@ class PersonalCommands:
         accepted = margin > minimum_margin and distance <= maximum_distance
         return {"text": candidate if accepted else "", "candidate": candidate,
                 "accepted": accepted, "margin": margin, "distance": distance}
+
+
+def banded_trajectory_distances(templates, query, band):
+    """Minimize accumulated cosine cost with bounded local tempo changes."""
+    steps = len(query)
+    costs = np.clip(1 - templates @ query.T, 0, 2).transpose(1, 2, 0)
+    path = np.full((steps + 1, steps + 1, len(templates)), np.inf, dtype=costs.dtype)
+    path[0, 0] = 0
+    for i in range(1, steps + 1):
+        for j in range(max(1, i - band), min(steps, i + band) + 1):
+            cost = costs[i - 1, j - 1]
+            # A diagonal consumes two frames, so all full paths have the same total weight.
+            path[i, j] = cost + np.minimum(np.minimum(path[i - 1, j], path[i, j - 1]),
+                                           path[i - 1, j - 1] + cost)
+    return path[-1, -1] / (2 * steps)
 
 
 class CommandReader:
@@ -174,10 +197,10 @@ def select_distance(known, unknown):
     return max(thresholds, key=score)
 
 
-def calibrate_examples(training, known, unknown):
+def calibrate_examples(training, known, unknown, matcher="shift"):
     if len({path.resolve() for path in (training, known, unknown)}) != 3:
         raise ValueError("choose three different enrollment and calibration folders")
-    model = PersonalCommands.load(training)
+    model = PersonalCommands.load(training, matcher=matcher)
     positives = load_examples(known)
     negatives = load_examples(unknown)
     if {label for label, _ in positives} != set(model.labels):
@@ -213,6 +236,7 @@ def main():
     calibration.add_argument("examples", type=Path)
     calibration.add_argument("known", type=Path)
     calibration.add_argument("unregistered", type=Path)
+    calibration.add_argument("--matcher", choices=MATCHERS, default="shift")
     for mode in ("record", "learn-video", "camera", "file"):
         command = commands.add_parser(mode)
         command.add_argument("examples", type=Path)
@@ -220,6 +244,7 @@ def main():
         if mode in ("record", "learn-video"):
             command.add_argument("--label", required=True)
         else:
+            command.add_argument("--matcher", choices=MATCHERS, default="shift")
             command.add_argument("--minimum-margin", type=float, default=0)
             command.add_argument("--maximum-distance", type=float, default=2)
             command.add_argument("--side-weight", type=float, default=0.5)
@@ -234,7 +259,7 @@ def main():
     args = parser.parse_args()
     if args.mode == "calibrate":
         try:
-            print(json.dumps(calibrate_examples(args.examples, args.known, args.unregistered)))
+            print(json.dumps(calibrate_examples(args.examples, args.known, args.unregistered, args.matcher)))
         except (OSError, ValueError, KeyError) as exc:
             parser.exit(2, f"opensilence: {exc}\n")
         return
@@ -263,8 +288,8 @@ def main():
                 path = save_example(args.examples, label, features, side)
                 return {"text": label, "saved": str(path), "views": ["front", "side"] if paired else ["front"]}
         else:
-            model = PersonalCommands.load(args.examples)
-            side_model = PersonalCommands.load(args.examples, "side") if paired else None
+            model = PersonalCommands.load(args.examples, matcher=args.matcher)
+            side_model = PersonalCommands.load(args.examples, "side", args.matcher) if paired else None
 
             def action(features, side=None):
                 if paired:

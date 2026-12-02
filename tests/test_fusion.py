@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +9,9 @@ from opensilence.echo import (
     RATE, TONES, carrier_features, carrier_stimulus, echo_features, stimulus, tone_levels,
     tone_stimulus,
 )
-from opensilence.fusion import FusionModel, evaluate_fusion, fit_fusion, pairs
+from opensilence.fusion import (
+    FusionModel, evaluate_fusion, evaluate_open_set_fusion, fit_fusion, fit_open_set_fusion, pairs,
+)
 from opensilence.protocol import Header, Recording, write_recording
 
 
@@ -47,8 +50,6 @@ class FusionTest(unittest.TestCase):
             evaluate_fusion(train, test, "session", validation=test)
 
     def test_calibration_can_discard_a_misleading_sensor(self):
-        from dataclasses import replace
-
         train = self.recordings("train")
         validation = [
             (camera, replace(sensor, values=-sensor.values))
@@ -56,6 +57,34 @@ class FusionTest(unittest.TestCase):
         ]
         report = evaluate_fusion(train, self.recordings("test"), "session", validation)
         self.assertEqual(report["sensor_weight"], 0)
+
+    def test_open_set_calibrates_on_distinct_session_and_rejects_controls(self):
+        def with_control(session):
+            known = self.recordings(session)
+            control = tuple(replace(recording, header=replace(recording.header, prompt="rest",
+                                                               articulation="control"),
+                                    values=np.zeros_like(recording.values))
+                            for recording in known[0])
+            return known + [control]
+
+        train = self.recordings("train")
+        validation, test = with_control("validation"), with_control("test")
+        report = evaluate_open_set_fusion(train, test, "session", validation, 0)
+        self.assertEqual(report["known"], 4)
+        self.assertEqual(report["unknown"], 1)
+        self.assertEqual(report["counts"]["fusion"], dict(correct=4, wrong=0, rejected_known=0,
+                                                         unknown_accepted=0))
+        self.assertEqual(report["counts"]["camera"]["rejected_known"], 4)
+        with self.assertRaisesRegex(ValueError, "session leakage"):
+            evaluate_open_set_fusion(train, validation, "session", validation)
+        model = fit_open_set_fusion(train, validation, "session", 0)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "model"
+            model.save(path)
+            restored = FusionModel.load(path)
+            self.assertIsNone(restored.predict(*test[-1])["prediction"])
+            self.assertIsNone(restored.predict(test[0][0])["prediction"])
+            self.assertEqual(restored.predict(*test[0])["prediction"], "0")
 
     def test_pairs_require_both_modalities(self):
         with tempfile.TemporaryDirectory() as directory:

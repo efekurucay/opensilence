@@ -13,6 +13,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let mode: RecognitionMode
         let target: TextTarget?
         let hold: Bool
+        let reviewOnly: Bool
     }
 
     private let defaults = UserDefaults.standard
@@ -52,6 +53,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     private var automaticPaste: Bool { defaults.bool(forKey: "automaticPaste") }
     private var automaticCommands: Bool { defaults.bool(forKey: "automaticCommands") }
+    private var elasticCommands: Bool { defaults.bool(forKey: "elasticCommands") }
     private var cameraAllowed: Bool { AVCaptureDevice.authorizationStatus(for: .video) == .authorized }
     private var cameraID: String? { defaults.string(forKey: "cameraID") }
 
@@ -147,6 +149,10 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         item("English Dictation", #selector(useDictation)).state = !commandMode && trainingLabel == nil ? .on : .off
         item("Personal Commands", #selector(useCommands)).state = commandMode && trainingLabel == nil ? .on : .off
+        if commandMode {
+            item("Match Varying Command Pace (Review Only)", #selector(changeCommandMatcher)).state =
+                elasticCommands ? .on : .off
+        }
         item("Teach a Command…", #selector(teach))
         if !lastText.isEmpty {
             item("Copy Last Result", #selector(copyLast))
@@ -422,10 +428,13 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             lastAlternatives = []
         }
         let id = UUID().uuidString
-        active = Take(id: id, mode: mode, target: mode == .enroll ? nil : TextTarget.current(), hold: hold)
+        let useDTW = mode == .commands && elasticCommands
+        active = Take(id: id, mode: mode, target: mode == .enroll ? nil : TextTarget.current(),
+                      hold: hold, reviewOnly: useDTW)
         update(.starting)
         showHUD("Starting the camera", "video")
-        camera.start(CaptureRequest(id: id, mode: mode, label: label, cameraID: cameraID), engine: engine)
+        camera.start(CaptureRequest(id: id, mode: mode, label: label, cameraID: cameraID,
+                                    commandMatcher: useDTW ? "dtw" : "shift"), engine: engine)
         let startup = DispatchWorkItem { [weak self] in
             guard let self, self.active?.id == id, self.phase == .starting else { return }
             self.cameraFailed(id, message: "The camera took too long to start.")
@@ -521,7 +530,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         lastText = text
         lastAlternatives = (response.alternatives ?? []).map(formatDictation).filter { !$0.isEmpty && $0 != text }
         let insertMode = take.mode == .dictation || automaticCommands
-        let inserted = automaticPaste && insertMode && !holdDown
+        let inserted = automaticPaste && insertMode && !holdDown && !take.reviewOnly
             && take.target?.paste(text, joiningWords: take.mode == .dictation) == true
         update(.ready, inserted ? "Sent to the editor." : "Draft ready. Choose Review Last Result.")
         flash(inserted ? "Sent to editor" : "Draft ready in the menu", inserted ? "checkmark" : "doc.on.doc")
@@ -553,6 +562,11 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func useCommands() {
         commandMode = true
         trainingLabel = nil
+        render()
+    }
+
+    @objc private func changeCommandMatcher() {
+        defaults.set(!elasticCommands, forKey: "elasticCommands")
         render()
     }
 

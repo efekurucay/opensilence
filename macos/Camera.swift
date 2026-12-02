@@ -6,8 +6,11 @@ struct CaptureRequest {
     let mode: RecognitionMode
     let label: String
     let cameraID: String?
+    let commandMatcher: String
 
-    var message: [String: String] { ["op": "begin", "id": id, "mode": mode.rawValue, "label": label] }
+    var message: [String: String] {
+        ["op": "begin", "id": id, "mode": mode.rawValue, "label": label, "command_matcher": commandMatcher]
+    }
 }
 
 final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
