@@ -7,6 +7,7 @@ final class SetupWindow {
     let model = NSButton(title: "", target: nil, action: nil)
     let camera = NSButton(title: "", target: nil, action: nil)
     let accessibility = NSButton(title: "", target: nil, action: nil)
+    let accessibilityHelp = NSTextField(wrappingLabelWithString: "")
     let shortcut = NSPopUpButton()
     let hold = NSButton(checkboxWithTitle: "Hold right Command to dictate", target: nil, action: nil)
     let paste = NSButton(checkboxWithTitle: "Automatically insert unreviewed results", target: nil, action: nil)
@@ -14,7 +15,7 @@ final class SetupWindow {
     let log = NSButton(title: "Show Setup Log", target: nil, action: nil)
 
     init(controller: AppController) {
-        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 510),
+        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 540),
                           styleMask: [.titled, .closable, .miniaturizable], backing: .buffered,
                           defer: false)
         window.title = "OpenSilence"
@@ -44,6 +45,9 @@ final class SetupWindow {
         detail.font = .systemFont(ofSize: 12)
         detail.textColor = .secondaryLabelColor
         detail.maximumNumberOfLines = 3
+        accessibilityHelp.font = .systemFont(ofSize: 12)
+        accessibilityHelp.textColor = .secondaryLabelColor
+        accessibilityHelp.isHidden = true
 
         let permissions = NSStackView(views: [camera, accessibility])
         permissions.orientation = .horizontal
@@ -51,7 +55,7 @@ final class SetupWindow {
         let setup = NSStackView(views: [model, log])
         setup.orientation = .horizontal
         setup.spacing = 10
-        let stack = NSStackView(views: [title, instructions, headline, detail, setup, permissions, paste,
+        let stack = NSStackView(views: [title, instructions, headline, detail, setup, permissions, accessibilityHelp, paste,
                                         pasteCommands, shortcuts, hold, privacy])
         stack.orientation = .vertical
         stack.alignment = .leading
@@ -70,6 +74,7 @@ final class SetupWindow {
             stack.bottomAnchor.constraint(lessThanOrEqualTo: root.bottomAnchor),
             instructions.widthAnchor.constraint(equalToConstant: 448),
             detail.widthAnchor.constraint(equalToConstant: 448),
+            accessibilityHelp.widthAnchor.constraint(equalToConstant: 448),
             privacy.widthAnchor.constraint(equalToConstant: 448),
         ])
         window.contentView = root

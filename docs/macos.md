@@ -12,8 +12,11 @@ acoustic fusion experiments](fusion.md) are available as research tools.
 1. Open the DMG and drag **OpenSilence** to Applications. Open the app from Applications.
 2. Click **Download Model** in Settings. The first setup downloads the upstream vision
    models and the local runtime. Allow about 1.5 GB of download and 3 GB of disk space.
-3. Click **Allow Camera**. Enable **Accessibility** for OpenSilence if you want automatic
-   insertion or the optional hold shortcut.
+3. Click **Allow Camera**. For automatic insertion or the optional hold shortcut,
+   click **Request Accessibility…**. In **System Settings → Privacy & Security**,
+   allow OpenSilence under **Accessibility** or **Device Control and Data Access**,
+   depending on your macOS version. Add OpenSilence from **Applications** if it
+   is missing from the list.
 4. Focus a text editor. Press **⌘⌥⇧D**, wait for **Mouth your phrase**, silently form
    the words facing the camera, then press the shortcut again. The app ends a take after
    ten seconds. Choose another combination in **Settings → Recording shortcut**.

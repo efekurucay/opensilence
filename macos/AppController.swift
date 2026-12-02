@@ -202,8 +202,10 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             setup.model.isEnabled = phase == .setup || phase == .failed || phase == .installing
             setup.camera.title = cameraAllowed ? "Camera Allowed" : "Allow Camera"
             setup.camera.isEnabled = !cameraAllowed
-            setup.accessibility.title = AXIsProcessTrusted() ? "Accessibility Allowed" : "Allow Accessibility"
-            setup.accessibility.isEnabled = !AXIsProcessTrusted()
+            let accessibilityAllowed = AXIsProcessTrusted()
+            setup.accessibility.title = accessibilityAllowed ? "Accessibility Allowed" : "Request Accessibility…"
+            setup.accessibility.isEnabled = !accessibilityAllowed
+            setup.accessibilityHelp.isHidden = accessibilityAllowed || setup.accessibilityHelp.stringValue.isEmpty
             setup.hold.state = defaults.bool(forKey: "holdToDictate") ? .on : .off
             setup.paste.state = automaticPaste ? .on : .off
             setup.pasteCommands.state = automaticCommands ? .on : .off
@@ -279,8 +281,14 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc func requestAccessibility() {
         let key = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
-        if !AXIsProcessTrustedWithOptions([key: true] as CFDictionary) {
-            openSettings("Privacy_Accessibility")
+        if AXIsProcessTrustedWithOptions([key: true] as CFDictionary) {
+            retryHold()
+        } else {
+            let version = ProcessInfo.processInfo.operatingSystemVersion
+            let panel = version.majorVersion == 27 && version.minorVersion < 3
+                ? "Device Control and Data Access" : "Accessibility"
+            setup.accessibilityHelp.stringValue =
+                "In System Settings → Privacy & Security → \(panel), allow OpenSilence. Add it from Applications if it is missing."
         }
         render()
     }
@@ -294,7 +302,11 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc func changeHold(_ sender: NSButton) {
         let enabled = sender.state == .on
         defaults.set(enabled, forKey: "holdToDictate")
-        if !shortcut.enableHold(enabled) { requestAccessibility() }
+        if shortcut.enableHold(enabled) {
+            render()
+        } else {
+            requestAccessibility()
+        }
     }
 
     @objc func changeShortcut(_ sender: NSPopUpButton) {
