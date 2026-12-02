@@ -10,6 +10,7 @@ struct MotionStatus: Encodable {
 struct MotionSample: Encodable {
     let timestamp: TimeInterval
     let received: TimeInterval
+    let location: String?
     let values: [Double]
 }
 
@@ -86,7 +87,14 @@ struct HeadphoneMotion {
             let values = [rotation.x, rotation.y, rotation.z,
                           acceleration.x, acceleration.y, acceleration.z]
             guard sample.timestamp.isFinite, received.isFinite, values.allSatisfy(\.isFinite) else { return }
-            let record = MotionSample(timestamp: sample.timestamp, received: received, values: values)
+            let location: String?
+            switch sample.sensorLocation {
+            case .headphoneLeft: location = "left"
+            case .headphoneRight: location = "right"
+            default: location = nil
+            }
+            let record = MotionSample(timestamp: sample.timestamp, received: received,
+                                      location: location, values: values)
             guard let data = try? encode(record) else { return }
             let written = data.withUnsafeBytes { Darwin.write(output.fileDescriptor, $0.baseAddress, $0.count) }
             if written == data.count { return }

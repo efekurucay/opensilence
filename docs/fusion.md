@@ -38,8 +38,11 @@ runs/visual/.venv/bin/python -m opensilence.fusion_capture capture-motion runs/m
 
 Grant Motion & Fitness and camera access when macOS requests them. In the camera preview,
 wait for the Space prompt, press Space, then mouth the phrase silently. The files contain
-camera embeddings and six motion channels with elapsed host receipt timestamps. Full
-camera frames stay in memory. Incomplete motion windows fail the paired take.
+camera embeddings and six motion channels. Movement timestamps use the sensor sample
+intervals and an offset estimated from host receipt. This preserves sample spacing when
+Bluetooth deliveries bunch together. Absolute sensor-to-camera latency still needs to be
+measured on hardware. Full camera frames stay in memory. Interrupted streams and a change
+of earbud during a take reject the paired capture.
 
 ### Active acoustic return
 

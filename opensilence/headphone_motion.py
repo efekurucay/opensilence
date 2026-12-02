@@ -1,4 +1,4 @@
-"""Read an opt-in Core Motion stream and align bounded samples by host receipt."""
+"""Read an opt-in Core Motion stream and map its sample clock to the camera clock."""
 
 from collections import deque
 from contextlib import contextmanager
@@ -15,6 +15,7 @@ import numpy as np
 BRIDGE = Path("dist/headphone-motion/OpenSilenceMotion.app/Contents/MacOS/OpenSilenceMotion")
 CHANNELS = ["rotation-x-rad-s", "rotation-y-rad-s", "rotation-z-rad-s",
             "acceleration-x-g", "acceleration-y-g", "acceleration-z-g"]
+MAX_GAP = 0.35
 
 
 def uptime():
@@ -45,18 +46,24 @@ class MotionStream:
 
     def read(self):
         previous = -math.inf
+        previous_location = None
         for line in self.process.stdout:
             try:
                 event = json.loads(line)
                 timestamp, received, values = event["timestamp"], event["received"], event["values"]
+                location = event.get("location")
                 if (len(values) != len(CHANNELS) or not all(map(math.isfinite, [timestamp, received, *values]))
-                        or timestamp <= previous):
+                        or location not in (None, "left", "right")):
                     continue
             except (ValueError, KeyError, TypeError):
                 continue
+            changed = previous_location and location and previous_location != location
+            if timestamp <= previous and not changed:
+                continue
             previous = timestamp
+            previous_location = location or previous_location
             with self.lock:
-                self.samples.append((timestamp, received, values))
+                self.samples.append((timestamp, received, values, location))
 
     def ready(self):
         if self.process.poll() is not None:
@@ -66,17 +73,34 @@ class MotionStream:
 
     def window(self, start, end):
         with self.lock:
-            samples = [(timestamp, received, values) for timestamp, received, values in self.samples
-                       if start <= received <= end]
-        if len(samples) < 10:
+            nearby = [sample for sample in self.samples if start - MAX_GAP <= sample[1] <= end + MAX_GAP]
+        if len(nearby) < 10:
             raise ValueError("Too few headphone motion samples during the camera take")
-        device, received, values = zip(*samples, strict=True)
+        device, received, values, locations = zip(*nearby, strict=True)
+        device, received = np.asarray(device), np.asarray(received)
+        sources = {source for stamp, source in zip(received, locations, strict=True)
+                   if start <= stamp <= end and source}
+        if len(sources) > 1:
+            raise ValueError("The headphone motion source changed ears during the take. Try again.")
+        # Preserve the sensor intervals even when Bluetooth delivers callbacks unevenly.
+        core = (received >= start) & (received <= end)
+        if not core.any():
+            raise ValueError("Too few headphone motion samples during the camera take")
+        mapped = device + np.median(received[core] - device[core]) - start
+        mask = (mapped >= -1e-9) & (mapped <= end - start + 1e-9)
+        if sources:
+            source = sources.pop()
+            mask &= np.array([location in (None, source) for location in locations])
+        if np.count_nonzero(mask) < 10:
+            raise ValueError("Too few headphone motion samples during the camera take")
+        device, received, mapped = device[mask], received[mask], np.clip(mapped[mask], 0, end - start)
         gaps = np.diff(device)
-        if (received[0] - start > 0.35 or end - received[-1] > 0.35
-                or max(gaps) > 0.35 or max(np.diff(received)) > 0.35 or any(np.diff(received) <= 0)):
+        arrivals = np.diff(received)
+        if (mapped[0] > MAX_GAP or end - start - mapped[-1] > MAX_GAP
+                or gaps.max() > MAX_GAP or arrivals.max() > MAX_GAP or (arrivals <= 0).any()):
             raise ValueError("Headphone motion did not continuously cover the camera take")
         rate = (len(device) - 1) / (device[-1] - device[0])
-        return np.asarray(received) - start, np.asarray(values, dtype=np.float32), rate
+        return mapped, np.asarray(values, dtype=np.float32)[mask], rate
 
     def close(self):
         self.process.stdin.close()
