@@ -188,9 +188,18 @@ and accepted 9/117 unfamiliar test phrases. The 5% limit was applied during
 calibration. The unfamiliar test acceptance rate was 7.7%.
 [Enrollment and rejection report](results/silent-rejection.json)
 
+On a second holdout of 13 new TaL80 speakers, the locked 20-example model had
+104/104 correct top candidates. Its gate gave 99/104 correct accepts, no wrong
+registered accepts, and 1/117 unfamiliar accepts. The four-example comparator
+on the same takes gave 103/104 correct top candidates, 101/104 correct accepts,
+no wrong registered accepts, and 6/117 unfamiliar accepts. Both banks contained
+20 labels, with test takes available for eight of them. The clips use a fixed
+lower-face crop and supplied boundaries. [Expanded enrollment report](results/silent-enrollment.json)
+
 ```sh
 runs/visual/.venv/bin/python -m scripts.benchmark_silent_camera --download --encoder-device mps
 runs/visual/.venv/bin/python -m scripts.benchmark_silent_rejection --download --encoder-device mps
+runs/visual/.venv/bin/python -m scripts.benchmark_silent_enrollment --download --encoder-device mps
 runs/visual/.venv/bin/python -m opensilence.personal calibrate \
   runs/commands/train runs/commands/validation-known runs/commands/validation-unknown --matcher dtw
 runs/visual/.venv/bin/python -m opensilence.personal camera runs/commands/train --matcher dtw
