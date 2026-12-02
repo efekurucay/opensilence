@@ -1,10 +1,11 @@
 # OpenSilence for Mac
 
-[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.2/OpenSilence.dmg) · Apple silicon · macOS 14 or later
+[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.3/OpenSilence.dmg) · Apple silicon · macOS 14 or later
 
 OpenSilence is a menu bar app for camera-based silent speech. It runs recognition on
 your Mac and can insert the result into the focused text field. The free dictation
-model is English and experimental.
+model is English and experimental. The app reads video only. The [camera and
+acoustic fusion experiments](fusion.md) are available as research tools.
 
 ## Install and dictate
 
@@ -25,12 +26,15 @@ The preview is ad hoc signed. If macOS blocks a downloaded copy, follow Apple's
 [Open Anyway instructions](https://support.apple.com/en-us/102445) for OpenSilence
 after attempting to open it.
 
+Results appear as drafts by default. Choose **Review Last Result…** to edit the
+draft, choose another candidate when available and copy it. **Copy Last Result**
+copies the top candidate directly. Each new dictation or command take clears the
+current draft.
+
+You can opt in to **Automatically insert unreviewed results** in Settings.
 OpenSilence checks the original app, focused accessibility element and selection
 before inserting. Secure fields and editors that do not expose their selection are
-excluded. To correct the transcription before
-using it, turn off automatic insertion and choose **Review Last Result…**. Edit the
-result there and copy it when ready. **Copy Last Result** copies without review.
-The current result stays in memory.
+excluded.
 Where the editor exposes its text boundary, dictation separates adjacent words.
 If the app uses the clipboard to paste, it restores the previous contents when
 another process has not updated the clipboard in the meantime.

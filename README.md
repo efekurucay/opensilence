@@ -2,11 +2,11 @@
 
 Open-source technology for silent speech recognition.
 
-[Download for Mac](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.2/OpenSilence.dmg) · [Mac setup guide](docs/macos.md)
+[Download for Mac](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.3/OpenSilence.dmg) · [Mac setup guide](docs/macos.md)
 
 The Apple-silicon menu bar app uses your camera to enter silent English dictation
-or personal commands into your editor. Press **⌘⌥⇧D** to start and finish a take.
-Recognition runs locally after setup.
+or personal commands into your editor. Press **⌘⌥⇧D** to start and finish a take,
+then choose **Review Last Result** to check the draft. Recognition runs locally after setup.
 
 OpenSilence is a research toolkit for recording speech-related sensor signals, comparing recognizers and building toward a wearable RF silent-speech interface. It runs locally, with an open recording protocol and a LibreVNA bench adapter.
 
