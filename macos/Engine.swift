@@ -22,6 +22,7 @@ struct EngineEvent: Decodable {
     let commandLabels: [String]?
     let examplesForLabel: Int?
     let faceVisible: Bool?
+    let requiresReview: Bool?
 }
 
 final class Engine {

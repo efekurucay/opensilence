@@ -17,6 +17,7 @@ FRAME = struct.Struct(">dHHH")
 MAX_PACKET = 8 * 1024 * 1024
 MAX_DURATION = 12
 DICTATION_APERTURE_THRESHOLD = 0.08
+DICTATION_REVIEW_TRAVEL_THRESHOLD = 3.23
 PERSONAL_APERTURE_THRESHOLD = 0.025
 
 
@@ -98,6 +99,8 @@ def run(source, emit, visual, commands):
                                 hint="Not enough lip movement",
                             )
                         result = visual.decode(prepared, nbest=3)
+                        if take.lip_motion_travel(ready_at=first_ready) < DICTATION_REVIEW_TRAVEL_THRESHOLD:
+                            result["requires_review"] = True
                     elif aperture < PERSONAL_APERTURE_THRESHOLD:
                         hint = "Not enough lip movement"
                         message = "Wait for the prompt, then form the phrase with clear lip movement."

@@ -49,6 +49,9 @@ class FakeTake:
     def lip_aperture_span(self, *, ready_at=None):
         return self.visual.aperture
 
+    def lip_motion_travel(self, *, ready_at=None):
+        return self.visual.travel
+
     def tracking_visible(self):
         return self.visual.face_visible if len(self.frames) >= 6 else None
 
@@ -57,6 +60,7 @@ class FakeVisual:
     def __init__(self):
         self.takes = []
         self.aperture = 0.2
+        self.travel = 4.0
         self.face_visible = True
         self.cv = SimpleNamespace(COLOR_BGRA2BGR=1, cvtColor=lambda image, _: image[..., :3])
         self.reader = SimpleNamespace(encode=lambda _: SimpleNamespace(
@@ -160,6 +164,16 @@ class WorkerTest(unittest.TestCase):
         self.assertEqual(events[0]["id"], "one")
         self.assertIn("lip movement", events[0]["message"])
         self.assertTrue(visual.takes[0].closed)
+
+    def test_low_variation_dictation_keeps_a_review_draft(self):
+        events = []
+        content = control("begin", mode="dictation") + frame() + control("finish")
+        visual = FakeVisual()
+        visual.travel = 2.0
+        run(io.BytesIO(content), events.append, visual, Path("."))
+        self.assertEqual(events[0]["text"], "test phrase")
+        self.assertTrue(events[0]["requires_review"])
+        self.assertEqual(len(events[0]["alternatives"]), 2)
 
     def test_still_personal_takes_are_rejected_without_saving_or_predicting(self):
         visual = FakeVisual()

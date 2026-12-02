@@ -50,6 +50,14 @@ class VisualTakeTimingTest(unittest.TestCase):
         self.assertGreater(self.take.lip_aperture_span(), .5)
         self.assertEqual(self.take.lip_aperture_span(ready_at=1.45), 0)
 
+    def test_motion_travel_distinguishes_one_opening_from_repeated_movements(self):
+        opening = [0] * 5 + [.1, .2, .3] + [.4] * 5 + [.3, .2, .1] + [0] * 5
+        self.take._mouth_opening_times = [i / 30 for i in range(len(opening) * 3)]
+        self.take._mouth_openings = opening
+        self.assertLess(self.take.lip_motion_travel(), 3.23)
+        self.take._mouth_openings = opening * 3
+        self.assertGreater(self.take.lip_motion_travel(), 3.23)
+
     def test_center_tracking_reacquires_and_preserves_frame_coordinates(self):
         full = self.take.detector
         centered = Mock()

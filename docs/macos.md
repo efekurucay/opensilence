@@ -35,6 +35,19 @@ You can opt in to **Automatically insert unreviewed results** in Settings.
 OpenSilence checks the original app, focused accessibility element and selection
 before inserting. Secure fields and editors that do not expose their selection are
 excluded.
+When a dictation take has little variation in lip motion, its text stays available
+under **Review Last Result…**. This helps keep mouth movements such as a yawn
+from sending text to the editor. In prerecorded checks, the motion rule withheld
+30 of 31 trackable yawns from automatic insertion eligibility. All 220 silent
+takes met both motion requirements at the source rate. At half rate, 2 of the 220
+takes shifted to review. The silent takes came from one SoniSpeech participant.
+The yawns and normal driving were recorded by 32 YawDD participants.
+[Review gate measurements](results/dictation-review-motion.json)
+
+```sh
+runs/visual/.venv/bin/python -m scripts.benchmark_dictation_review
+```
+
 Where the editor exposes its text boundary, dictation separates adjacent words.
 If the app uses the clipboard to paste, it restores the previous contents when
 another process has not updated the clipboard in the meantime.
@@ -119,6 +132,17 @@ started tracking. Repeated still frames were rejected by the motion check.
 
 ```sh
 runs/visual/.venv/bin/python -m scripts.benchmark_face_tracking
+```
+
+On 60 silent repeats enrolled from separate voiced recordings, the adaptive
+tracker matched 180/180 perturbed replays across three lighting and position
+conditions, compared with 155/180 using full-frame tracking. This comparison
+uses a 20-phrase bank for each session, and no distance rejection. All 90
+perturbed replays of untaught phrases also received a match with adaptive tracking.
+[Command replay](results/camera-command-replay.json)
+
+```sh
+runs/visual/.venv/bin/python -m scripts.benchmark_camera_commands
 ```
 
 Personal Commands can use Turkish labels and labels in other languages. The app

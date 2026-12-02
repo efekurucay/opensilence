@@ -93,12 +93,25 @@ class VisualTake:
         return max(0, (ready_at if ready_at is not None else 0) - 0.25)
 
     def lip_aperture_span(self, *, ready_at=None):
-        start = bisect_left(self._mouth_opening_times, self.capture_boundary(ready_at))
-        openings = self._mouth_openings[start:]
+        openings = self.aperture_samples(ready_at)
         if len(openings) < 6:
             return 0.0
         low, high = np.percentile(openings, [10, 90])
         return float(high - low)
+
+    def aperture_samples(self, ready_at):
+        start = bisect_left(self._mouth_opening_times, self.capture_boundary(ready_at))
+        return self._mouth_openings[start:]
+
+    def lip_motion_travel(self, *, ready_at=None):
+        openings = self.aperture_samples(ready_at)
+        if len(openings) < 6:
+            return 0.0
+        smoothed = np.convolve(np.pad(openings, (2, 2), mode="edge"),
+                               np.array([1, 2, 3, 2, 1]) / 9, mode="valid")
+        low, high = np.percentile(smoothed, [10, 90])
+        # A single open-close movement travels about twice its aperture span.
+        return float(np.abs(np.diff(smoothed)).sum() / max(high - low, 1e-5))
 
     def duration(self):
         return self.timestamps[-1] - self.timestamps[0] if self.timestamps else 0

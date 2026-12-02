@@ -1,0 +1,92 @@
+{
+  "dataset": "SoniSpeech",
+  "source": "https://doi.org/10.7298/xjjr-9m85",
+  "speaker_count": 1,
+  "sessions": [
+    "009",
+    "013",
+    "016"
+  ],
+  "training": "20 distinct prompts per session, one separately recorded voiced clip per prompt.",
+  "test": "True silent repetitions of the 20 prompts and 10 different prompts per session.",
+  "method": "20-way DTW with no distance rejection, replayed under modified lighting and framing.",
+  "results": {
+    "full_frame": {
+      "clean": {
+        "registered": {
+          "correct": 60
+        },
+        "unregistered": {
+          "unknown_guessed": 30
+        }
+      },
+      "half_center_dark": {
+        "registered": {
+          "correct": 50,
+          "unusable": 9,
+          "wrong": 1
+        },
+        "unregistered": {
+          "unknown_guessed": 22,
+          "unusable": 8
+        }
+      },
+      "half_left": {
+        "registered": {
+          "correct": 54,
+          "wrong": 1,
+          "unusable": 5
+        },
+        "unregistered": {
+          "unknown_guessed": 23,
+          "unusable": 7
+        }
+      },
+      "half_right": {
+        "registered": {
+          "correct": 51,
+          "wrong": 1,
+          "unusable": 8
+        },
+        "unregistered": {
+          "unknown_guessed": 20,
+          "unusable": 10
+        }
+      }
+    },
+    "adaptive": {
+      "clean": {
+        "registered": {
+          "correct": 60
+        },
+        "unregistered": {
+          "unknown_guessed": 30
+        }
+      },
+      "half_center_dark": {
+        "registered": {
+          "correct": 60
+        },
+        "unregistered": {
+          "unknown_guessed": 30
+        }
+      },
+      "half_left": {
+        "registered": {
+          "correct": 60
+        },
+        "unregistered": {
+          "unknown_guessed": 30
+        }
+      },
+      "half_right": {
+        "registered": {
+          "correct": 60
+        },
+        "unregistered": {
+          "unknown_guessed": 30
+        }
+      }
+    }
+  }
+}

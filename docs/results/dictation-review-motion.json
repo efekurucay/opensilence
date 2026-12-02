@@ -1,0 +1,66 @@
+{
+  "positive_dataset": "SoniSpeech",
+  "positive_source": "https://doi.org/10.7298/xjjr-9m85",
+  "positive_participants": 1,
+  "control_dataset": "YawDD",
+  "control_source": "https://doi.org/10.21227/e1qm-hb90",
+  "control_participants": 32,
+  "scope": "Camera capture and review flag only. No text decoding or automatic insertion.",
+  "threshold": 3.23,
+  "results": {
+    "source_rate": {
+      "silent_above_2_5s": {
+        "takes": 208,
+        "usable": 208,
+        "stock_eligible": 208,
+        "eligible_with_motion_review": 208
+      },
+      "silent_at_most_2_5s": {
+        "takes": 12,
+        "usable": 12,
+        "stock_eligible": 12,
+        "eligible_with_motion_review": 12
+      },
+      "Normal": {
+        "takes": 32,
+        "usable": 32,
+        "stock_eligible": 1,
+        "eligible_with_motion_review": 1
+      },
+      "Yawning": {
+        "takes": 32,
+        "usable": 31,
+        "stock_eligible": 31,
+        "eligible_with_motion_review": 1,
+        "Face tracking lost": 1
+      }
+    },
+    "half_rate": {
+      "silent_above_2_5s": {
+        "takes": 208,
+        "usable": 208,
+        "stock_eligible": 208,
+        "eligible_with_motion_review": 207
+      },
+      "silent_at_most_2_5s": {
+        "takes": 12,
+        "usable": 12,
+        "stock_eligible": 12,
+        "eligible_with_motion_review": 11
+      },
+      "Normal": {
+        "takes": 32,
+        "usable": 32,
+        "stock_eligible": 1,
+        "eligible_with_motion_review": 1
+      },
+      "Yawning": {
+        "takes": 32,
+        "usable": 30,
+        "stock_eligible": 30,
+        "eligible_with_motion_review": 1,
+        "Face tracking lost": 2
+      }
+    }
+  }
+}

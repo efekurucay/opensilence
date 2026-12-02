@@ -574,11 +574,17 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         lastText = text
         lastAlternatives = (response.alternatives ?? []).map(formatDictation).filter { !$0.isEmpty && $0 != text }
+        let limitedMotion = response.requiresReview == true
         let insertMode = take.mode == .dictation || automaticCommands
-        let inserted = automaticPaste && insertMode && !holdDown && !take.reviewOnly
+        let inserted = automaticPaste && insertMode && !holdDown && !take.reviewOnly && !limitedMotion
             && take.target?.paste(text, joiningWords: take.mode == .dictation) == true
-        update(.ready, inserted ? "Sent to the editor." : "Draft ready. Choose Review Last Result.")
-        flash(inserted ? "Sent to editor" : "Draft ready in the menu", inserted ? "checkmark" : "doc.on.doc")
+        if limitedMotion {
+            update(.ready, "Limited mouth movement. Check the draft in Review Last Result.")
+            flash("Review draft in the menu", "doc.on.doc")
+        } else {
+            update(.ready, inserted ? "Sent to the editor." : "Draft ready. Choose Review Last Result.")
+            flash(inserted ? "Sent to editor" : "Draft ready in the menu", inserted ? "checkmark" : "doc.on.doc")
+        }
     }
 
     private func showHUD(_ message: String, _ symbol: String, _ color: NSColor = .labelColor) {
