@@ -1,0 +1,35 @@
+{
+  "development_session": "001",
+  "test_session": "009",
+  "selected_features": "centered",
+  "sessions": [
+    {
+      "dataset": "SoniSpeech",
+      "session": "001",
+      "commands": 20,
+      "input": "100 kHz ultrasound from instrumented eyewear",
+      "random_correct": 1,
+      "voiced_examples_per_phrase": 1,
+      "match_counts": {
+        "raw": 1,
+        "centered": 5,
+        "delta": 0,
+        "delta-amplitude": 3
+      }
+    },
+    {
+      "dataset": "SoniSpeech",
+      "session": "009",
+      "commands": 20,
+      "input": "100 kHz ultrasound from instrumented eyewear",
+      "random_correct": 1,
+      "voiced_examples_per_phrase": 1,
+      "match_counts": {
+        "raw": 1,
+        "centered": 5,
+        "delta": 1,
+        "delta-amplitude": 3
+      }
+    }
+  ]
+}

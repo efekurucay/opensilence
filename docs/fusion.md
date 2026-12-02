@@ -72,11 +72,18 @@ uv run python -m opensilence.fusion predict runs/fusion/model \
   failed their matched-filter gate. These measurements establish stationary carrier detection
   on one 48 kHz route. [Hardware measurements](results/fusion-laptop-audio.json)
 - **Real synchronized data.** From Cornell's [SoniSpeech](https://doi.org/10.7298/xjjr-9m85) corpus, we took the first 20 matched prompts in `voiced_eval/session_001` and `silent_eval/session_001`. We trained one template per prompt on the voiced takes and tested on the silent takes. Camera matched 4/20, near-face ultrasound echo matched 2/20, and equal-weight fusion matched 2/20. The reference for uniform guesses was 1/20. This is closed-set retrieval on one participant. The echo recordings came from Cornell's specialized eyewear.
+- **Ultrasound feature comparison.** Median-centered, smoothed echo templates retrieved
+  5/20 prompts in development session 001 and 5/20 in test session 009. The experiment
+  used one voiced example per phrase, separate silent clips and one participant. Raw and
+  temporal-derivative variants retrieved at most 3/20 per session. This result applies to
+  the dataset's instrumented eyewear. [Template comparison](results/echo-templates-sonispeech.json)
 - **Pipeline controls.** In a synthetic test with two complementary channels each sensor independently scores 50%, and the fusion scores 100%. A separate synthetic test confirms calibration can give a misleading sensor zero weight. Those results check software behavior.
 - **Two cameras.** The importer successfully wrote two valid protocol recordings when fed the same muted video twice. The [personal command tool](visual.md#two-camera-views) can also compare learned features from a Mac and phone. A comparison using different viewpoints still needs recordings from two actual cameras.
 
 ```sh
 PYTHONPATH=. runs/visual/.venv/bin/python scripts/benchmark_fusion.py
+runs/visual/.venv/bin/python -m scripts.benchmark_echo_templates --session 001
+runs/visual/.venv/bin/python -m scripts.benchmark_echo_templates --session 009
 ```
 
 The Cornell benchmark downloads only the selected files by byte range. Raw recordings remain in the local ignored runs directory and retain their dataset terms. [Real-data report](results/fusion-sonispeech.json)

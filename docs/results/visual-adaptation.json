@@ -1,0 +1,223 @@
+{
+  "device": "Apple M5 CPU",
+  "reports": [
+    {
+      "dataset": "SoniSpeech",
+      "input": "video-only",
+      "scope": "one participant, silent training and test utterances with disjoint prompts",
+      "train_sessions": [
+        "005",
+        "015",
+        "026",
+        "030"
+      ],
+      "train_clips": 160,
+      "development_session": "001",
+      "test_session": "013",
+      "epoch": 12,
+      "ctc_weight": 0.35,
+      "baseline": {
+        "word_edits": 191,
+        "reference_words": 252,
+        "wer": 0.7579365079365079,
+        "exact": 0,
+        "clips": 20
+      },
+      "tuned_frozen": {
+        "ctc_weight": 0.1,
+        "word_edits": 191,
+        "reference_words": 252,
+        "wer": 0.7579365079365079,
+        "exact": 0,
+        "clips": 20
+      },
+      "adapted": {
+        "word_edits": 184,
+        "reference_words": 252,
+        "wer": 0.7301587301587301,
+        "exact": 0,
+        "clips": 20
+      }
+    },
+    {
+      "dataset": "SoniSpeech",
+      "input": "video-only",
+      "scope": "one participant, silent training and test utterances with disjoint prompts",
+      "train_sessions": [
+        "005",
+        "015",
+        "026",
+        "030"
+      ],
+      "train_clips": 160,
+      "development_session": "001",
+      "test_session": "016",
+      "epoch": 12,
+      "ctc_weight": 0.35,
+      "baseline": {
+        "word_edits": 193,
+        "reference_words": 281,
+        "wer": 0.6868327402135231,
+        "exact": 0,
+        "clips": 20
+      },
+      "tuned_frozen": {
+        "ctc_weight": 0.1,
+        "word_edits": 193,
+        "reference_words": 281,
+        "wer": 0.6868327402135231,
+        "exact": 0,
+        "clips": 20
+      },
+      "adapted": {
+        "word_edits": 181,
+        "reference_words": 281,
+        "wer": 0.6441281138790036,
+        "exact": 0,
+        "clips": 20
+      }
+    },
+    {
+      "dataset": "SoniSpeech",
+      "input": "video-only",
+      "scope": "one participant, silent training and test utterances with disjoint prompts",
+      "train_sessions": [
+        "005",
+        "015",
+        "026",
+        "030",
+        "048",
+        "049",
+        "068",
+        "075",
+        "076",
+        "088"
+      ],
+      "train_clips": 400,
+      "development_session": "001",
+      "test_session": "016",
+      "epoch": 12,
+      "ctc_weight": 0.35,
+      "baseline": {
+        "word_edits": 193,
+        "reference_words": 281,
+        "wer": 0.6868327402135231,
+        "exact": 0,
+        "clips": 20
+      },
+      "tuned_frozen": {
+        "ctc_weight": 0.1,
+        "word_edits": 193,
+        "reference_words": 281,
+        "wer": 0.6868327402135231,
+        "exact": 0,
+        "clips": 20
+      },
+      "adapted": {
+        "word_edits": 176,
+        "reference_words": 281,
+        "wer": 0.6263345195729537,
+        "exact": 0,
+        "clips": 20
+      }
+    },
+    {
+      "dataset": "SoniSpeech",
+      "input": "video-only",
+      "scope": "one participant, silent training and test utterances with disjoint prompts",
+      "train_sessions": [
+        "005",
+        "015",
+        "026",
+        "030",
+        "048",
+        "049",
+        "068",
+        "075",
+        "076",
+        "088"
+      ],
+      "train_clips": 400,
+      "development_session": "001",
+      "test_session": "018",
+      "epoch": 12,
+      "ctc_weight": 0.35,
+      "baseline": {
+        "word_edits": 150,
+        "reference_words": 239,
+        "wer": 0.6276150627615062,
+        "exact": 0,
+        "clips": 20
+      },
+      "tuned_frozen": {
+        "ctc_weight": 0.1,
+        "word_edits": 150,
+        "reference_words": 239,
+        "wer": 0.6276150627615062,
+        "exact": 0,
+        "clips": 20
+      },
+      "adapted": {
+        "word_edits": 129,
+        "reference_words": 239,
+        "wer": 0.5397489539748954,
+        "exact": 0,
+        "clips": 20
+      }
+    },
+    {
+      "dataset": "SoniSpeech",
+      "input": "video-only",
+      "scope": "one participant, silent training and test utterances with disjoint prompts",
+      "train_sessions": [
+        "005",
+        "015",
+        "026",
+        "030",
+        "048",
+        "049",
+        "068",
+        "075",
+        "076",
+        "088",
+        "135",
+        "136",
+        "148",
+        "007",
+        "016",
+        "024",
+        "043",
+        "052",
+        "054",
+        "060"
+      ],
+      "train_clips": 800,
+      "development_session": "001",
+      "test_session": "018",
+      "epoch": 9,
+      "ctc_weight": 0.65,
+      "baseline": {
+        "word_edits": 150,
+        "reference_words": 239,
+        "wer": 0.6276150627615062,
+        "exact": 0,
+        "clips": 20
+      },
+      "tuned_frozen": {
+        "ctc_weight": 0.1,
+        "word_edits": 150,
+        "reference_words": 239,
+        "wer": 0.6276150627615062,
+        "exact": 0,
+        "clips": 20
+      },
+      "adapted": {
+        "word_edits": 121,
+        "reference_words": 239,
+        "wer": 0.5062761506276151,
+        "exact": 0,
+        "clips": 20
+      }
+    }
+  ]
+}

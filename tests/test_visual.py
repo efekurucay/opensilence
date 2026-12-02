@@ -1,5 +1,6 @@
 import contextlib
 import io
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -7,7 +8,7 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
-from opensilence.visual import camera_loop, file_frames
+from opensilence.visual import VisualReader, camera_loop, file_frames
 
 
 class FileFramesTest(unittest.TestCase):
@@ -121,3 +122,27 @@ class FileFramesTest(unittest.TestCase):
         self.assertEqual(seen, [(.1, 1), (.5, 1), (.2, 2), (.6, 2)])
         front.release.assert_called_once()
         side.release.assert_called_once()
+
+    def test_adapted_ctc_head_loads_parameters_and_beam_weight(self):
+        try:
+            import torch
+        except ModuleNotFoundError:
+            self.skipTest("CTC test requires torch")
+        head = torch.nn.Linear(2, 3)
+        visual = VisualReader.__new__(VisualReader)
+        visual.reader = SimpleNamespace(
+            model=SimpleNamespace(ctc=SimpleNamespace(ctc_lo=head)),
+            beam=SimpleNamespace(weights={"ctc": .1, "decoder": .9}),
+        )
+        weight = np.arange(6, dtype=np.float32).reshape(3, 2)
+        bias = np.ones(3, dtype=np.float32)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ctc.npz"
+            np.savez(path, ctc_weight=.65, weight=weight, bias=bias)
+            visual.load_ctc_head(path)
+            np.testing.assert_array_equal(head.weight.detach().numpy(), weight)
+            self.assertEqual(visual.reader.beam.weights, {"ctc": .65, "decoder": .35})
+            np.savez(path, ctc_weight=.2, weight=weight, bias=bias[:1])
+            with self.assertRaisesRegex(ValueError, "incompatible.*bias"):
+                visual.load_ctc_head(path)
+            self.assertEqual(visual.reader.beam.weights["ctc"], .65)

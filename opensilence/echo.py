@@ -1,4 +1,4 @@
-"""Low-amplitude chirp generation and matched-filter features for the audio bench."""
+"""Low-amplitude acoustic probes and signal features for the audio bench."""
 
 import numpy as np
 

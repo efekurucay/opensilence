@@ -79,6 +79,26 @@ class VisualReader:
         return self.cv.resize(frame, (round(width * scale), round(height * scale)),
                               interpolation=self.cv.INTER_AREA)
 
+    def load_ctc_head(self, path):
+        import numpy as np
+        import torch
+
+        head = self.reader.model.ctc.ctc_lo
+        parameters = {}
+        with np.load(path, allow_pickle=False) as trained:
+            ctc_weight = float(trained["ctc_weight"].item())
+            if not 0 <= ctc_weight <= 1:
+                raise ValueError("invalid adapted CTC weight")
+            for name, parameter in head.state_dict().items():
+                values = trained[name]
+                if (values.shape != tuple(parameter.shape)
+                        or not np.issubdtype(values.dtype, np.floating)
+                        or not np.isfinite(values).all()):
+                    raise ValueError(f"incompatible adapted CTC parameter {name}")
+                parameters[name] = torch.from_numpy(values).to(parameter)
+        head.load_state_dict(parameters)
+        self.reader.beam.weights.update(ctc=ctc_weight, decoder=1 - ctc_weight)
+
     def take(self):
         return VisualTake(self)
 
@@ -217,6 +237,7 @@ def main():
     parser.add_argument("--runtime", type=Path, default=Path("runs/visual"))
     parser.add_argument("--beam", type=int, default=12)
     parser.add_argument("--encoder-device", choices=("cpu", "mps"), default="cpu")
+    parser.add_argument("--ctc-head", type=Path)
     commands = parser.add_subparsers(dest="mode", required=True)
     file = commands.add_parser("file")
     file.add_argument("video", type=Path)
@@ -232,12 +253,14 @@ def main():
         parser.error("--start must be finite and nonnegative")
     try:
         reader = VisualReader(args.runtime, args.beam, args.encoder_device)
+        if args.ctc_head is not None:
+            reader.load_ctc_head(args.ctc_head)
         if args.mode == "camera":
             camera_loop(reader, args.device, args.seconds)
         else:
             result = reader.read(file_frames(reader.cv, args.video, args.start, args.seconds))
             print(json.dumps(result, ensure_ascii=False))
-    except (OSError, ValueError, ModuleNotFoundError) as exc:
+    except (OSError, ValueError, KeyError, ModuleNotFoundError) as exc:
         parser.exit(2, f"opensilence: {exc}\n")
 
 

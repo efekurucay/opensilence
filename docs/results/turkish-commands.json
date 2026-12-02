@@ -1,0 +1,64 @@
+{
+  "dataset": "Visual Lip Reading Dataset in Turkish",
+  "dataset_doi": "10.17632/4t8vs4dr4v.1",
+  "articulation": "vocalized",
+  "split": "disjoint clip-ID halves per class, at least 12 archived frames",
+  "registered_classes": 8,
+  "requested_classes": 10,
+  "training_extracted": 17,
+  "test_extracted": 22,
+  "test_requested": 30,
+  "correct": 20,
+  "per_class": {
+    "afiyetolsun": {
+      "enrolled": 3,
+      "test_features": 2,
+      "correct": 2
+    },
+    "basla": {
+      "enrolled": 2,
+      "test_features": 2,
+      "correct": 2
+    },
+    "bitir": {
+      "enrolled": 0,
+      "test_features": 0,
+      "correct": 0
+    },
+    "gorusmekuzere": {
+      "enrolled": 3,
+      "test_features": 1,
+      "correct": 1
+    },
+    "gunaydin": {
+      "enrolled": 1,
+      "test_features": 3,
+      "correct": 3
+    },
+    "hosgeldiniz": {
+      "enrolled": 0,
+      "test_features": 2,
+      "correct": 0
+    },
+    "merhaba": {
+      "enrolled": 2,
+      "test_features": 3,
+      "correct": 3
+    },
+    "ozurdilerim": {
+      "enrolled": 2,
+      "test_features": 3,
+      "correct": 3
+    },
+    "selam": {
+      "enrolled": 2,
+      "test_features": 3,
+      "correct": 3
+    },
+    "tesekkurederim": {
+      "enrolled": 2,
+      "test_features": 3,
+      "correct": 3
+    }
+  }
+}

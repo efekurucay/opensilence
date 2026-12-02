@@ -22,14 +22,15 @@ SESSIONS = {
 }
 
 
-def load(session, mode):
+def load(session, mode, *, include_video=True):
     name = f"SoniSpeech_{mode}/session_{session}"
     if mode == "silent_eval":
         folder = RUNTIME / "samples" / name
     else:
         folder = ROOT / mode / f"session_{session}"
     folder.mkdir(parents=True, exist_ok=True)
-    missing = [file for file in ("video.mp4", "transcript.json") if not (folder / file).is_file()]
+    names = ("transcript.json", "video.mp4") if include_video else ("transcript.json",)
+    missing = [file for file in names if not (folder / file).is_file()]
     if missing:
         asset, size = SESSIONS[session][mode]
         with ZipFile(DatasetArchive(f"{BASE}{asset}/content", size)) as archive:

@@ -46,7 +46,9 @@ runs/visual/.venv/bin/python -m opensilence.personal record runs/my-commands --l
 runs/visual/.venv/bin/python -m opensilence.personal camera runs/my-commands
 ```
 
-Record each example silently while facing the camera. **Space** starts and finishes a take,
+Record each example silently while facing the camera. For very short commands,
+leave a brief pause around the movement so the take lasts at least half a second.
+**Space** starts and finishes a take,
 **C** copies the result on a Mac, and **Esc** closes the preview. You can take several
 examples of the same label before closing its recording window. Try at least two distinct
 commands. Include multiple examples when your pace, lighting or position changes.
@@ -165,12 +167,27 @@ We replayed two silent clips from session 009 through both the batch pipeline an
 webcam's incremental face-tracking path. On an Apple M5, with the model loaded and
 three repetitions per clip, the median post-capture processing time was **0.71 s on
 CPU** and **0.14 s with Metal**. Median batch processing was **2.19 s on CPU** and
-**1.60 s with Metal**. The predicted labels agreed on both clips. This test uses recorded
-video; it leaves out webcam buffering, user interaction and model startup.
+**1.60 s with Metal**. The predicted labels agreed on both clips. This recorded-video
+test leaves out webcam buffering, user interaction and model startup.
 [Latency measurements](results/personal-command-latency.json)
 
 ```sh
 runs/visual/.venv/bin/python -m scripts.benchmark_camera_latency
+```
+
+### Turkish command clips
+
+We also tested the same template method on the [Visual Lip Reading Dataset in Turkish](https://doi.org/10.17632/4t8vs4dr4v.1).
+We requested three enrollment and three test clips per class from separate halves of the
+ordered clip IDs. This test uses archived images with at least 12 frames at a nominal 30 fps.
+Tracking and clip availability yielded 17 enrollment examples across eight of the ten
+classes and features for 22 test clips. The model correctly retrieved 20 labels out of
+30 requested tests, counting unavailable clips and unregistered labels as failures.
+The clips show vocalized speech and speaker identities were not used to partition them.
+[Turkish command measurements](results/turkish-commands.json)
+
+```sh
+runs/visual/.venv/bin/python -m scripts.benchmark_turkish_commands
 ```
 
 ## What was measured
@@ -188,6 +205,45 @@ PYTHONPATH=. runs/visual/.venv/bin/python scripts/benchmark_visual.py --session 
 ```
 
 The script fetches the selected video and transcript from Cornell via byte ranges instead of downloading the full 8.55 GB ZIP. The participant video stays in an ignored local directory. The public report contains counts and segment IDs.
+
+### Silent-video adaptation
+
+The research benchmark freezes the pretrained visual encoder and fits only the linear
+CTC head using silently articulated examples and their known transcripts. Epoch selection
+and beam CTC weight selection use development session 001. The baseline also tries the
+same CTC weights on that development session with the frozen head. The 160- and
+400-clip runs share test session 016. The 400- and 800-clip runs share test session
+018. Training and testing use disjoint prompts from the same participant.
+
+| Silent training clips | Test session | Frozen WER | Adapted WER |
+| ---: | --- | ---: | ---: |
+| 160 | 013 | 75.8% | 73.0% |
+| 160 | 016 | 68.7% | 64.4% |
+| 400 | 016 | 68.7% | 62.6% |
+| 400 | 018 | 62.8% | 54.0% |
+| 800 | 018 | 62.8% | 50.6% |
+
+The frozen model selected its shipping CTC weight on the development set in these
+experiments. Each test row uses 20 clips and produced zero exact sentences with the
+adapted head. WER counts the minimum number of word insertions, deletions and
+substitutions divided by the reference word count. [Adaptation measurements](results/visual-adaptation.json)
+
+```sh
+uv pip install --python runs/visual/.venv/bin/python 'sentencepiece==0.2.3'
+runs/visual/.venv/bin/python -m scripts.benchmark_visual_adaptation --training-budget 160 --test-session 013
+runs/visual/.venv/bin/python -m scripts.benchmark_visual_adaptation --training-budget 160 --test-session 016
+runs/visual/.venv/bin/python -m scripts.benchmark_visual_adaptation --training-budget 400 --test-session 016
+runs/visual/.venv/bin/python -m scripts.benchmark_visual_adaptation --training-budget 400 --test-session 018
+runs/visual/.venv/bin/python -m scripts.benchmark_visual_adaptation --training-budget 800 --test-session 018 \
+  --export-head runs/visual-adapt/adapted-ctc.npz
+runs/visual/.venv/bin/python -m opensilence.visual --ctc-head runs/visual-adapt/adapted-ctc.npz \
+  file phone-video.mp4 --seconds 8
+```
+
+The export contains the trained linear layer and beam weight. Runtime loads it locally
+on top of the published checkpoint. The measured improvement applies to the enrolled
+SoniSpeech participant. The dataset, feature cache and adapted layer stay in the
+ignored runs directory.
 
 ## Sources and rights
 
