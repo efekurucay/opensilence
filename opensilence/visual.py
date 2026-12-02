@@ -26,6 +26,9 @@ class VisualTake:
     def __init__(self, visual):
         self.visual = visual
         self.detector = visual.tracker()
+        self.center_detector = None
+        self.tracking_center = False
+        self.tracking_misses = 0
         self.timestamps, self.grays, self.anchors = [], [], []
         self._mouth_openings = []
         self._mouth_opening_times = []
@@ -35,21 +38,55 @@ class VisualTake:
 
     def __exit__(self, *_):
         self.detector.close()
+        if self.center_detector is not None:
+            self.center_detector.close()
 
     def add(self, elapsed, frame):
         timestamp_ms = round(elapsed * 1000)
         if self.timestamps and timestamp_ms <= round(self.timestamps[-1] * 1000):
             return
         frame = self.visual.resize(frame)
-        detected = self.detector.detect(frame, timestamp_ms)
+        detected = self.track_face(frame, timestamp_ms)
         self.timestamps.append(elapsed)
         self.grays.append(self.visual.cv.cvtColor(frame, self.visual.cv.COLOR_BGR2GRAY))
-        self.anchors.append(detected.anchors if detected is not None else None)
+        self.anchors.append(detected[0] if detected is not None else None)
         if detected is not None:
-            opening = detected.mouth_open
+            opening = detected[1]
             if math.isfinite(opening):
                 self._mouth_openings.append(opening)
                 self._mouth_opening_times.append(elapsed)
+
+    def track_face(self, frame, timestamp_ms):
+        detected = self.detect_face(frame, timestamp_ms, self.tracking_center)
+        if detected is not None:
+            self.tracking_misses = 0
+            return detected
+        self.tracking_misses += 1
+        if self.tracking_misses < 3:
+            return None
+        self.tracking_misses = 0
+        alternate = not self.tracking_center
+        detected = self.detect_face(frame, timestamp_ms, alternate)
+        if detected is not None:
+            self.tracking_center = alternate
+        return detected
+
+    def detect_face(self, frame, timestamp_ms, center):
+        if not center:
+            detected = self.detector.detect(frame, timestamp_ms)
+            return None if detected is None else (detected.anchors, detected.mouth_open)
+        if self.center_detector is None:
+            self.center_detector = self.visual.tracker()
+        height, width = frame.shape[:2]
+        x, y = round(width * 0.175), round(height * 0.175)
+        region = frame[y:height - y, x:width - x]
+        zoom = self.visual.cv.resize(region, (width, height), interpolation=self.visual.cv.INTER_LINEAR)
+        detected = self.center_detector.detect(zoom, timestamp_ms)
+        if detected is None:
+            return None
+        # The crop helps the tracker find a small face. Align the mouth on the original pixels.
+        scale = np.array([region.shape[1] / width, region.shape[0] / height], dtype=np.float32)
+        return detected.anchors * scale + np.array([x, y], dtype=np.float32), detected.mouth_open
 
     @staticmethod
     def capture_boundary(ready_at):

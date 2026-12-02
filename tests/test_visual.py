@@ -50,6 +50,29 @@ class VisualTakeTimingTest(unittest.TestCase):
         self.assertGreater(self.take.lip_aperture_span(), .5)
         self.assertEqual(self.take.lip_aperture_span(ready_at=1.45), 0)
 
+    def test_center_tracking_reacquires_and_preserves_frame_coordinates(self):
+        full = self.take.detector
+        centered = Mock()
+        self.visual.tracker.return_value = centered
+        self.visual.cv = Mock()
+        frame = np.zeros((200, 200, 3), dtype=np.uint8)
+        face = SimpleNamespace(anchors=np.full((4, 2), 20, dtype=np.float32), mouth_open=.3)
+        full.detect.side_effect = [None, None, None, face]
+        centered.detect.side_effect = [face, None, None, None]
+        for i in range(2):
+            self.assertIsNone(self.take.track_face(frame, 40 * i))
+        self.assertEqual(self.visual.tracker.call_count, 1)
+        anchors, aperture = self.take.track_face(frame, 80)
+        np.testing.assert_array_equal(anchors, np.full((4, 2), 48))
+        self.assertEqual(aperture, .3)
+        self.assertEqual(self.visual.cv.resize.call_args.args[0].shape, (130, 130, 3))
+        for i in (120, 160):
+            self.assertIsNone(self.take.track_face(frame, i))
+        np.testing.assert_array_equal(self.take.track_face(frame, 200)[0], face.anchors)
+        self.take.__exit__(None, None, None)
+        full.close.assert_called_once()
+        centered.close.assert_called_once()
+
 
 class FileFramesTest(unittest.TestCase):
     class Take:

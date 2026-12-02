@@ -196,10 +196,33 @@ no wrong registered accepts, and 6/117 unfamiliar accepts. Both banks contained
 20 labels, with test takes available for eight of them. The clips use a fixed
 lower-face crop and supplied boundaries. [Expanded enrollment report](results/silent-enrollment.json)
 
+#### Rejection with two taught commands
+
+Each command had three examples. The test used all 28 pairs of eight shared
+prompts. Each withheld clip was scored against all 28 command pairs. A cutoff
+selected using six calibration participants was applied to 13 holdout participants
+and another 17 audit participants.
+
+| Rule | Correct accepts, audit | Untaught accepts, audit |
+| --- | ---: | ---: |
+| DTW closest match | 947/952 | 7,140/7,140 |
+| Absolute distance | 532/952 | 167/7,140 |
+| Distance relative to the runner-up | 666/952 | 104/7,140 |
+| Distance relative to three untaught reference clips | 882/952 | 215/7,140 |
+| Distance relative to nine untaught reference clips | 868/952 | 51/7,140 |
+
+The nine-reference rule gave 714/728 correct accepts in the first group and
+868/952 in the audit. Correct acceptance varied from 25% to 100% across audit
+participants. The report distinguishes untaught shared prompts from each
+participant's individual prompts. These are repeated comparisons of 289 unique
+English lower-face recordings in the audit. The macOS app's review-only matcher
+does not apply these cutoffs. [Results and thresholds](results/two-command-rejection.json)
+
 ```sh
 runs/visual/.venv/bin/python -m scripts.benchmark_silent_camera --download --encoder-device mps
 runs/visual/.venv/bin/python -m scripts.benchmark_silent_rejection --download --encoder-device mps
 runs/visual/.venv/bin/python -m scripts.benchmark_silent_enrollment --download --encoder-device mps
+runs/visual/.venv/bin/python -m scripts.benchmark_command_rejection --download --encoder-device mps
 runs/visual/.venv/bin/python -m opensilence.personal calibrate \
   runs/commands/train runs/commands/validation-known runs/commands/validation-unknown --matcher dtw
 runs/visual/.venv/bin/python -m opensilence.personal camera runs/commands/train --matcher dtw

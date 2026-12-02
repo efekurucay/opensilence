@@ -1,0 +1,2069 @@
+{
+  "dataset": "TaL80",
+  "source": "https://ultrasuite.github.io/data/tal_corpus/",
+  "input": "Genuinely silent lower-face videos with supplied utterance boundaries and fixed cropping.",
+  "design": "Three taught examples per phrase. Eight shared prompts form 28 two-command banks. Each held-out clip is tested against each bank and pair-trials reuse the same video. Each group contains different speakers. Reference examples and controls are from participants outside all three groups.",
+  "calibration_maximum_false_accept": 0.05,
+  "thresholds": {
+    "distance": 0.40777653455734253,
+    "runner_up_ratio": 0.8039946556091309,
+    "three_balanced": 0.9255402936812447,
+    "three_single_speaker": 0.9389212226535796,
+    "nine": 0.9389212226535796
+  },
+  "calibration": {
+    "distinct_clips": 102,
+    "ungated": {
+      "registered": 336,
+      "known_correct_accepted": 336,
+      "known_wrong_accepted": 0,
+      "known_shift_correct": 329,
+      "remaining_shared": 1008,
+      "remaining_shared_accepted": 1008,
+      "individual": 1512,
+      "individual_accepted": 1512
+    },
+    "rules": {
+      "distance": {
+        "total": {
+          "registered": 336,
+          "known_correct_accepted": 175,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 329,
+          "remaining_shared": 1008,
+          "remaining_shared_accepted": 0,
+          "individual": 1512,
+          "individual_accepted": 103
+        },
+        "by_speaker": {
+          "16fe": {
+            "registered": 56,
+            "known_correct_accepted": 28,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 14
+          },
+          "17ms": {
+            "registered": 56,
+            "known_correct_accepted": 14,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "18fo": {
+            "registered": 56,
+            "known_correct_accepted": 35,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 53,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 89
+          },
+          "19fs": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "20fs": {
+            "registered": 56,
+            "known_correct_accepted": 35,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "21me": {
+            "registered": 56,
+            "known_correct_accepted": 14,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 52,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          }
+        }
+      },
+      "runner_up_ratio": {
+        "total": {
+          "registered": 336,
+          "known_correct_accepted": 251,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 329,
+          "remaining_shared": 1008,
+          "remaining_shared_accepted": 18,
+          "individual": 1512,
+          "individual_accepted": 108
+        },
+        "by_speaker": {
+          "16fe": {
+            "registered": 56,
+            "known_correct_accepted": 43,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 20
+          },
+          "17ms": {
+            "registered": 56,
+            "known_correct_accepted": 43,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 4
+          },
+          "18fo": {
+            "registered": 56,
+            "known_correct_accepted": 31,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 53,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 16,
+            "individual": 252,
+            "individual_accepted": 69
+          },
+          "19fs": {
+            "registered": 56,
+            "known_correct_accepted": 55,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 2
+          },
+          "20fs": {
+            "registered": 56,
+            "known_correct_accepted": 52,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 2,
+            "individual": 252,
+            "individual_accepted": 8
+          },
+          "21me": {
+            "registered": 56,
+            "known_correct_accepted": 27,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 52,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 5
+          }
+        }
+      },
+      "three_balanced": {
+        "total": {
+          "registered": 336,
+          "known_correct_accepted": 329,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 329,
+          "remaining_shared": 1008,
+          "remaining_shared_accepted": 0,
+          "individual": 1512,
+          "individual_accepted": 69
+        },
+        "by_speaker": {
+          "16fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "17ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 14
+          },
+          "18fo": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 53,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 27
+          },
+          "19fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "20fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 14
+          },
+          "21me": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 52,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          }
+        }
+      },
+      "three_single_speaker": {
+        "total": {
+          "registered": 336,
+          "known_correct_accepted": 329,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 329,
+          "remaining_shared": 1008,
+          "remaining_shared_accepted": 53,
+          "individual": 1512,
+          "individual_accepted": 35
+        },
+        "by_speaker": {
+          "16fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "17ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 23,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "18fo": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 53,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 21
+          },
+          "19fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "20fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 12,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "21me": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 52,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 18,
+            "individual": 252,
+            "individual_accepted": 0
+          }
+        }
+      },
+      "nine": {
+        "total": {
+          "registered": 336,
+          "known_correct_accepted": 329,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 329,
+          "remaining_shared": 1008,
+          "remaining_shared_accepted": 6,
+          "individual": 1512,
+          "individual_accepted": 28
+        },
+        "by_speaker": {
+          "16fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "17ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "18fo": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 53,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 21
+          },
+          "19fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "20fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "21me": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 52,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          }
+        }
+      }
+    }
+  },
+  "holdout": {
+    "distinct_clips": 221,
+    "ungated": {
+      "registered": 728,
+      "known_correct_accepted": 728,
+      "known_wrong_accepted": 0,
+      "known_shift_correct": 724,
+      "remaining_shared": 2184,
+      "remaining_shared_accepted": 2184,
+      "individual": 3276,
+      "individual_accepted": 3276
+    },
+    "rules": {
+      "distance": {
+        "total": {
+          "registered": 728,
+          "known_correct_accepted": 490,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 724,
+          "remaining_shared": 2184,
+          "remaining_shared_accepted": 52,
+          "individual": 3276,
+          "individual_accepted": 168
+        },
+        "by_speaker": {
+          "51fe": {
+            "registered": 56,
+            "known_correct_accepted": 42,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "52fs": {
+            "registered": 56,
+            "known_correct_accepted": 42,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "53fe": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 11,
+            "individual": 252,
+            "individual_accepted": 43
+          },
+          "54mn": {
+            "registered": 56,
+            "known_correct_accepted": 35,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "55fs": {
+            "registered": 56,
+            "known_correct_accepted": 42,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "56me": {
+            "registered": 56,
+            "known_correct_accepted": 42,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 13
+          },
+          "57ms": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "58fs": {
+            "registered": 56,
+            "known_correct_accepted": 28,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "59fe": {
+            "registered": 56,
+            "known_correct_accepted": 21,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "60ms": {
+            "registered": 56,
+            "known_correct_accepted": 28,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 53,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 27
+          },
+          "61fs": {
+            "registered": 56,
+            "known_correct_accepted": 42,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 17,
+            "individual": 252,
+            "individual_accepted": 57
+          },
+          "62me": {
+            "registered": 56,
+            "known_correct_accepted": 28,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "63me": {
+            "registered": 56,
+            "known_correct_accepted": 42,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          }
+        }
+      },
+      "runner_up_ratio": {
+        "total": {
+          "registered": 728,
+          "known_correct_accepted": 551,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 724,
+          "remaining_shared": 2184,
+          "remaining_shared_accepted": 43,
+          "individual": 3276,
+          "individual_accepted": 134
+        },
+        "by_speaker": {
+          "51fe": {
+            "registered": 56,
+            "known_correct_accepted": 45,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "52fs": {
+            "registered": 56,
+            "known_correct_accepted": 42,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 12
+          },
+          "53fe": {
+            "registered": 56,
+            "known_correct_accepted": 47,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 1,
+            "individual": 252,
+            "individual_accepted": 13
+          },
+          "54mn": {
+            "registered": 56,
+            "known_correct_accepted": 34,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 3,
+            "individual": 252,
+            "individual_accepted": 25
+          },
+          "55fs": {
+            "registered": 56,
+            "known_correct_accepted": 51,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 3
+          },
+          "56me": {
+            "registered": 56,
+            "known_correct_accepted": 39,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 5,
+            "individual": 252,
+            "individual_accepted": 5
+          },
+          "57ms": {
+            "registered": 56,
+            "known_correct_accepted": 48,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 3,
+            "individual": 252,
+            "individual_accepted": 15
+          },
+          "58fs": {
+            "registered": 56,
+            "known_correct_accepted": 53,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 4,
+            "individual": 252,
+            "individual_accepted": 1
+          },
+          "59fe": {
+            "registered": 56,
+            "known_correct_accepted": 25,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 4
+          },
+          "60ms": {
+            "registered": 56,
+            "known_correct_accepted": 31,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 53,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 10,
+            "individual": 252,
+            "individual_accepted": 24
+          },
+          "61fs": {
+            "registered": 56,
+            "known_correct_accepted": 46,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 14,
+            "individual": 252,
+            "individual_accepted": 21
+          },
+          "62me": {
+            "registered": 56,
+            "known_correct_accepted": 45,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 6
+          },
+          "63me": {
+            "registered": 56,
+            "known_correct_accepted": 45,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 3,
+            "individual": 252,
+            "individual_accepted": 5
+          }
+        }
+      },
+      "three_balanced": {
+        "total": {
+          "registered": 728,
+          "known_correct_accepted": 714,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 724,
+          "remaining_shared": 2184,
+          "remaining_shared_accepted": 40,
+          "individual": 3276,
+          "individual_accepted": 70
+        },
+        "by_speaker": {
+          "51fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "52fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "53fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "54mn": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "55fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "56me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "57ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 17,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "58fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "59fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "60ms": {
+            "registered": 56,
+            "known_correct_accepted": 42,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 53,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "61fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 21
+          },
+          "62me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 14
+          },
+          "63me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 11,
+            "individual": 252,
+            "individual_accepted": 14
+          }
+        }
+      },
+      "three_single_speaker": {
+        "total": {
+          "registered": 728,
+          "known_correct_accepted": 714,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 724,
+          "remaining_shared": 2184,
+          "remaining_shared_accepted": 136,
+          "individual": 3276,
+          "individual_accepted": 28
+        },
+        "by_speaker": {
+          "51fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "52fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "53fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "54mn": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "55fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 24,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "56me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 33,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "57ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 17,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "58fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 33,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "59fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 11,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "60ms": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 53,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "61fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "62me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "63me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          }
+        }
+      },
+      "nine": {
+        "total": {
+          "registered": 728,
+          "known_correct_accepted": 714,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 724,
+          "remaining_shared": 2184,
+          "remaining_shared_accepted": 41,
+          "individual": 3276,
+          "individual_accepted": 14
+        },
+        "by_speaker": {
+          "51fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "52fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "53fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "54mn": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "55fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "56me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "57ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 17,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "58fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "59fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "60ms": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 53,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "61fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "62me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "63me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          }
+        }
+      }
+    }
+  },
+  "audit": {
+    "distinct_clips": 289,
+    "ungated": {
+      "registered": 952,
+      "known_correct_accepted": 947,
+      "known_wrong_accepted": 5,
+      "known_shift_correct": 929,
+      "remaining_shared": 2856,
+      "remaining_shared_accepted": 2856,
+      "individual": 4284,
+      "individual_accepted": 4284
+    },
+    "rules": {
+      "distance": {
+        "total": {
+          "registered": 952,
+          "known_correct_accepted": 532,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 929,
+          "remaining_shared": 2856,
+          "remaining_shared_accepted": 35,
+          "individual": 4284,
+          "individual_accepted": 132
+        },
+        "by_speaker": {
+          "65ms": {
+            "registered": 56,
+            "known_correct_accepted": 28,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "66fs": {
+            "registered": 56,
+            "known_correct_accepted": 42,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "67fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 25
+          },
+          "68fs": {
+            "registered": 56,
+            "known_correct_accepted": 21,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 50,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "69fs": {
+            "registered": 56,
+            "known_correct_accepted": 28,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "70ms": {
+            "registered": 56,
+            "known_correct_accepted": 28,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "71fi": {
+            "registered": 56,
+            "known_correct_accepted": 14,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "72fe": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 12,
+            "individual": 252,
+            "individual_accepted": 45
+          },
+          "73fe": {
+            "registered": 56,
+            "known_correct_accepted": 14,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 49,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 11,
+            "individual": 252,
+            "individual_accepted": 41
+          },
+          "74ms": {
+            "registered": 56,
+            "known_correct_accepted": 35,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "75fe": {
+            "registered": 56,
+            "known_correct_accepted": 35,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "76fe": {
+            "registered": 56,
+            "known_correct_accepted": 35,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "77ms": {
+            "registered": 56,
+            "known_correct_accepted": 7,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 49,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "78ms": {
+            "registered": 56,
+            "known_correct_accepted": 28,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "79fe": {
+            "registered": 56,
+            "known_correct_accepted": 35,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "80me": {
+            "registered": 56,
+            "known_correct_accepted": 35,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "81ms": {
+            "registered": 56,
+            "known_correct_accepted": 42,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          }
+        }
+      },
+      "runner_up_ratio": {
+        "total": {
+          "registered": 952,
+          "known_correct_accepted": 666,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 929,
+          "remaining_shared": 2856,
+          "remaining_shared_accepted": 27,
+          "individual": 4284,
+          "individual_accepted": 77
+        },
+        "by_speaker": {
+          "65ms": {
+            "registered": 56,
+            "known_correct_accepted": 50,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 2
+          },
+          "66fs": {
+            "registered": 56,
+            "known_correct_accepted": 44,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 1,
+            "individual": 252,
+            "individual_accepted": 6
+          },
+          "67fe": {
+            "registered": 56,
+            "known_correct_accepted": 48,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 3,
+            "individual": 252,
+            "individual_accepted": 4
+          },
+          "68fs": {
+            "registered": 56,
+            "known_correct_accepted": 27,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 50,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 2,
+            "individual": 252,
+            "individual_accepted": 1
+          },
+          "69fs": {
+            "registered": 56,
+            "known_correct_accepted": 55,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 1
+          },
+          "70ms": {
+            "registered": 56,
+            "known_correct_accepted": 46,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 2
+          },
+          "71fi": {
+            "registered": 56,
+            "known_correct_accepted": 28,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 2
+          },
+          "72fe": {
+            "registered": 56,
+            "known_correct_accepted": 44,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 3,
+            "individual": 252,
+            "individual_accepted": 5
+          },
+          "73fe": {
+            "registered": 56,
+            "known_correct_accepted": 13,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 49,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 9,
+            "individual": 252,
+            "individual_accepted": 35
+          },
+          "74ms": {
+            "registered": 56,
+            "known_correct_accepted": 46,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 3,
+            "individual": 252,
+            "individual_accepted": 3
+          },
+          "75fe": {
+            "registered": 56,
+            "known_correct_accepted": 48,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 2
+          },
+          "76fe": {
+            "registered": 56,
+            "known_correct_accepted": 48,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 1,
+            "individual": 252,
+            "individual_accepted": 1
+          },
+          "77ms": {
+            "registered": 56,
+            "known_correct_accepted": 4,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 49,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 2,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "78ms": {
+            "registered": 56,
+            "known_correct_accepted": 39,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 1,
+            "individual": 252,
+            "individual_accepted": 2
+          },
+          "79fe": {
+            "registered": 56,
+            "known_correct_accepted": 42,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 1,
+            "individual": 252,
+            "individual_accepted": 5
+          },
+          "80me": {
+            "registered": 56,
+            "known_correct_accepted": 43,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 1,
+            "individual": 252,
+            "individual_accepted": 5
+          },
+          "81ms": {
+            "registered": 56,
+            "known_correct_accepted": 41,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 1
+          }
+        }
+      },
+      "three_balanced": {
+        "total": {
+          "registered": 952,
+          "known_correct_accepted": 882,
+          "known_wrong_accepted": 2,
+          "known_shift_correct": 929,
+          "remaining_shared": 2856,
+          "remaining_shared_accepted": 118,
+          "individual": 4284,
+          "individual_accepted": 97
+        },
+        "by_speaker": {
+          "65ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "66fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "67fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 12,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "68fs": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 50,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 17,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "69fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "70ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "71fi": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "72fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 12,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "73fe": {
+            "registered": 56,
+            "known_correct_accepted": 35,
+            "known_wrong_accepted": 1,
+            "known_shift_correct": 49,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 12,
+            "individual": 252,
+            "individual_accepted": 20
+          },
+          "74ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "75fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 14
+          },
+          "76fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "77ms": {
+            "registered": 56,
+            "known_correct_accepted": 21,
+            "known_wrong_accepted": 1,
+            "known_shift_correct": 49,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "78ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 12,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "79fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 23,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "80me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "81ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          }
+        }
+      },
+      "three_single_speaker": {
+        "total": {
+          "registered": 952,
+          "known_correct_accepted": 875,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 929,
+          "remaining_shared": 2856,
+          "remaining_shared_accepted": 126,
+          "individual": 4284,
+          "individual_accepted": 74
+        },
+        "by_speaker": {
+          "65ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "66fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 32
+          },
+          "67fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "68fs": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 50,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 29,
+            "individual": 252,
+            "individual_accepted": 14
+          },
+          "69fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "70ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "71fi": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "72fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 18,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "73fe": {
+            "registered": 56,
+            "known_correct_accepted": 35,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 49,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "74ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "75fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 12,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "76fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "77ms": {
+            "registered": 56,
+            "known_correct_accepted": 14,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 49,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 11,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "78ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "79fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 38,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "80me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "81ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          }
+        }
+      },
+      "nine": {
+        "total": {
+          "registered": 952,
+          "known_correct_accepted": 868,
+          "known_wrong_accepted": 0,
+          "known_shift_correct": 929,
+          "remaining_shared": 2856,
+          "remaining_shared_accepted": 30,
+          "individual": 4284,
+          "individual_accepted": 21
+        },
+        "by_speaker": {
+          "65ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "66fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "67fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "68fs": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 50,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "69fs": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "70ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "71fi": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "72fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "73fe": {
+            "registered": 56,
+            "known_correct_accepted": 35,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 49,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 7
+          },
+          "74ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "75fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "76fe": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "77ms": {
+            "registered": 56,
+            "known_correct_accepted": 14,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 49,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "78ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 55,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 6,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "79fe": {
+            "registered": 56,
+            "known_correct_accepted": 49,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "80me": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          },
+          "81ms": {
+            "registered": 56,
+            "known_correct_accepted": 56,
+            "known_wrong_accepted": 0,
+            "known_shift_correct": 56,
+            "remaining_shared": 168,
+            "remaining_shared_accepted": 0,
+            "individual": 252,
+            "individual_accepted": 0
+          }
+        }
+      }
+    }
+  }
+}

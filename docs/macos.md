@@ -110,6 +110,17 @@ per take produced no motion passes. The benchmark measures capture quality.
 runs/visual/.venv/bin/python -m scripts.benchmark_capture_quality
 ```
 
+If full-frame tracking loses the face, OpenSilence also searches the middle
+of the camera frame. On 45 full-face silent clips, reducing the apparent face
+size by half across four replay conditions gave 180/180 usable takes with
+adaptive tracking and 133/180 with full-frame tracking. Blank frames never
+started tracking. Repeated still frames were rejected by the motion check.
+[Face tracking results](results/face-tracking.json)
+
+```sh
+runs/visual/.venv/bin/python -m scripts.benchmark_face_tracking
+```
+
 Personal Commands can use Turkish labels and labels in other languages. The app
 stores the label and visual embedding in the local Commands folder. It does
 not save the raw camera frames or access a microphone.
