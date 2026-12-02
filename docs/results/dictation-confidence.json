@@ -1,0 +1,949 @@
+{
+  "input": "Physically silent takes with SoniSpeech full-face video and Heard mouth crops",
+  "sonispeech": "https://doi.org/10.7298/xjjr-9m85",
+  "sonispeech_participants": 1,
+  "heard_revision": "https://huggingface.co/datasets/eschmechel/heard-lipread-pairs/tree/765c9c4a8831c32a9e0f099a587bd2705f616cc4",
+  "encoder_device": "mps",
+  "decoder": "Auto-AVSR beam 12 and 5 hypotheses",
+  "selection": "Choose the lowest development WER subject to each development coverage floor.",
+  "calibration_session": "001",
+  "calibration": {
+    "attempts": 50,
+    "selected": 50,
+    "exact": 1,
+    "decoded": 50,
+    "word_edits": 479,
+    "words": 701,
+    "wer": 0.6833095577746077
+  },
+  "cutoffs": {
+    "beam_consensus": {
+      "0.2": {
+        "cutoff": 0.8916666666666666,
+        "metrics": {
+          "attempts": 50,
+          "selected": 10,
+          "exact": 0,
+          "decoded": 10,
+          "word_edits": 109,
+          "words": 166,
+          "wer": 0.6566265060240963
+        }
+      },
+      "0.4": {
+        "cutoff": 0.6666666666666666,
+        "metrics": {
+          "attempts": 50,
+          "selected": 44,
+          "exact": 1,
+          "decoded": 44,
+          "word_edits": 428,
+          "words": 645,
+          "wer": 0.6635658914728683
+        }
+      },
+      "0.6": {
+        "cutoff": 0.6666666666666666,
+        "metrics": {
+          "attempts": 50,
+          "selected": 44,
+          "exact": 1,
+          "decoded": 44,
+          "word_edits": 428,
+          "words": 645,
+          "wer": 0.6635658914728683
+        }
+      }
+    },
+    "greedy_consensus": {
+      "0.2": {
+        "cutoff": 0.7222222222222222,
+        "metrics": {
+          "attempts": 50,
+          "selected": 11,
+          "exact": 1,
+          "decoded": 11,
+          "word_edits": 77,
+          "words": 142,
+          "wer": 0.5422535211267606
+        }
+      },
+      "0.4": {
+        "cutoff": 0.6153846153846154,
+        "metrics": {
+          "attempts": 50,
+          "selected": 26,
+          "exact": 1,
+          "decoded": 26,
+          "word_edits": 191,
+          "words": 346,
+          "wer": 0.5520231213872833
+        }
+      },
+      "0.6": {
+        "cutoff": 0.55,
+        "metrics": {
+          "attempts": 50,
+          "selected": 30,
+          "exact": 1,
+          "decoded": 30,
+          "word_edits": 233,
+          "words": 405,
+          "wer": 0.5753086419753086
+        }
+      }
+    },
+    "ctc_token_posterior": {
+      "0.2": {
+        "cutoff": 0.5396599173545837,
+        "metrics": {
+          "attempts": 50,
+          "selected": 29,
+          "exact": 1,
+          "decoded": 29,
+          "word_edits": 241,
+          "words": 417,
+          "wer": 0.5779376498800959
+        }
+      },
+      "0.4": {
+        "cutoff": 0.5396599173545837,
+        "metrics": {
+          "attempts": 50,
+          "selected": 29,
+          "exact": 1,
+          "decoded": 29,
+          "word_edits": 241,
+          "words": 417,
+          "wer": 0.5779376498800959
+        }
+      },
+      "0.6": {
+        "cutoff": 0.5329424142837524,
+        "metrics": {
+          "attempts": 50,
+          "selected": 30,
+          "exact": 1,
+          "decoded": 30,
+          "word_edits": 260,
+          "words": 437,
+          "wer": 0.5949656750572082
+        }
+      }
+    },
+    "mean_consensus": {
+      "0.2": {
+        "cutoff": 0.7791666666666667,
+        "metrics": {
+          "attempts": 50,
+          "selected": 14,
+          "exact": 1,
+          "decoded": 14,
+          "word_edits": 103,
+          "words": 192,
+          "wer": 0.5364583333333334
+        }
+      },
+      "0.4": {
+        "cutoff": 0.74375,
+        "metrics": {
+          "attempts": 50,
+          "selected": 20,
+          "exact": 1,
+          "decoded": 20,
+          "word_edits": 152,
+          "words": 274,
+          "wer": 0.5547445255474452
+        }
+      },
+      "0.6": {
+        "cutoff": 0.6583333333333333,
+        "metrics": {
+          "attempts": 50,
+          "selected": 33,
+          "exact": 1,
+          "decoded": 33,
+          "word_edits": 296,
+          "words": 474,
+          "wer": 0.6244725738396625
+        }
+      }
+    }
+  },
+  "held_out": {
+    "unselected": {
+      "attempts": 200,
+      "selected": 200,
+      "exact": 2,
+      "decoded": 200,
+      "word_edits": 1935,
+      "words": 2677,
+      "wer": 0.7228240567799776
+    },
+    "gated": {
+      "beam_consensus": {
+        "0.2": {
+          "attempts": 200,
+          "selected": 20,
+          "exact": 0,
+          "decoded": 20,
+          "word_edits": 224,
+          "words": 355,
+          "wer": 0.6309859154929578
+        },
+        "0.4": {
+          "attempts": 200,
+          "selected": 137,
+          "exact": 1,
+          "decoded": 137,
+          "word_edits": 1424,
+          "words": 2055,
+          "wer": 0.6929440389294403
+        },
+        "0.6": {
+          "attempts": 200,
+          "selected": 137,
+          "exact": 1,
+          "decoded": 137,
+          "word_edits": 1424,
+          "words": 2055,
+          "wer": 0.6929440389294403
+        }
+      },
+      "greedy_consensus": {
+        "0.2": {
+          "attempts": 200,
+          "selected": 20,
+          "exact": 0,
+          "decoded": 20,
+          "word_edits": 134,
+          "words": 284,
+          "wer": 0.47183098591549294
+        },
+        "0.4": {
+          "attempts": 200,
+          "selected": 51,
+          "exact": 0,
+          "decoded": 51,
+          "word_edits": 400,
+          "words": 732,
+          "wer": 0.546448087431694
+        },
+        "0.6": {
+          "attempts": 200,
+          "selected": 81,
+          "exact": 0,
+          "decoded": 81,
+          "word_edits": 686,
+          "words": 1151,
+          "wer": 0.5960034752389227
+        }
+      },
+      "ctc_token_posterior": {
+        "0.2": {
+          "attempts": 200,
+          "selected": 74,
+          "exact": 0,
+          "decoded": 74,
+          "word_edits": 668,
+          "words": 1157,
+          "wer": 0.5773552290406223
+        },
+        "0.4": {
+          "attempts": 200,
+          "selected": 74,
+          "exact": 0,
+          "decoded": 74,
+          "word_edits": 668,
+          "words": 1157,
+          "wer": 0.5773552290406223
+        },
+        "0.6": {
+          "attempts": 200,
+          "selected": 76,
+          "exact": 0,
+          "decoded": 76,
+          "word_edits": 685,
+          "words": 1180,
+          "wer": 0.5805084745762712
+        }
+      },
+      "mean_consensus": {
+        "0.2": {
+          "attempts": 200,
+          "selected": 21,
+          "exact": 0,
+          "decoded": 21,
+          "word_edits": 146,
+          "words": 321,
+          "wer": 0.45482866043613707
+        },
+        "0.4": {
+          "attempts": 200,
+          "selected": 37,
+          "exact": 0,
+          "decoded": 37,
+          "word_edits": 289,
+          "words": 569,
+          "wer": 0.507908611599297
+        },
+        "0.6": {
+          "attempts": 200,
+          "selected": 84,
+          "exact": 0,
+          "decoded": 84,
+          "word_edits": 779,
+          "words": 1287,
+          "wer": 0.6052836052836053
+        }
+      }
+    }
+  },
+  "external": {
+    "unselected": {
+      "attempts": 12,
+      "selected": 12,
+      "exact": 1,
+      "decoded": 12,
+      "word_edits": 30,
+      "words": 78,
+      "wer": 0.38461538461538464
+    },
+    "gated": {
+      "beam_consensus": {
+        "0.2": {
+          "attempts": 12,
+          "selected": 2,
+          "exact": 0,
+          "decoded": 2,
+          "word_edits": 3,
+          "words": 28,
+          "wer": 0.10714285714285714
+        },
+        "0.4": {
+          "attempts": 12,
+          "selected": 8,
+          "exact": 0,
+          "decoded": 8,
+          "word_edits": 24,
+          "words": 61,
+          "wer": 0.39344262295081966
+        },
+        "0.6": {
+          "attempts": 12,
+          "selected": 8,
+          "exact": 0,
+          "decoded": 8,
+          "word_edits": 24,
+          "words": 61,
+          "wer": 0.39344262295081966
+        }
+      },
+      "greedy_consensus": {
+        "0.2": {
+          "attempts": 12,
+          "selected": 4,
+          "exact": 0,
+          "decoded": 4,
+          "word_edits": 8,
+          "words": 35,
+          "wer": 0.22857142857142856
+        },
+        "0.4": {
+          "attempts": 12,
+          "selected": 8,
+          "exact": 1,
+          "decoded": 8,
+          "word_edits": 17,
+          "words": 54,
+          "wer": 0.3148148148148148
+        },
+        "0.6": {
+          "attempts": 12,
+          "selected": 8,
+          "exact": 1,
+          "decoded": 8,
+          "word_edits": 17,
+          "words": 54,
+          "wer": 0.3148148148148148
+        }
+      },
+      "ctc_token_posterior": {
+        "0.2": {
+          "attempts": 12,
+          "selected": 10,
+          "exact": 0,
+          "decoded": 10,
+          "word_edits": 23,
+          "words": 72,
+          "wer": 0.3194444444444444
+        },
+        "0.4": {
+          "attempts": 12,
+          "selected": 10,
+          "exact": 0,
+          "decoded": 10,
+          "word_edits": 23,
+          "words": 72,
+          "wer": 0.3194444444444444
+        },
+        "0.6": {
+          "attempts": 12,
+          "selected": 10,
+          "exact": 0,
+          "decoded": 10,
+          "word_edits": 23,
+          "words": 72,
+          "wer": 0.3194444444444444
+        }
+      },
+      "mean_consensus": {
+        "0.2": {
+          "attempts": 12,
+          "selected": 3,
+          "exact": 0,
+          "decoded": 3,
+          "word_edits": 6,
+          "words": 31,
+          "wer": 0.1935483870967742
+        },
+        "0.4": {
+          "attempts": 12,
+          "selected": 6,
+          "exact": 0,
+          "decoded": 6,
+          "word_edits": 15,
+          "words": 48,
+          "wer": 0.3125
+        },
+        "0.6": {
+          "attempts": 12,
+          "selected": 6,
+          "exact": 0,
+          "decoded": 6,
+          "word_edits": 15,
+          "words": 48,
+          "wer": 0.3125
+        }
+      }
+    }
+  },
+  "sessions": {
+    "009": {
+      "unselected": {
+        "attempts": 50,
+        "selected": 50,
+        "exact": 0,
+        "decoded": 50,
+        "word_edits": 476,
+        "words": 656,
+        "wer": 0.725609756097561
+      },
+      "gated": {
+        "beam_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 3,
+            "exact": 0,
+            "decoded": 3,
+            "word_edits": 26,
+            "words": 42,
+            "wer": 0.6190476190476191
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 37,
+            "exact": 0,
+            "decoded": 37,
+            "word_edits": 363,
+            "words": 522,
+            "wer": 0.6954022988505747
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 37,
+            "exact": 0,
+            "decoded": 37,
+            "word_edits": 363,
+            "words": 522,
+            "wer": 0.6954022988505747
+          }
+        },
+        "greedy_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 3,
+            "exact": 0,
+            "decoded": 3,
+            "word_edits": 18,
+            "words": 40,
+            "wer": 0.45
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 10,
+            "exact": 0,
+            "decoded": 10,
+            "word_edits": 87,
+            "words": 146,
+            "wer": 0.5958904109589042
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 19,
+            "exact": 0,
+            "decoded": 19,
+            "word_edits": 153,
+            "words": 248,
+            "wer": 0.6169354838709677
+          }
+        },
+        "ctc_token_posterior": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 18,
+            "exact": 0,
+            "decoded": 18,
+            "word_edits": 156,
+            "words": 259,
+            "wer": 0.6023166023166023
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 18,
+            "exact": 0,
+            "decoded": 18,
+            "word_edits": 156,
+            "words": 259,
+            "wer": 0.6023166023166023
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 19,
+            "exact": 0,
+            "decoded": 19,
+            "word_edits": 165,
+            "words": 268,
+            "wer": 0.6156716417910447
+          }
+        },
+        "mean_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 4,
+            "exact": 0,
+            "decoded": 4,
+            "word_edits": 36,
+            "words": 55,
+            "wer": 0.6545454545454545
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 8,
+            "exact": 0,
+            "decoded": 8,
+            "word_edits": 67,
+            "words": 113,
+            "wer": 0.5929203539823009
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 21,
+            "exact": 0,
+            "decoded": 21,
+            "word_edits": 177,
+            "words": 287,
+            "wer": 0.6167247386759582
+          }
+        }
+      }
+    },
+    "013": {
+      "unselected": {
+        "attempts": 50,
+        "selected": 50,
+        "exact": 1,
+        "decoded": 50,
+        "word_edits": 551,
+        "words": 717,
+        "wer": 0.7684797768479776
+      },
+      "gated": {
+        "beam_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 5,
+            "exact": 0,
+            "decoded": 5,
+            "word_edits": 66,
+            "words": 84,
+            "wer": 0.7857142857142857
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 34,
+            "exact": 0,
+            "decoded": 34,
+            "word_edits": 412,
+            "words": 560,
+            "wer": 0.7357142857142858
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 34,
+            "exact": 0,
+            "decoded": 34,
+            "word_edits": 412,
+            "words": 560,
+            "wer": 0.7357142857142858
+          }
+        },
+        "greedy_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 5,
+            "exact": 0,
+            "decoded": 5,
+            "word_edits": 44,
+            "words": 74,
+            "wer": 0.5945945945945946
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 13,
+            "exact": 0,
+            "decoded": 13,
+            "word_edits": 118,
+            "words": 206,
+            "wer": 0.5728155339805825
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 19,
+            "exact": 0,
+            "decoded": 19,
+            "word_edits": 189,
+            "words": 320,
+            "wer": 0.590625
+          }
+        },
+        "ctc_token_posterior": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 15,
+            "exact": 0,
+            "decoded": 15,
+            "word_edits": 144,
+            "words": 270,
+            "wer": 0.5333333333333333
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 15,
+            "exact": 0,
+            "decoded": 15,
+            "word_edits": 144,
+            "words": 270,
+            "wer": 0.5333333333333333
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 15,
+            "exact": 0,
+            "decoded": 15,
+            "word_edits": 144,
+            "words": 270,
+            "wer": 0.5333333333333333
+          }
+        },
+        "mean_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 5,
+            "exact": 0,
+            "decoded": 5,
+            "word_edits": 31,
+            "words": 73,
+            "wer": 0.4246575342465753
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 9,
+            "exact": 0,
+            "decoded": 9,
+            "word_edits": 73,
+            "words": 151,
+            "wer": 0.48344370860927155
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 20,
+            "exact": 0,
+            "decoded": 20,
+            "word_edits": 225,
+            "words": 352,
+            "wer": 0.6392045454545454
+          }
+        }
+      }
+    },
+    "016": {
+      "unselected": {
+        "attempts": 50,
+        "selected": 50,
+        "exact": 0,
+        "decoded": 50,
+        "word_edits": 474,
+        "words": 703,
+        "wer": 0.6742532005689901
+      },
+      "gated": {
+        "beam_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 9,
+            "exact": 0,
+            "decoded": 9,
+            "word_edits": 102,
+            "words": 183,
+            "wer": 0.5573770491803278
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 34,
+            "exact": 0,
+            "decoded": 34,
+            "word_edits": 336,
+            "words": 522,
+            "wer": 0.6436781609195402
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 34,
+            "exact": 0,
+            "decoded": 34,
+            "word_edits": 336,
+            "words": 522,
+            "wer": 0.6436781609195402
+          }
+        },
+        "greedy_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 5,
+            "exact": 0,
+            "decoded": 5,
+            "word_edits": 35,
+            "words": 81,
+            "wer": 0.43209876543209874
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 13,
+            "exact": 0,
+            "decoded": 13,
+            "word_edits": 96,
+            "words": 205,
+            "wer": 0.4682926829268293
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 22,
+            "exact": 0,
+            "decoded": 22,
+            "word_edits": 199,
+            "words": 337,
+            "wer": 0.5905044510385756
+          }
+        },
+        "ctc_token_posterior": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 22,
+            "exact": 0,
+            "decoded": 22,
+            "word_edits": 219,
+            "words": 386,
+            "wer": 0.5673575129533679
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 22,
+            "exact": 0,
+            "decoded": 22,
+            "word_edits": 219,
+            "words": 386,
+            "wer": 0.5673575129533679
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 22,
+            "exact": 0,
+            "decoded": 22,
+            "word_edits": 219,
+            "words": 386,
+            "wer": 0.5673575129533679
+          }
+        },
+        "mean_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 7,
+            "exact": 0,
+            "decoded": 7,
+            "word_edits": 52,
+            "words": 119,
+            "wer": 0.4369747899159664
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 11,
+            "exact": 0,
+            "decoded": 11,
+            "word_edits": 87,
+            "words": 177,
+            "wer": 0.4915254237288136
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 26,
+            "exact": 0,
+            "decoded": 26,
+            "word_edits": 260,
+            "words": 428,
+            "wer": 0.6074766355140186
+          }
+        }
+      }
+    },
+    "018": {
+      "unselected": {
+        "attempts": 50,
+        "selected": 50,
+        "exact": 1,
+        "decoded": 50,
+        "word_edits": 434,
+        "words": 601,
+        "wer": 0.7221297836938436
+      },
+      "gated": {
+        "beam_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 3,
+            "exact": 0,
+            "decoded": 3,
+            "word_edits": 30,
+            "words": 46,
+            "wer": 0.6521739130434783
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 32,
+            "exact": 1,
+            "decoded": 32,
+            "word_edits": 313,
+            "words": 451,
+            "wer": 0.6940133037694013
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 32,
+            "exact": 1,
+            "decoded": 32,
+            "word_edits": 313,
+            "words": 451,
+            "wer": 0.6940133037694013
+          }
+        },
+        "greedy_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 7,
+            "exact": 0,
+            "decoded": 7,
+            "word_edits": 37,
+            "words": 89,
+            "wer": 0.4157303370786517
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 15,
+            "exact": 0,
+            "decoded": 15,
+            "word_edits": 99,
+            "words": 175,
+            "wer": 0.5657142857142857
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 21,
+            "exact": 0,
+            "decoded": 21,
+            "word_edits": 145,
+            "words": 246,
+            "wer": 0.5894308943089431
+          }
+        },
+        "ctc_token_posterior": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 19,
+            "exact": 0,
+            "decoded": 19,
+            "word_edits": 149,
+            "words": 242,
+            "wer": 0.6157024793388429
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 19,
+            "exact": 0,
+            "decoded": 19,
+            "word_edits": 149,
+            "words": 242,
+            "wer": 0.6157024793388429
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 20,
+            "exact": 0,
+            "decoded": 20,
+            "word_edits": 157,
+            "words": 256,
+            "wer": 0.61328125
+          }
+        },
+        "mean_consensus": {
+          "0.2": {
+            "attempts": 50,
+            "selected": 5,
+            "exact": 0,
+            "decoded": 5,
+            "word_edits": 27,
+            "words": 74,
+            "wer": 0.36486486486486486
+          },
+          "0.4": {
+            "attempts": 50,
+            "selected": 9,
+            "exact": 0,
+            "decoded": 9,
+            "word_edits": 62,
+            "words": 128,
+            "wer": 0.484375
+          },
+          "0.6": {
+            "attempts": 50,
+            "selected": 17,
+            "exact": 0,
+            "decoded": 17,
+            "word_edits": 117,
+            "words": 220,
+            "wer": 0.5318181818181819
+          }
+        }
+      }
+    }
+  }
+}

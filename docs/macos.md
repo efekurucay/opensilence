@@ -73,6 +73,14 @@ The stock model is the default. Automatic endpoint trimming stays off. It saved
 77–106 ms of median inference on simulated pauses but increased word errors. The
 change on naturally padded takes was uncertain at the tested sample size.
 
+The [decoder confidence benchmark](results/dictation-confidence.json) tested
+agreement between hypotheses and CTC token confidence. Its thresholds were
+chosen on one SoniSpeech session and applied to four other sessions from the
+same participant. At a 40% calibration coverage floor, agreement between greedy
+and beam decoding retained 51 of 200 held-out takes, with 54.6% word error rate
+among retained takes and zero exact transcripts. The full sample had 72.3% word
+error rate. These confidence scores are not used for automatic insertion.
+
 [Personal calibration](results/macos-dictation-calibration.json) ·
 [Independent clips](results/macos-dictation-external.json) ·
 [Beam hypothesis analysis](results/macos-dictation-oracle.json) ·
@@ -86,6 +94,7 @@ exported by the [CTC training recipe](visual.md#silent-video-adaptation).
 uv pip install --python runs/visual/.venv/bin/python 'sentencepiece==0.2.3'
 runs/visual/.venv/bin/python -m scripts.benchmark_macos_dictation calibration
 runs/visual/.venv/bin/python -m scripts.benchmark_macos_dictation oracle
+runs/visual/.venv/bin/python -m scripts.benchmark_dictation_confidence --encoder-device mps
 runs/visual/.venv/bin/python -m scripts.benchmark_external_dictation --encoder-device mps
 runs/visual/.venv/bin/python -m scripts.benchmark_mac_endpoints --encoder-device mps
 ```
