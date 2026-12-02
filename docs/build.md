@@ -1,5 +1,7 @@
 # Build and test an OpenSilence prototype
 
+If you have a laptop or phone camera and want to try dictation with the hardware you already own, use the [video-only guide](visual.md).
+
 Start with the software rehearsal, then collect real bench data. The RF target is a wearable sensor that can decode silent articulation. The build below reaches a programmable bench instrument and a bounded command recognizer. The wearable RF board, antenna geometry, enclosure, continuous capture, and training corpus need their own design and physical validation.
 
 ## 1. Rehearse the full software path

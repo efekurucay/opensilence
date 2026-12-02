@@ -1,0 +1,77 @@
+import contextlib
+import io
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+from opensilence.visual import camera_loop, file_frames
+
+
+class FileFramesTest(unittest.TestCase):
+    class Capture:
+        def __init__(self, fps):
+            self.fps = fps
+            self.seek = None
+            self.released = False
+
+        def isOpened(self):
+            return True
+
+        def get(self, _):
+            return self.fps
+
+        def set(self, _, value):
+            self.seek = value
+            return True
+
+        def read(self):
+            return True, "frame"
+
+        def release(self):
+            self.released = True
+
+    class CV:
+        CAP_PROP_FPS = 1
+        CAP_PROP_POS_MSEC = 2
+
+        def __init__(self, capture):
+            self.capture = capture
+
+        def VideoCapture(self, _):
+            return self.capture
+
+    def test_file_seek_duration_and_cleanup(self):
+        capture = self.Capture(4)
+        received = list(file_frames(self.CV(capture), Path("fixture.mp4"), 1.5, 0.75))
+        self.assertEqual(capture.seek, 1500)
+        self.assertEqual([timestamp for timestamp, _ in received], [0, 0.25, 0.5])
+        self.assertTrue(capture.released)
+
+    def test_invalid_fps_releases_the_file(self):
+        capture = self.Capture(float("nan"))
+        with self.assertRaisesRegex(ValueError, "frame rate"):
+            list(file_frames(self.CV(capture), Path("fixture.mp4"), 0, 1))
+        self.assertTrue(capture.released)
+
+    def test_camera_retains_only_the_requested_take(self):
+        cv = Mock()
+        capture = cv.VideoCapture.return_value
+        capture.read.side_effect = [(True, frame) for frame in ("idle", "a", "b", "done")]
+        cv.waitKey.side_effect = [ord(" "), 0, ord(" "), 27]
+        cv.getWindowProperty.return_value = 1
+        seen = []
+
+        def recognize(frames):
+            seen.extend(frames)
+            return {"text": "visual result"}
+
+        reader = SimpleNamespace(cv=cv, resize=lambda frame: frame, read=recognize)
+        with (
+            patch("opensilence.visual.time.monotonic", side_effect=[0, 0.1, 0.6, 0.7]),
+            contextlib.redirect_stdout(io.StringIO()) as output,
+        ):
+            camera_loop(reader, 0, 8)
+        self.assertEqual(seen, [(0.1, "a"), (0.6, "b")])
+        self.assertIn("visual result", output.getvalue())
+        capture.release.assert_called_once()

@@ -13,6 +13,17 @@ OpenSilence is a research toolkit for recording speech-related sensor signals, c
 
 [Project site](https://efekurucay.com/opensilence/) · [Build a prototype](docs/build.md) · [Reproduce the results](docs/validation.md) · [Read the recording protocol](docs/protocol.md) · [Test existing headphones](docs/headphone-audio.md)
 
+## Try silent dictation with a camera
+
+On an Apple-silicon Mac, the [video-only mode](docs/visual.md) uses the built-in webcam or a phone video. The English research checkpoint runs locally with explicit start and stop controls.
+
+```sh
+bash scripts/setup-visual.sh
+./scripts/visual-camera.command
+```
+
+The true-silent test on SoniSpeech scored 67.1% pooled WER on 40 clips from two sessions. See the [results and checkpoint terms](docs/visual.md#what-was-measured).
+
 ## Try it
 
 Python 3.11+ is required. With [uv](https://docs.astral.sh/uv/), run:

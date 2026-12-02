@@ -1,0 +1,155 @@
+{
+  "dataset": "SoniSpeech",
+  "session": "SoniSpeech_silent_eval/session_009",
+  "articulation": "silent",
+  "model": "Auto-AVSR LRS3_V_WER19.1",
+  "input": "video-only",
+  "segments": 20,
+  "word_edits": 181,
+  "reference_words": 250,
+  "wer": 0.724,
+  "exact_segments": 0,
+  "abstentions": 0,
+  "results": [
+    {
+      "id": "test_00400",
+      "word_edits": 16,
+      "reference_words": 16,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00401",
+      "word_edits": 10,
+      "reference_words": 14,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00402",
+      "word_edits": 10,
+      "reference_words": 12,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00403",
+      "word_edits": 11,
+      "reference_words": 11,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00404",
+      "word_edits": 14,
+      "reference_words": 14,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00405",
+      "word_edits": 6,
+      "reference_words": 6,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00406",
+      "word_edits": 8,
+      "reference_words": 8,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00407",
+      "word_edits": 7,
+      "reference_words": 9,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00408",
+      "word_edits": 13,
+      "reference_words": 13,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00409",
+      "word_edits": 6,
+      "reference_words": 14,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00410",
+      "word_edits": 4,
+      "reference_words": 10,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00411",
+      "word_edits": 11,
+      "reference_words": 14,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00412",
+      "word_edits": 9,
+      "reference_words": 12,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00413",
+      "word_edits": 1,
+      "reference_words": 10,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00414",
+      "word_edits": 6,
+      "reference_words": 11,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00415",
+      "word_edits": 13,
+      "reference_words": 13,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00416",
+      "word_edits": 5,
+      "reference_words": 10,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00417",
+      "word_edits": 5,
+      "reference_words": 10,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00418",
+      "word_edits": 17,
+      "reference_words": 21,
+      "abstained": false,
+      "exact": false
+    },
+    {
+      "id": "test_00419",
+      "word_edits": 9,
+      "reference_words": 22,
+      "abstained": false,
+      "exact": false
+    }
+  ]
+}
