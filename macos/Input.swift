@@ -25,7 +25,9 @@ final class GlobalShortcut {
     var toggle: (() -> Void)?
     var beganHold: (() -> Bool)?
     var endedHold: ((Bool) -> Void)?
+    var chooseDraft: ((Int) -> Void)?
     private var hotkey: EventHotKeyRef?
+    private var draftKeys: [EventHotKeyRef] = []
     private var handler: EventHandlerRef?
     private var globalMonitor: Any?
     private var localMonitor: Any?
@@ -48,6 +50,27 @@ final class GlobalShortcut {
         return true
     }
 
+    func registerDraftKeys(count: Int) -> Bool {
+        clearDraftKeys()
+        guard handler != nil || installHandler() else { return false }
+        for (index, key) in [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3].prefix(count).enumerated() {
+            let id = EventHotKeyID(signature: 0x4F534C4E, id: UInt32(10 + index))
+            var ref: EventHotKeyRef?
+            guard RegisterEventHotKey(UInt32(key), UInt32(cmdKey | optionKey), id, GetApplicationEventTarget(),
+                                      UInt32(kEventHotKeyExclusive), &ref) == noErr, let ref else {
+                clearDraftKeys()
+                return false
+            }
+            draftKeys.append(ref)
+        }
+        return !draftKeys.isEmpty
+    }
+
+    func clearDraftKeys() {
+        for key in draftKeys { UnregisterEventHotKey(key) }
+        draftKeys.removeAll()
+    }
+
     private func installHandler() -> Bool {
         var event = EventTypeSpec(eventClass: OSType(kEventClassKeyboard),
                                   eventKind: UInt32(kEventHotKeyPressed))
@@ -58,12 +81,16 @@ final class GlobalShortcut {
                                            EventParamType(typeEventHotKeyID), nil,
                                            MemoryLayout<EventHotKeyID>.size, nil, &pressed)
             let shortcut = Unmanaged<GlobalShortcut>.fromOpaque(context).takeUnretainedValue()
-            guard result == noErr, pressed.signature == 0x4F534C4E,
-                  Int(pressed.id) == shortcut.binding?.rawValue else {
+            guard result == noErr, pressed.signature == 0x4F534C4E else { return OSStatus(eventNotHandledErr) }
+            let id = Int(pressed.id)
+            if id == shortcut.binding?.rawValue {
+                shortcut.cancelHold()
+                shortcut.toggle?()
+            } else if shortcut.draftKeys.indices.contains(id - 10) {
+                shortcut.chooseDraft?(id - 10)
+            } else {
                 return OSStatus(eventNotHandledErr)
             }
-            shortcut.cancelHold()
-            shortcut.toggle?()
             return noErr
         }, 1, &event, Unmanaged.passUnretained(self).toOpaque(), &handler)
         return status == noErr
@@ -136,6 +163,7 @@ final class GlobalShortcut {
 
     deinit {
         _ = enableHold(false)
+        clearDraftKeys()
         if let hotkey { UnregisterEventHotKey(hotkey) }
         if let handler { RemoveEventHandler(handler) }
     }
@@ -169,6 +197,8 @@ struct TextTarget {
         guard AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success else { return nil }
         return value
     }
+
+    var isCurrent: Bool { verifiedElement() != nil }
 
     private func verifiedElement() -> AXUIElement? {
         guard AXIsProcessTrusted(),

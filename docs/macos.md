@@ -29,17 +29,24 @@ The preview is ad hoc signed. If macOS blocks a downloaded copy, follow Apple's
 [Open Anyway instructions](https://support.apple.com/en-us/102445) for OpenSilence
 after attempting to open it.
 
-Results appear as drafts by default. Choose **Review Last Result…** to edit the
-draft, choose another candidate when available and copy it. **Copy Last Result**
-copies the top candidate directly. Each new dictation or command take clears the
-current draft.
+Results appear as drafts by default. When the original editor and selection are
+still focused, the app shows up to three candidates for 20 seconds. Press
+**⌘⌥1**, **⌘⌥2** or **⌘⌥3** to insert that candidate at the original caret.
+Open **Review Last Result…** to edit or copy the draft after the panel closes.
+Each new dictation or command take clears the current draft.
+
+Inserting with a numbered shortcut or copying an exact candidate in **Review
+Last Result…** saves that choice on this Mac. If a future take shows the same
+first candidate and includes your preferred alternative, that alternative moves
+to the top. The recognition model's weights stay fixed.
 
 You can opt in to **Automatically insert unreviewed results** in Settings.
+The keyboard candidate panel appears for drafts that have not been inserted.
 OpenSilence checks the original app, focused accessibility element and selection
 before inserting. Secure fields and editors that do not expose their selection are
 excluded.
 When a dictation take has little variation in lip motion, its text stays available
-under **Review Last Result…**. This helps keep mouth movements such as a yawn
+for manual review. This helps keep mouth movements such as a yawn
 from sending text to the editor. In prerecorded checks, the motion rule withheld
 30 of 31 trackable yawns from automatic insertion eligibility. All 220 silent
 takes met both motion requirements at the source rate. At half rate, 2 of the 220

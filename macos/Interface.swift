@@ -137,6 +137,7 @@ final class CaptureStatus {
     private let panel: NSPanel
     private let title = NSTextField(labelWithString: "")
     private let signal = NSImageView()
+    private let choices = (1...3).map { _ in NSTextField(labelWithString: "") }
 
     init() {
         panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 290, height: 46),
@@ -153,9 +154,17 @@ final class CaptureStatus {
         material.wantsLayer = true
         material.layer?.cornerRadius = 14
         material.layer?.masksToBounds = true
-        let stack = NSStackView(views: [signal, title])
-        stack.spacing = 9
-        stack.alignment = .centerY
+        let heading = NSStackView(views: [signal, title])
+        heading.spacing = 9
+        heading.alignment = .centerY
+        for choice in choices {
+            choice.font = .systemFont(ofSize: 13)
+            choice.lineBreakMode = .byTruncatingTail
+        }
+        let stack = NSStackView(views: [heading] + choices)
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 6
         title.font = .systemFont(ofSize: 13, weight: .semibold)
         title.lineBreakMode = .byTruncatingTail
         signal.imageScaling = .scaleProportionallyDown
@@ -172,10 +181,16 @@ final class CaptureStatus {
         panel.contentView = material
     }
 
-    func show(_ message: String, symbol: String, color: NSColor = .labelColor) {
+    func show(_ message: String, symbol: String, color: NSColor = .labelColor, candidates: [String] = []) {
         title.stringValue = message
         signal.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
         signal.contentTintColor = color
+        for (index, choice) in choices.enumerated() {
+            choice.isHidden = !candidates.indices.contains(index)
+            if !choice.isHidden { choice.stringValue = "⌘⌥\(index + 1)   \(candidates[index])" }
+        }
+        panel.setContentSize(NSSize(width: candidates.isEmpty ? 290 : 480,
+                                    height: 46 + 22 * candidates.count))
         if let screen = NSScreen.screens.first(where: { $0.frame.contains(NSEvent.mouseLocation) }) ?? NSScreen.main {
             let visible = screen.visibleFrame
             panel.setFrameOrigin(NSPoint(x: visible.midX - panel.frame.width / 2, y: visible.minY + 60))

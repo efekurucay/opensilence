@@ -39,6 +39,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var pendingRepair = false
     private var lastText = ""
     private var lastAlternatives: [String] = []
+    private var lastDictationCandidates: [String] = []
+    private let dictationChoices = DictationChoices()
+    private var draftTarget: TextTarget?
     private var commandMode = false
     private var trainingLabel: String?
     private var commandCount: Int?
@@ -68,6 +71,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         cameras.delegate = self
         updateCameraMenu([])
         shortcut.toggle = { [weak self] in self?.toggle() }
+        shortcut.chooseDraft = { [weak self] index in self?.chooseDraft(index) }
         shortcut.beganHold = { [weak self] in self?.beginFromHold() ?? false }
         shortcut.endedHold = { [weak self] cancel in
             guard let self else { return }
@@ -460,6 +464,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if mode != .enroll && !isPractice {
             lastText = ""
             lastAlternatives = []
+            lastDictationCandidates = []
         }
         let id = UUID().uuidString
         let useDTW = mode == .commands && elasticCommands
@@ -584,12 +589,23 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             flash(response.hint ?? "No result", "waveform")
             return
         }
-        lastText = text
-        lastAlternatives = (response.alternatives ?? []).map(formatDictation).filter { !$0.isEmpty && $0 != text }
+        let alternatives = (response.alternatives ?? []).map(formatDictation)
+        var seen = Set<String>()
+        let candidates = ([text] + alternatives).filter { !$0.isEmpty && seen.insert($0).inserted }
+        lastDictationCandidates = take.mode == .dictation ? candidates : []
+        let ranked = take.mode == .dictation ? dictationChoices.ranked(candidates) : candidates
+        lastText = ranked.first ?? text
+        lastAlternatives = Array(ranked.dropFirst())
         let limitedMotion = response.requiresReview == true
         let insertMode = take.mode == .dictation || automaticCommands
         let inserted = automaticPaste && insertMode && !holdDown && !take.reviewOnly && !limitedMotion
-            && take.target?.paste(text, joiningWords: take.mode == .dictation) == true
+            && take.target?.paste(lastText, joiningWords: take.mode == .dictation) == true
+        if !inserted, take.mode == .dictation, !holdDown, let target = take.target, target.isCurrent,
+           shortcut.registerDraftKeys(count: ranked.count) {
+            update(.ready, "Draft ready. Choose a numbered candidate.")
+            showDraftChoices(ranked, target: target)
+            return
+        }
         if limitedMotion {
             update(.ready, "Limited mouth movement. Check the draft in Review Last Result.")
             flash("Review draft in the menu", "doc.on.doc")
@@ -601,7 +617,37 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func showHUD(_ message: String, _ symbol: String, _ color: NSColor = .labelColor) {
         hideHUD?.cancel()
+        clearDraftTarget()
         hud.show(message, symbol: symbol, color: color)
+    }
+
+    private func showDraftChoices(_ candidates: [String], target: TextTarget) {
+        hideHUD?.cancel()
+        draftTarget = target
+        hud.show("Choose text to insert", symbol: "list.number", candidates: Array(candidates.prefix(3)))
+        let work = DispatchWorkItem { [weak self] in
+            self?.dismissHUD()
+            self?.update(.ready, "Draft ready. Choose Review Last Result.")
+        }
+        hideHUD = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20, execute: work)
+    }
+
+    private func clearDraftTarget() {
+        draftTarget = nil
+        shortcut.clearDraftKeys()
+    }
+
+    private func chooseDraft(_ index: Int) {
+        let candidates = [lastText] + lastAlternatives
+        guard phase == .ready, !holdDown, let target = draftTarget, candidates.indices.contains(index) else { return }
+        let selected = candidates[index]
+        let inserted = target.paste(selected, joiningWords: true)
+        if inserted { dictationChoices.remember(selected, from: lastDictationCandidates) }
+        lastAlternatives = candidates.filter { $0 != selected }
+        lastText = selected
+        update(.ready, inserted ? "Sent to the editor." : "Editor focus changed. Your choice is still available to copy.")
+        flash(inserted ? "Sent to editor" : "Draft ready in the menu", inserted ? "checkmark" : "doc.on.doc")
     }
 
     private func flash(_ message: String, _ symbol: String, duration: TimeInterval = 1.8) {
@@ -613,6 +659,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func dismissHUD() {
         hideHUD?.cancel()
+        clearDraftTarget()
         hud.hide()
     }
 
@@ -713,6 +760,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func reviewLast() {
         guard !lastText.isEmpty else { return }
+        dismissHUD()
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
         alert.messageText = "Review last result"
@@ -724,6 +772,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         let text = draft.editor.string.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
+        dictationChoices.remember(text, from: lastDictationCandidates)
         lastText = text
         lastAlternatives.removeAll()
         copyLast()
