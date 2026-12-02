@@ -90,6 +90,14 @@ and beam decoding retained 51 of 200 held-out takes, with 54.6% word error rate
 among retained takes and zero exact transcripts. The full sample had 72.3% word
 error rate. These confidence scores are not used for automatic insertion.
 
+In the [frame-rate replay](results/camera-frame-rate.json), all 48 silent
+takes matched their taught command at simulated 25, 15 and 10 frames per
+second. Each session had a 20-phrase bank and one separately voiced example
+per phrase. On those same takes, open dictation word error was 74.6% at 25 fps,
+78.0% at 15 fps and 87.5% at 10 fps with nearest-frame resampling. Linear
+interpolation did not recover the loss. The experiment reduces the rate after
+mouth crops were prepared and does not measure live face tracking.
+
 [Personal calibration](results/macos-dictation-calibration.json) ·
 [Independent clips](results/macos-dictation-external.json) ·
 [Beam hypothesis analysis](results/macos-dictation-oracle.json) ·
@@ -104,6 +112,7 @@ uv pip install --python runs/visual/.venv/bin/python 'sentencepiece==0.2.3'
 runs/visual/.venv/bin/python -m scripts.benchmark_macos_dictation calibration
 runs/visual/.venv/bin/python -m scripts.benchmark_macos_dictation oracle
 runs/visual/.venv/bin/python -m scripts.benchmark_dictation_confidence --encoder-device mps
+runs/visual/.venv/bin/python -m scripts.benchmark_frame_rate --encoder-device mps
 runs/visual/.venv/bin/python -m scripts.benchmark_external_dictation --encoder-device mps
 runs/visual/.venv/bin/python -m scripts.benchmark_mac_endpoints --encoder-device mps
 runs/visual/.venv/bin/python -m scripts.benchmark_flare \

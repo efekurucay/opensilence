@@ -1,0 +1,54 @@
+{
+  "source": "https://doi.org/10.7298/xjjr-9m85",
+  "scope": "Prepared genuinely silent mouth crops with simulated camera frame rates.",
+  "command_enrollment": "20 separately vocalized prompts per session; no distance cutoff.",
+  "participants": 1,
+  "sessions": [
+    "009",
+    "013",
+    "016"
+  ],
+  "encoder_device": "mps",
+  "results": {
+    "25-source": {
+      "takes": 48,
+      "commands": 48,
+      "dictation_exact": 0,
+      "edits": 447,
+      "words": 599,
+      "wer": 0.7462437395659433
+    },
+    "15-nearest": {
+      "takes": 48,
+      "commands": 48,
+      "dictation_exact": 0,
+      "edits": 467,
+      "words": 599,
+      "wer": 0.7796327212020033
+    },
+    "15-linear": {
+      "takes": 48,
+      "commands": 48,
+      "dictation_exact": 0,
+      "edits": 468,
+      "words": 599,
+      "wer": 0.7813021702838063
+    },
+    "10-nearest": {
+      "takes": 48,
+      "commands": 48,
+      "dictation_exact": 0,
+      "edits": 524,
+      "words": 599,
+      "wer": 0.8747913188647746
+    },
+    "10-linear": {
+      "takes": 48,
+      "commands": 48,
+      "dictation_exact": 0,
+      "edits": 524,
+      "words": 599,
+      "wer": 0.8747913188647746
+    }
+  }
+}
