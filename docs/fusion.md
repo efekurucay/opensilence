@@ -1,10 +1,12 @@
 # OpenSilence sensor fusion
 
-This experiment combines the camera with a second view of the same articulation. The second input can be a laptop's active acoustic return, a phone camera, or a separate RF reader that writes the OpenSilence recording format. The prototype recognizes a short list of trained commands. Open-vocabulary visual dictation remains available via the [camera mode](visual.md).
+This benchmark combines the camera with a second measurement of the same articulation. The second input can be headphone motion, an active acoustic return, a phone camera, or a separate RF reader that writes the OpenSilence recording format. It evaluates a short list of trained commands. Open-vocabulary visual dictation remains available via the [camera mode](visual.md).
 
 ## How it works
 
-The camera records a short take and reduces aligned mouth crops to 12 × 12 grayscale features.
+The camera records a short take and extracts aligned mouth crops. Acoustic capture defaults to
+12 × 12 grayscale features. Headphone motion capture and acoustic capture with
+`--learned-video` use the frozen Auto-AVSR visual encoder.
 The chirp probe emits a 3 kHz-wide sweep every 40 ms. Matched filtering estimates the return
 at different delays and checks contrast against an inter-pulse control. The carrier probe emits
 18, 20 and 21 kHz tones together. It correlates each 40 ms block against sine and cosine at
@@ -18,7 +20,30 @@ This is OpenSilence's experimental implementation. The ingredients have establis
 
 ## Try the hardware you have
 
-Install the [visual runtime](visual.md) first. List the available microphone and speaker without opening either.
+Install the [visual runtime](visual.md) first.
+
+### Headphone motion on macOS
+
+Build the recorder, connect and wear a motion-capable headset, and make it the Mac's audio
+output. The passive check reports Core Motion availability and permission status. Verify a
+live stream with a paired take. The recorder uses rotation and acceleration and does not
+open the microphone. [Apple Core Motion](https://developer.apple.com/documentation/coremotion/cmheadphonemotionmanager)
+
+```sh
+bash scripts/build-headphone-motion.sh
+runs/visual/.venv/bin/python -m opensilence.fusion_capture motion-check
+runs/visual/.venv/bin/python -m opensilence.fusion_capture capture-motion runs/motion/train take-01 \
+  --speaker p01 --session a --prompt "yeni not"
+```
+
+Grant Motion & Fitness and camera access when macOS requests them. In the camera preview,
+wait for the Space prompt, press Space, then mouth the phrase silently. The files contain
+camera embeddings and six motion channels with elapsed host receipt timestamps. Full
+camera frames stay in memory. Incomplete motion windows fail the paired take.
+
+### Active acoustic return
+
+List the available microphone and speaker without opening either.
 
 ```sh
 runs/visual/.venv/bin/python -m opensilence.fusion_capture devices
@@ -30,7 +55,7 @@ Use the built-in speaker and microphone first. Take off headphones for this benc
 runs/visual/.venv/bin/python -m opensilence.fusion_capture tone-check --input 0 --output 1
 runs/visual/.venv/bin/python -m opensilence.fusion_capture audio-check --probe carrier --input 0 --output 1
 runs/visual/.venv/bin/python -m opensilence.fusion_capture capture runs/fusion/train take-01 \
-  --probe carrier --input 0 --output 1 --speaker p01 --session a --prompt "aç"
+  --probe carrier --input 0 --output 1 --learned-video --speaker p01 --session a --prompt "aç"
 ```
 
 The microphone activation and acoustic emission for a paired take start after pressing **Space** in the preview. For inference a low-quality acoustic channel can be omitted with `--allow-camera-only`. A model for the camera features is still required. If the built-in audio route cannot pass the bench check, two existing cameras provide a second way to prepare paired inputs. Record the same take from the front and a second angle with both lips visible. Use a clear shared visual start cue so you can select the start time for each video.
@@ -53,6 +78,8 @@ runs/visual/.venv/bin/python -m opensilence.fusion_capture import-cameras \
 
 With any second sensor, place the simultaneously captured takes in matching paths under `video/` and `sensor/`. Keep the same camera and sensor arrangement for a dataset. Record multiple examples per command across separate sessions, and use the same label for the two files from each take.
 
+### Evaluate and fit
+
 ```sh
 uv run python -m opensilence.fusion fit runs/fusion/train runs/fusion/model \
   --validation runs/fusion/validation
@@ -62,7 +89,43 @@ uv run python -m opensilence.fusion predict runs/fusion/model \
   runs/fusion/inference/video/take-20.jsonl runs/fusion/inference/sensor/take-20.jsonl
 ```
 
+For a rejection-aware comparison, include the same registered labels in train,
+validation and test. Use separate recording sessions. Add unfamiliar phrases, stillness,
+head turns, chewing and headset reseating to validation and test. Mark controls with
+`--articulation control`, and use distinct prompts for unfamiliar phrases. The model selects a
+fusion weight and acceptance margins on validation, with a 10% maximum validation false
+accept rate by default. The held-out report counts correct, wrong, rejected and false
+accepted takes separately. The limit applies to validation and the held-out report measures
+how it transfers.
+
+```sh
+uv run python -m opensilence.fusion benchmark runs/motion/train runs/motion/test \
+  --validation runs/motion/validation --open-set
+uv run python -m opensilence.fusion fit runs/motion/train runs/motion/model \
+  --validation runs/motion/validation --open-set
+```
+
+An open-set model outputs `null` for a rejected prediction. If the caller supplies only
+camera features, it uses the camera's separately calibrated margin.
+
 ## What the experiments showed
+
+- **Headphone simulation.** For 24 actual silent TaL80 clips from three held-out
+  speakers, a low-resolution pixel baseline scored 5/24. Simulated IMU and acoustic
+  channels were driven by a camera-derived motion trace and subjected to independent
+  noise and placement changes. The three reference runs with validation-selected
+  weights scored 4/24, 6/24 and 6/24 with all channels available. Simulated reseating
+  gave 4/24, 5/24 and 3/24. When both channels were unavailable the predictor used
+  camera alone. A clean acoustic carrier also passed the quality gate with mouth
+  coupling disabled. The simulation does not contain measurements from physical
+  headphones. [Simulation report](results/headphone-simulation.json)
+- **Learned camera on the same simulation.** With Auto-AVSR embeddings and
+  bounded dynamic time warping, camera-only retrieval was 24/24. Adding the two
+  simulated channels with validation-selected weights gave 22/24, 24/24 and
+  22/24 under the reference condition. This comparison uses eight registered
+  phrases and a fixed region in the presegmented videos. It measures closed-set
+  retrieval and does not measure rejection or a physical headset.
+  [Simulation report](results/headphone-simulation.json)
 
 - **MacBook Pro M5 built-in devices.** At 12% system output volume, individually played
   tones from 17 to 21 kHz showed about 16–17 dB contrast. Two four-second stationary
@@ -82,6 +145,7 @@ uv run python -m opensilence.fusion predict runs/fusion/model \
 
 ```sh
 PYTHONPATH=. runs/visual/.venv/bin/python scripts/benchmark_fusion.py
+runs/visual/.venv/bin/python -m scripts.benchmark_headphone_simulation --learned-camera --encoder-device mps
 runs/visual/.venv/bin/python -m scripts.benchmark_echo_templates --session 001
 runs/visual/.venv/bin/python -m scripts.benchmark_echo_templates --session 009
 ```

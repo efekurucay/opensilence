@@ -1,6 +1,8 @@
 # Can I use headphones I already own?
 
-There are two experiments. OpenSilence's RF experiment needs a controlled RF source and a receiver that exposes coherent measurements such as S21. A standard Bluetooth audio connection exposes audio streams. Its presence provides no access to the RF measurements used by the bench adapter. A spare over-ear enclosure can still serve as a mechanical fixture for dedicated sensors. [Bluetooth Hands-Free Profile](https://www.bluetooth.com/specifications/specs/hands-free-profile-1-10/) · [OpenSilence RF bench](hardware.md)
+OpenSilence can collect motion from headphones that expose Apple Core Motion on macOS. This route reads acceleration and rotation alongside the Mac camera. It needs a compatible headset and Motion & Fitness permission. See the [headphone motion instructions](fusion.md#headphone-motion-on-macos).
+
+OpenSilence's RF experiment needs a controlled RF source and a receiver that exposes coherent measurements such as S21. A standard Bluetooth audio connection exposes audio streams. A spare over-ear enclosure can serve as a mechanical fixture for dedicated sensors. [Bluetooth Hands-Free Profile](https://www.bluetooth.com/specifications/specs/hands-free-profile-1-10/) · [OpenSilence RF bench](hardware.md)
 
 ## Acoustic experiment with existing headphones
 

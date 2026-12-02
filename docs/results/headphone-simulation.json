@@ -1,0 +1,2017 @@
+{
+  "scope": "Closed-set phrase retrieval with recorded camera and synthetic IMU and acoustic channels derived from video.",
+  "hardware_measurements": false,
+  "limitations": "Sensor units are modeled. Both channels share camera-derived articulation and a synchronous timebase. Noise and fixtures are uncalibrated. No microphone route, AirPods response, or latency was measured.",
+  "source": "https://ultrasuite.github.io/data/tal_corpus/",
+  "data_license": "CC BY-NC 4.0",
+  "classes": [
+    "029_xsil",
+    "030_xsil",
+    "031_xsil",
+    "032_xsil",
+    "033_xsil",
+    "034_xsil",
+    "035_xsil",
+    "036_xsil"
+  ],
+  "train_speakers": [
+    "01fi",
+    "02fe",
+    "03mn",
+    "04me"
+  ],
+  "validation_speakers": [
+    "05ms",
+    "06fe"
+  ],
+  "holdout_speakers": [
+    "07me",
+    "08me",
+    "10me"
+  ],
+  "takes": {
+    "train": 32,
+    "validation": 16,
+    "holdout": 24
+  },
+  "balanced_chance": 0.125,
+  "selection": "Calibrated weights use reference validation speakers on a 0.25 grid, with ties favoring camera weight. Equal-weight pairs are controls.",
+  "conditions": {
+    "reference": "Assumed mouth coupling, static placement, low background motion and receiver noise.",
+    "noisy": "Larger unrelated device motion, path variation and receiver noise.",
+    "reseated": "Rotated IMU axes and reduced coupling. Offset acoustic path and weaker reflection.",
+    "uncoupled": "Background motion and active carriers remain present; neither sensor receives the mouth driver.",
+    "off": "IMU disconnected. Acoustic receiver has noise only and its carrier quality check handles rejection."
+  },
+  "trials": [
+    {
+      "seed": 27,
+      "weights_camera_imu_acoustic": {
+        "camera": [
+          1,
+          0,
+          0
+        ],
+        "imu": [
+          0,
+          1,
+          0
+        ],
+        "acoustic": [
+          0,
+          0,
+          1
+        ],
+        "camera_imu": [
+          0.75,
+          0.25,
+          0.0
+        ],
+        "camera_acoustic": [
+          0.75,
+          0.0,
+          0.25
+        ],
+        "all": [
+          0.75,
+          0.25,
+          0.0
+        ],
+        "camera_imu_equal": [
+          0.5,
+          0.5,
+          0
+        ],
+        "camera_acoustic_equal": [
+          0.5,
+          0,
+          0.5
+        ]
+      },
+      "reference_validation_correct": {
+        "camera": 2,
+        "imu": 3,
+        "acoustic": 0,
+        "camera_imu": 4,
+        "camera_acoustic": 3,
+        "all": 4,
+        "camera_imu_equal": 3,
+        "camera_acoustic_equal": 3
+      },
+      "holdout": {
+        "reference": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 7,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 3,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "all": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 6,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 24
+          }
+        },
+        "noisy": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 0,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "all": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 0
+          }
+        },
+        "reseated": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 6,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 6,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "all": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 3,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 24
+          }
+        },
+        "uncoupled": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 2,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 2,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "all": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 24
+          }
+        },
+        "off": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 0,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 0,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "all": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 0,
+            "acoustic": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 41,
+      "weights_camera_imu_acoustic": {
+        "camera": [
+          1,
+          0,
+          0
+        ],
+        "imu": [
+          0,
+          1,
+          0
+        ],
+        "acoustic": [
+          0,
+          0,
+          1
+        ],
+        "camera_imu": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera_acoustic": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "all": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "camera_imu_equal": [
+          0.5,
+          0.5,
+          0
+        ],
+        "camera_acoustic_equal": [
+          0.5,
+          0,
+          0.5
+        ]
+      },
+      "reference_validation_correct": {
+        "camera": 2,
+        "imu": 3,
+        "acoustic": 3,
+        "camera_imu": 3,
+        "camera_acoustic": 3,
+        "all": 4,
+        "camera_imu_equal": 2,
+        "camera_acoustic_equal": 2
+      },
+      "holdout": {
+        "reference": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "all": {
+            "correct": 6,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 24
+          }
+        },
+        "noisy": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 0,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 24
+          },
+          "all": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 0
+          }
+        },
+        "reseated": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 3,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 2,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 3,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 2,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "all": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 6,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 3,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 24
+          }
+        },
+        "uncoupled": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 2,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 2,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "all": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 24
+          }
+        },
+        "off": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 0,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 0,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 24
+          },
+          "camera_acoustic": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 24
+          },
+          "all": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 0,
+            "acoustic": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 73,
+      "weights_camera_imu_acoustic": {
+        "camera": [
+          1,
+          0,
+          0
+        ],
+        "imu": [
+          0,
+          1,
+          0
+        ],
+        "acoustic": [
+          0,
+          0,
+          1
+        ],
+        "camera_imu": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "camera_acoustic": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "all": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "camera_imu_equal": [
+          0.5,
+          0.5,
+          0
+        ],
+        "camera_acoustic_equal": [
+          0.5,
+          0,
+          0.5
+        ]
+      },
+      "reference_validation_correct": {
+        "camera": 2,
+        "imu": 3,
+        "acoustic": 3,
+        "camera_imu": 3,
+        "camera_acoustic": 3,
+        "all": 3,
+        "camera_imu_equal": 3,
+        "camera_acoustic_equal": 1
+      },
+      "holdout": {
+        "reference": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 3,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 3,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 6,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 3,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "all": {
+            "correct": 6,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 6,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 2,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 24
+          }
+        },
+        "noisy": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 0,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 24
+          },
+          "all": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 0
+          }
+        },
+        "reseated": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 3,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "all": {
+            "correct": 3,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 3,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 24
+          }
+        },
+        "uncoupled": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 4,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "all": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 24,
+            "acoustic": 24
+          }
+        },
+        "off": {
+          "camera": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "imu": {
+            "correct": 0,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 0
+          },
+          "acoustic": {
+            "correct": 0,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 0
+          },
+          "camera_imu": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 0,
+            "camera_fallback": 24
+          },
+          "all": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_imu_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "camera_acoustic_equal": {
+            "correct": 5,
+            "total": 24,
+            "weighted_input_available": 24,
+            "camera_fallback": 0
+          },
+          "sensor_present": {
+            "imu": 0,
+            "acoustic": 0
+          }
+        }
+      }
+    }
+  ],
+  "learned_camera": {
+    "input": "The same lower-face recordings, using a fixed 96 pixel grayscale crop and 25 fps sampling.",
+    "matcher": "Auto-AVSR normalized trajectories with banded DTW from Personal Commands.",
+    "encoder_device": "mps",
+    "trials": [
+      {
+        "seed": 27,
+        "weights_camera_imu_acoustic": {
+          "camera": [
+            1,
+            0,
+            0
+          ],
+          "imu": [
+            0,
+            1,
+            0
+          ],
+          "acoustic": [
+            0,
+            0,
+            1
+          ],
+          "camera_imu": [
+            0.75,
+            0.25,
+            0.0
+          ],
+          "camera_acoustic": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "all": [
+            0.75,
+            0.25,
+            0.0
+          ],
+          "camera_imu_equal": [
+            0.5,
+            0.5,
+            0
+          ],
+          "camera_acoustic_equal": [
+            0.5,
+            0,
+            0.5
+          ]
+        },
+        "reference_validation_correct": {
+          "camera": 12,
+          "imu": 3,
+          "acoustic": 0,
+          "camera_imu": 14,
+          "camera_acoustic": 12,
+          "all": 14,
+          "camera_imu_equal": 13,
+          "camera_acoustic_equal": 6
+        },
+        "holdout": {
+          "reference": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 7,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 3,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 22,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 22,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 15,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 16,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 24
+            }
+          },
+          "noisy": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 4,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 0,
+              "total": 24,
+              "weighted_input_available": 0,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 0
+            }
+          },
+          "reseated": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 6,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 6,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 16,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 16,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 24
+            }
+          },
+          "uncoupled": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 2,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 2,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 22,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 24
+            }
+          },
+          "off": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 0,
+              "total": 24,
+              "weighted_input_available": 0,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 0,
+              "total": 24,
+              "weighted_input_available": 0,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 0,
+              "acoustic": 0
+            }
+          }
+        }
+      },
+      {
+        "seed": 41,
+        "weights_camera_imu_acoustic": {
+          "camera": [
+            1,
+            0,
+            0
+          ],
+          "imu": [
+            0,
+            1,
+            0
+          ],
+          "acoustic": [
+            0,
+            0,
+            1
+          ],
+          "camera_imu": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "camera_acoustic": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "all": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "camera_imu_equal": [
+            0.5,
+            0.5,
+            0
+          ],
+          "camera_acoustic_equal": [
+            0.5,
+            0,
+            0.5
+          ]
+        },
+        "reference_validation_correct": {
+          "camera": 12,
+          "imu": 3,
+          "acoustic": 3,
+          "camera_imu": 12,
+          "camera_acoustic": 12,
+          "all": 12,
+          "camera_imu_equal": 10,
+          "camera_acoustic_equal": 10
+        },
+        "holdout": {
+          "reference": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 5,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 4,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 19,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 15,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 24
+            }
+          },
+          "noisy": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 5,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 0,
+              "total": 24,
+              "weighted_input_available": 0,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 0
+            }
+          },
+          "reseated": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 3,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 2,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 16,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 11,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 24
+            }
+          },
+          "uncoupled": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 5,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 2,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 24
+            }
+          },
+          "off": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 0,
+              "total": 24,
+              "weighted_input_available": 0,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 0,
+              "total": 24,
+              "weighted_input_available": 0,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 0,
+              "acoustic": 0
+            }
+          }
+        }
+      },
+      {
+        "seed": 73,
+        "weights_camera_imu_acoustic": {
+          "camera": [
+            1,
+            0,
+            0
+          ],
+          "imu": [
+            0,
+            1,
+            0
+          ],
+          "acoustic": [
+            0,
+            0,
+            1
+          ],
+          "camera_imu": [
+            0.75,
+            0.25,
+            0.0
+          ],
+          "camera_acoustic": [
+            0.75,
+            0.0,
+            0.25
+          ],
+          "all": [
+            0.75,
+            0.0,
+            0.25
+          ],
+          "camera_imu_equal": [
+            0.5,
+            0.5,
+            0
+          ],
+          "camera_acoustic_equal": [
+            0.5,
+            0,
+            0.5
+          ]
+        },
+        "reference_validation_correct": {
+          "camera": 12,
+          "imu": 3,
+          "acoustic": 3,
+          "camera_imu": 14,
+          "camera_acoustic": 14,
+          "all": 14,
+          "camera_imu_equal": 8,
+          "camera_acoustic_equal": 9
+        },
+        "holdout": {
+          "reference": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 3,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 3,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 22,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 22,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 22,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 15,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 18,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 24
+            }
+          },
+          "noisy": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 5,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 0,
+              "total": 24,
+              "weighted_input_available": 0,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 0
+            }
+          },
+          "reseated": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 4,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 4,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 20,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 16,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 17,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 24
+            }
+          },
+          "uncoupled": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 5,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 4,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 23,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 24,
+              "acoustic": 24
+            }
+          },
+          "off": {
+            "camera": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "imu": {
+              "correct": 0,
+              "total": 24,
+              "weighted_input_available": 0,
+              "camera_fallback": 0
+            },
+            "acoustic": {
+              "correct": 0,
+              "total": 24,
+              "weighted_input_available": 0,
+              "camera_fallback": 0
+            },
+            "camera_imu": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "all": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_imu_equal": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "camera_acoustic_equal": {
+              "correct": 24,
+              "total": 24,
+              "weighted_input_available": 24,
+              "camera_fallback": 0
+            },
+            "sensor_present": {
+              "imu": 0,
+              "acoustic": 0
+            }
+          }
+        }
+      }
+    ]
+  }
+}
