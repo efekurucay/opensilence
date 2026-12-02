@@ -1,4 +1,7 @@
-"""Reproduce decoder and no-motion measurements on SoniSpeech silent sessions."""
+"""Reproduce decoder and no-motion measurements on SoniSpeech silent sessions.
+
+The visual environment also needs sentencepiece==0.2.3 for the benchmark helpers.
+"""
 
 import argparse
 from dataclasses import asdict, dataclass
@@ -16,6 +19,7 @@ from opensilence.recognition import word_errors
 from opensilence.visual import InsufficientVideo, VisualReader, file_frames
 from scripts.benchmark_commands import ASSET_06, load
 from scripts.benchmark_visual import normalize
+from scripts.benchmark_visual_adaptation import ROOT as FEATURE_CACHE
 from scripts.benchmark_visual_adaptation import features, fetch_session
 
 RUNTIME = Path("runs/visual")
@@ -72,6 +76,7 @@ def install_decoder(reader, config):
 def run_decoders(session, limit):
     visual = VisualReader(RUNTIME, beam=12)
     reader = visual.reader
+    FEATURE_CACHE.mkdir(parents=True, exist_ok=True)
     samples = features(visual, *session_assets(session), limit=20)[:limit]
     variants = development_decoders() if session == DEVELOPMENT else HELD_OUT_DECODERS
     results = []

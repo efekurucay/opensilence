@@ -1,0 +1,32 @@
+{
+  "dataset": "ISSAI SpeakingFaces",
+  "source": "https://doi.org/10.48333/smgd-yj77",
+  "archive": "https://huggingface.co/datasets/issai/Speaking_Faces/tree/main/image_only",
+  "input": "RGB still/silent webcam frames",
+  "source_archive_path_pattern": "image_only/sub_{subject}_io.zip",
+  "source_entry_path_pattern": "sub_{subject}_io/trial_1/rgb_image/{subject}_1_1_5_{frame}_2.png",
+  "source_subject_order": [
+    100,
+    101,
+    102,
+    103
+  ],
+  "source_frame_inclusive_range": [
+    140,
+    175
+  ],
+  "fps": 30,
+  "encoder_device": "Apple M5 MPS",
+  "decoder_beam": 12,
+  "threshold": 0.08,
+  "clips": 4,
+  "frames": 144,
+  "face_tracked_frames": 144,
+  "clips_with_text_without_gate": 4,
+  "clips_rejected_by_gate": 4,
+  "aperture_span_range": [
+    0.0014846520507728455,
+    0.003176576406116396
+  ],
+  "scope": "Four independent subjects at one camera position. Measures stillness rejection only."
+}
