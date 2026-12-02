@@ -161,6 +161,30 @@ runs/visual/.venv/bin/python -m scripts.benchmark_commands --session 016 --maxim
 Related research includes [LipLearner](https://arxiv.org/abs/2302.05907), which studied
 few-shot silent command enrollment from visual speech representations.
 
+#### Variable pace command matching
+
+On TaL1, one truly silent example per phrase from Day 1 was paired with new
+silent examples from Day 6. The fixed-offset matcher found 18/20 and bounded
+dynamic time warping found 20/20 top candidates on this development set. The
+development data also selected the warping band.
+
+On TaL80, eight shared silent phrases from ten held-out speakers yielded
+52/80 versus 76/80 top candidates. Adding twelve enrolled distractor labels
+changed the results to 41/80 versus 57/80. The closest-match rejection cutoff
+selected on TaL1 accepted all 30 held-out unfamiliar phrases in that 20-label
+configuration. These tests use presegmented lower-face videos. Match scores
+from the two algorithms require separate calibration.
+[TaL corpus](https://ultrasuite.github.io/data/tal_corpus/) ·
+[Camera report](results/silent-camera.json) ·
+[Subvox's constrained DTW approach](https://github.com/joeblau/subvox#how-decoding-works)
+
+```sh
+runs/visual/.venv/bin/python -m scripts.benchmark_silent_camera --download --encoder-device mps
+runs/visual/.venv/bin/python -m opensilence.personal calibrate \
+  runs/commands/train runs/commands/validation-known runs/commands/validation-unknown --matcher dtw
+runs/visual/.venv/bin/python -m opensilence.personal camera runs/commands/train --matcher dtw
+```
+
 ### Command latency
 
 We replayed two silent clips from session 009 through both the batch pipeline and the

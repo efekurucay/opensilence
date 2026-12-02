@@ -1,6 +1,6 @@
 # OpenSilence for Mac
 
-[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.3/OpenSilence.dmg) · Apple silicon · macOS 14 or later
+[Download OpenSilence.dmg](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.4/OpenSilence.dmg) · Apple silicon · macOS 14 or later
 
 OpenSilence is a menu bar app for camera-based silent speech. It runs recognition on
 your Mac and can insert the result into the focused text field. The free dictation
@@ -89,6 +89,11 @@ stores the label and visual embedding in the local Commands folder. It does
 not save the raw camera frames or access a microphone.
 Command results start in copy mode. After testing with a fresh set of takes,
 you can turn on **Insert personal commands automatically** in Settings.
+
+In **Personal Commands**, select **Match Varying Command Pace (Review Only)** to
+use bounded dynamic time warping on your existing examples. The result stays
+in **Review Last Result**. The [silent command benchmark](visual.md#variable-pace-command-matching)
+shows where this option helped and where rejection needs more calibration.
 
 ## Build and verify
 

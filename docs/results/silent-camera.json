@@ -1,0 +1,509 @@
+{
+  "sensor": "video only",
+  "mode": "physically silent enrollment and physically silent query",
+  "encoder": {
+    "model": "Auto-AVSR LRS3_V_WER19.1",
+    "device": "mps"
+  },
+  "source": "https://ultrasuite.github.io/data/tal_corpus/",
+  "input": "TaL 320\u00d7240 lower-face videos with supplied boundaries and fixed ROI. No live face tracking.",
+  "development": {
+    "dataset": "TaL1",
+    "enrollment_day": "day1_no_vid_sync",
+    "query_day": "day6",
+    "participants": 1,
+    "usable_enrollment_labels": 20,
+    "selected_variant": "dtw-7",
+    "variants": {
+      "shift": {
+        "clean": {
+          "takes": 20,
+          "top1": 18,
+          "correct_accepted": 16
+        },
+        "simulated_local_tempo_top1": [
+          6,
+          17
+        ],
+        "unregistered_takes": 6,
+        "unregistered_accepted": 0,
+        "maximum_distance": 0.5499824285507202
+      },
+      "dtw-4": {
+        "clean": {
+          "takes": 20,
+          "top1": 20,
+          "correct_accepted": 20
+        },
+        "simulated_local_tempo_top1": [
+          19,
+          20
+        ],
+        "unregistered_takes": 6,
+        "unregistered_accepted": 0,
+        "maximum_distance": 0.4768151342868805
+      },
+      "dtw-7": {
+        "clean": {
+          "takes": 20,
+          "top1": 20,
+          "correct_accepted": 19
+        },
+        "simulated_local_tempo_top1": [
+          20,
+          20
+        ],
+        "unregistered_takes": 6,
+        "unregistered_accepted": 0,
+        "maximum_distance": 0.4496205598115921
+      },
+      "blend-dtw-4": {
+        "clean": {
+          "takes": 20,
+          "top1": 20,
+          "correct_accepted": 19
+        },
+        "simulated_local_tempo_top1": [
+          16,
+          20
+        ],
+        "unregistered_takes": 6,
+        "unregistered_accepted": 0,
+        "maximum_distance": 0.5206862390041351
+      },
+      "blend-dtw-7": {
+        "clean": {
+          "takes": 20,
+          "top1": 20,
+          "correct_accepted": 19
+        },
+        "simulated_local_tempo_top1": [
+          19,
+          20
+        ],
+        "unregistered_takes": 6,
+        "unregistered_accepted": 0,
+        "maximum_distance": 0.5149726867675781
+      },
+      "blend-pool": {
+        "clean": {
+          "takes": 20,
+          "top1": 19,
+          "correct_accepted": 19
+        },
+        "simulated_local_tempo_top1": [
+          17,
+          20
+        ],
+        "unregistered_takes": 6,
+        "unregistered_accepted": 0,
+        "maximum_distance": 0.44605571031570435
+      }
+    }
+  },
+  "selection": "Maximize development clean top-1, then total correct across two local-tempo perturbations of embeddings, then candidate order.",
+  "gate_calibration": "Each method has one distance threshold selected once on TaL1 to balance correct registered acceptance and unrelated rejection.",
+  "holdout": {
+    "dataset": "TaL80",
+    "enrollment_speakers": [
+      "01fi",
+      "02fe"
+    ],
+    "query_speakers": [
+      "03mn",
+      "04me",
+      "05ms",
+      "06fe",
+      "07me",
+      "08me",
+      "09fe",
+      "10me",
+      "11fe",
+      "12me"
+    ],
+    "evaluated_registered_labels": 8,
+    "scope": "Eight shared labels are evaluated. The 20-label enrollment adds 12 distractors without held-out examples.",
+    "panels": {
+      "20_enrolled_labels": {
+        "usable_enrollment_labels": 20,
+        "scored_registered_labels": 8,
+        "results": {
+          "shift": {
+            "total": {
+              "takes": 80,
+              "top1": 41,
+              "correct_accepted": 26,
+              "unregistered_takes": 30,
+              "unregistered_accepted": 27,
+              "unusable_takes": 0
+            },
+            "by_speaker": {
+              "03mn": {
+                "takes": 8,
+                "top1": 6,
+                "correct_accepted": 4,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "04me": {
+                "takes": 8,
+                "top1": 3,
+                "correct_accepted": 2,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "05ms": {
+                "takes": 8,
+                "top1": 5,
+                "correct_accepted": 2,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 2,
+                "unusable_takes": 0
+              },
+              "06fe": {
+                "takes": 8,
+                "top1": 0,
+                "correct_accepted": 0,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 2,
+                "unusable_takes": 0
+              },
+              "07me": {
+                "takes": 8,
+                "top1": 4,
+                "correct_accepted": 3,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "08me": {
+                "takes": 8,
+                "top1": 2,
+                "correct_accepted": 2,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "09fe": {
+                "takes": 8,
+                "top1": 5,
+                "correct_accepted": 2,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "10me": {
+                "takes": 8,
+                "top1": 6,
+                "correct_accepted": 5,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 2,
+                "unusable_takes": 0
+              },
+              "11fe": {
+                "takes": 8,
+                "top1": 7,
+                "correct_accepted": 5,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "12me": {
+                "takes": 8,
+                "top1": 3,
+                "correct_accepted": 1,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              }
+            }
+          },
+          "dtw-7": {
+            "total": {
+              "takes": 80,
+              "top1": 57,
+              "correct_accepted": 38,
+              "unregistered_takes": 30,
+              "unregistered_accepted": 30,
+              "unusable_takes": 0
+            },
+            "by_speaker": {
+              "03mn": {
+                "takes": 8,
+                "top1": 6,
+                "correct_accepted": 5,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "04me": {
+                "takes": 8,
+                "top1": 5,
+                "correct_accepted": 2,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "05ms": {
+                "takes": 8,
+                "top1": 6,
+                "correct_accepted": 3,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "06fe": {
+                "takes": 8,
+                "top1": 2,
+                "correct_accepted": 2,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "07me": {
+                "takes": 8,
+                "top1": 7,
+                "correct_accepted": 5,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "08me": {
+                "takes": 8,
+                "top1": 6,
+                "correct_accepted": 6,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "09fe": {
+                "takes": 8,
+                "top1": 7,
+                "correct_accepted": 4,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "10me": {
+                "takes": 8,
+                "top1": 6,
+                "correct_accepted": 4,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "11fe": {
+                "takes": 8,
+                "top1": 6,
+                "correct_accepted": 4,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              },
+              "12me": {
+                "takes": 8,
+                "top1": 6,
+                "correct_accepted": 3,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              }
+            }
+          }
+        }
+      },
+      "8_enrolled_labels": {
+        "usable_enrollment_labels": 8,
+        "scored_registered_labels": 8,
+        "results": {
+          "shift": {
+            "total": {
+              "takes": 80,
+              "top1": 52,
+              "correct_accepted": 31,
+              "unregistered_takes": 30,
+              "unregistered_accepted": 8,
+              "unusable_takes": 0
+            },
+            "by_speaker": {
+              "03mn": {
+                "takes": 8,
+                "top1": 7,
+                "correct_accepted": 5,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 1,
+                "unusable_takes": 0
+              },
+              "04me": {
+                "takes": 8,
+                "top1": 4,
+                "correct_accepted": 2,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 0,
+                "unusable_takes": 0
+              },
+              "05ms": {
+                "takes": 8,
+                "top1": 7,
+                "correct_accepted": 2,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 0,
+                "unusable_takes": 0
+              },
+              "06fe": {
+                "takes": 8,
+                "top1": 1,
+                "correct_accepted": 0,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 0,
+                "unusable_takes": 0
+              },
+              "07me": {
+                "takes": 8,
+                "top1": 5,
+                "correct_accepted": 4,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 1,
+                "unusable_takes": 0
+              },
+              "08me": {
+                "takes": 8,
+                "top1": 4,
+                "correct_accepted": 4,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 1,
+                "unusable_takes": 0
+              },
+              "09fe": {
+                "takes": 8,
+                "top1": 6,
+                "correct_accepted": 2,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 0,
+                "unusable_takes": 0
+              },
+              "10me": {
+                "takes": 8,
+                "top1": 6,
+                "correct_accepted": 5,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 1,
+                "unusable_takes": 0
+              },
+              "11fe": {
+                "takes": 8,
+                "top1": 7,
+                "correct_accepted": 5,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 1,
+                "unusable_takes": 0
+              },
+              "12me": {
+                "takes": 8,
+                "top1": 5,
+                "correct_accepted": 2,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 3,
+                "unusable_takes": 0
+              }
+            }
+          },
+          "dtw-7": {
+            "total": {
+              "takes": 80,
+              "top1": 76,
+              "correct_accepted": 42,
+              "unregistered_takes": 30,
+              "unregistered_accepted": 5,
+              "unusable_takes": 0
+            },
+            "by_speaker": {
+              "03mn": {
+                "takes": 8,
+                "top1": 7,
+                "correct_accepted": 5,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 1,
+                "unusable_takes": 0
+              },
+              "04me": {
+                "takes": 8,
+                "top1": 8,
+                "correct_accepted": 2,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 0,
+                "unusable_takes": 0
+              },
+              "05ms": {
+                "takes": 8,
+                "top1": 8,
+                "correct_accepted": 3,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 0,
+                "unusable_takes": 0
+              },
+              "06fe": {
+                "takes": 8,
+                "top1": 6,
+                "correct_accepted": 3,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 0,
+                "unusable_takes": 0
+              },
+              "07me": {
+                "takes": 8,
+                "top1": 8,
+                "correct_accepted": 6,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 1,
+                "unusable_takes": 0
+              },
+              "08me": {
+                "takes": 8,
+                "top1": 8,
+                "correct_accepted": 7,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 0,
+                "unusable_takes": 0
+              },
+              "09fe": {
+                "takes": 8,
+                "top1": 7,
+                "correct_accepted": 4,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 1,
+                "unusable_takes": 0
+              },
+              "10me": {
+                "takes": 8,
+                "top1": 8,
+                "correct_accepted": 4,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 2,
+                "unusable_takes": 0
+              },
+              "11fe": {
+                "takes": 8,
+                "top1": 8,
+                "correct_accepted": 5,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 0,
+                "unusable_takes": 0
+              },
+              "12me": {
+                "takes": 8,
+                "top1": 8,
+                "correct_accepted": 3,
+                "unregistered_takes": 3,
+                "unregistered_accepted": 0,
+                "unusable_takes": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

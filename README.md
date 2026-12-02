@@ -2,7 +2,7 @@
 
 Open-source technology for silent speech recognition.
 
-[Download for Mac](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.3/OpenSilence.dmg) · [Mac setup guide](docs/macos.md)
+[Download for Mac](https://github.com/efekurucay/opensilence/releases/download/macos-0.1.4/OpenSilence.dmg) · [Mac setup guide](docs/macos.md)
 
 The Apple-silicon menu bar app uses your camera to enter silent English dictation
 or personal commands into your editor. Press **⌘⌥⇧D** to start and finish a take,
