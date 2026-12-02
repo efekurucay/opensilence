@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+runs/
+captures/
+*.jsonl
+*.npz
+*.pt
+.DS_Store
