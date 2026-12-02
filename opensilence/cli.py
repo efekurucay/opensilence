@@ -4,10 +4,12 @@ import argparse
 import json
 import shutil
 import sys
+import wave
 import zipfile
 from pathlib import Path
 
 from . import librevna
+from .acoustic import inspect_wav
 from .demo import generate_ctc_demo, generate_demo
 from .protocol import compare_sweeps, inspect_recording, read_recording
 from .recognition import evaluate_commands, load_split
@@ -36,6 +38,9 @@ def build_parser():
     compare = commands.add_parser("bench-compare", help="compare two stationary RF control takes")
     compare.add_argument("reference", type=Path)
     compare.add_argument("changed", type=Path)
+    acoustic = commands.add_parser("acoustic-probe", help="measure ultrasonic band power in PCM WAV")
+    acoustic.add_argument("recording", type=Path)
+    acoustic.add_argument("--channel", type=int, default=0)
 
     capture = commands.add_parser("capture-librevna", help="record one prompted LibreVNA take")
     capture.add_argument("output", type=Path)
@@ -95,6 +100,8 @@ def run(args):
                 shutil.copyfileobj(recording, sys.stdout)
         case "bench-compare":
             emit(compare_sweeps(read_recording(args.reference), read_recording(args.changed)))
+        case "acoustic-probe":
+            emit(inspect_wav(args.recording, args.channel))
         case "capture-librevna":
             librevna.capture(
                 args.output, host=args.host, port=args.port, points=args.points,
@@ -133,7 +140,7 @@ def main():
     parser = build_parser()
     try:
         run(parser.parse_args())
-    except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
+    except (OSError, ValueError, KeyError, EOFError, wave.Error, zipfile.BadZipFile) as exc:
         parser.exit(2, f"opensilence: {exc}\n")
     except KeyboardInterrupt:
         print("opensilence: interrupted", file=sys.stderr)

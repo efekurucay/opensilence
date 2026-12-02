@@ -11,7 +11,7 @@ OpenSilence is a research toolkit for recording speech-related sensor signals, c
 | Sequence decoding | Character-CTC training and decoding run locally. The demo tests unseen text combinations and speakers on synthetic inputs. |
 | RF capture | The LibreVNA adapter is exercised against a local TCP fixture matching the upstream JSON framing. Physical capture and silent wearable RF recognition are pending. |
 
-[Reproduce the results](docs/validation.md) · [Read the recording protocol](docs/protocol.md) · [Plan the RF bench](docs/hardware.md) · [Read the research notes](docs/research.md)
+[Project site](https://efekurucay.com/opensilence/) · [Reproduce the results](docs/validation.md) · [Read the recording protocol](docs/protocol.md) · [Plan the RF bench](docs/hardware.md) · [Test existing headphones](docs/headphone-audio.md)
 
 ## Try it
 
@@ -50,6 +50,8 @@ uv run opensilence capture-librevna captures/take-001.jsonl \
 ```
 
 The port and point count are examples. Start with a shielded, cabled control and measure actual throughput and jitter. See the [hardware guide](docs/hardware.md) for the setup, bill of materials and validation procedure.
+
+For an acoustic experiment using an existing headphone pair, `uv run opensilence acoustic-probe recording.wav` measures the recorded 20–24 kHz band. See the [headphone audio guide](docs/headphone-audio.md) for the recording setup and control comparison.
 
 ## Development
 
